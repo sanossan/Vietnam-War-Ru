@@ -1,4 +1,5 @@
-# Поля динамической статистики в главном меню
+﻿# Поле	Перевод
+# Поля динамической статистики, инвентаря и меню персонажа
 Common	Общая статистика
 US	США
 VC / NVA	Вьетконг и ВНА
@@ -40,3 +41,115 @@ Head	Голова
 Body	Торс
 Legs	Ноги
 Weight total	Общий вес
+
+# Общие сведения
+Region	Регион
+VP	ОП
+Victory Points Total	Всего очков победы
+Victory Points	Очки победы
+Corps	Род войск
+Rank	Звание
+Deployment	Место службы
+Age	Возраст
+Home state	Родной штат
+Birthplace	Место рождения
+$	Наличные ($)
+Pay Grade	Жалованье
+Enemies Killed	Убито противников
+Tours of service	Сроков службы
+Days left	Осталось дней
+Days in hospital	Дней в госпитале
+Medals	Медали
+
+# Навыки
+Reputation	Репутация
+Patriotism	Патриотизм
+Mental Health	Психическое здоровье
+Stamina	Выносливость
+Strength	Сила
+Courage	Храбрость
+Perception	Внимательность
+Swimming	Плавание
+Sailing	Управление судами
+Driving	Вождение
+Hunting	Охота
+DogTrainer	Дрессировка собак
+Hearts and Minds	Сердца и умы
+Collateral Damage	Сопутствующий ущерб
+War Crimes	Военные преступления
+Faith	Вера
+Luck	Удача
+Leadership	Лидерство
+Tactics	Тактика
+Guerilla Warfare	Партизанская война
+Tank Warfare	Танковый бой
+Special Ops.	Спецоперации
+Radio Operator	Радиосвязь
+Night Patrol	Ночной патруль
+Camouflage	Маскировка
+Survival	Выживание
+Medic	Первая помощь
+Aim	Прицеливание
+Hipfire	Стрельба от бедра
+Rifle	Стрельба из винтовки
+Sniper	Снайперская стрельба
+Artillery	Артиллерия
+AntiAircraft	Зенитная стрельба
+Archery	Стрельба из лука
+Tunnel Rat	Зачистка тоннелей
+WeaponsMaintenance	Уход за оружием
+Melee	Ближний бой
+Flying	Пилотирование
+Air Combat	Воздушный бой
+Ground Attack	Удары по наземным целям
+Radar Avoidance	Уход от радаров
+Aerial Recon.	Воздушная разведка
+F.A.C.	Наведение авиации
+Jetpack	Реактивный ранец
+Door Gunner	Бортовой стрелок
+Engineering	Инженерное дело
+ElectricEngineering	Электротехника
+Geology	Геология
+Mining	Горное дело
+Mountain Climbing	Альпинизм
+Mechanic	Ремонт техники
+Stimulant	Стимуляторы
+Smoking	Курение
+AgentOExposure	Воздействие Agent Orange
+Napalm	Напалм
+IncendiaryWeapons	Зажигательное оружие
+U.S.A.	США
+PoliceXP	Опыт в полиции
+CriminalXp	Опыт в преступном мире
+LawAndOrder	Закон и порядок
+Vigilante	Самосуд
+CriminalsKilled	Убито преступников
+Lockpicking	Взлом замков
+PrisonGuard	Охрана тюрьмы
+
+# Снаряжение на страницах навыков
+M63 Carbine	Карабин M63
+M1 Carbine	Карабин M1
+M16A1 Camo	M16A1 (камуфляж)
+M16A1 30mag	M16A1 (30 патронов)
+Mosin Nagant	Винтовка Мосина
+K50mag35	K50 (35 патронов)
+K50mag71	K50 (71 патрон)
+M67 Recoilless R.	Безоткатное орудие M67
+M2Mortar	Миномёт M2
+Mine M16	Мина M16
+Jerry Can	Канистра
+First Aid Kit	Аптечка
+Radio PRC25	Радиостанция PRC25
+Radio ANPRC90	Радиостанция ANPRC90
+Repair Tool	Ремкомплект
+Welding Tool	Сварочный аппарат
+Bow	Лук
+Seismic Sensor	Сейсмодатчик
+ANPPS4 Ground Radar	Наземный радар ANPPS4
+Bamboo Stick	Бамбуковая палка
+Mortar 82mm	82-мм миномёт
+TM46 AT Mine	Противотанковая мина TM46
+Crossbow	Арбалет
+Camera	Фотоаппарат
+Ammo Box	Ящик с боеприпасами

@@ -22,6 +22,9 @@
 | Hue, Hué | Хюэ |
 | Pleiku | Плейку |
 | Saigon | Сайгон |
+| Tay Ninh | Тэйнинь |
+| Kansota | Кансота |
+| Agent Orange | Agent Orange |
 | Blackhorse Base Camp | база Блэкхорс |
 | Hanoi Hannah | «Ханойская Ханна» |
 

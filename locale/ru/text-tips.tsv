@@ -1,34 +1,35 @@
+﻿# Сцена	Объект	Оригинал	Перевод
 # Тексты подсказок на экране загрузки
-Use map to command other squads (if near radio)	Пользуйтесь картой, чтобы отдавать приказы другим отделениям. Для этого нужна рация поблизости.
-Use base radios to redeploy to that base	Через стационарную рацию можно перевестись на базу, где она установлена.
-Squad radio can req. chinook to drop vehicles & supplies	По рации отделения можно вызвать «Чинук», который доставит технику и припасы.
-Interact with civilians using LMB holding no weapon	Чтобы заговорить с мирным жителем, уберите оружие и нажмите ЛКМ.
-ATC & ATC(H) boats & LVTP5  can be deployed as bases	Катера ATC и ATC(H), а также плавающий бронетранспортёр LVTP-5 можно развернуть как базу.
-Use "q" to spot enemies for squad or doorgunners	Нажмите Q, чтобы указать на противника отделению или бортстрелкам.
-Stay near squad or friendly bases to avoid capture as POW	Держитесь рядом со своим отделением или базой, чтобы не попасть в плен.
-Eat rations to two times a day to maintain energy	Ешьте паёк дважды в день, чтобы сохранять силы.
-Staying near squad will protect you from tigers	Держитесь рядом с отделением, чтобы уберечься от тигров.
-Don't tell you squad to "kill civilians"	Не приказывайте отделению убивать мирных жителей.
-Use "F5" to command  soldiers of other squads to follow	Нажмите F5, чтобы приказать бойцам других отделений следовать за вами.
-Use map to fast travel as VC/NVA	За Вьетконг и ВНА доступно быстрое перемещение через карту.
-Radios at bases can be used to req. vehicles	На базе можно запросить технику по стационарной рации.
-Use "q" to spot enemies for your squad	Нажмите Q, чтобы указать отделению на противника.
-Eat rations two times a day to maintain energy	Ешьте паёк дважды в день, чтобы сохранять силы.
-Use "F5" to command soldiers of other squads to follow	Нажмите F5, чтобы приказать бойцам других отделений следовать за вами.
-Press "F4" several times to set waypoints	Нажмите F4 несколько раз, чтобы расставить точки маршрута.
-Press "x" near Radioman to use his radio	Подойдите к радисту и нажмите X, чтобы воспользоваться его рацией.
-To clean weapon, go to inventory "i" page 2, then press "k"	Чтобы почистить оружие, откройте вторую страницу инвентаря (I) и нажмите K.
-Each squad member carries some construction supplies	Каждый боец отделения несёт немного стройматериалов.
-Press "Enter" to chat with other soldiers	Нажмите Enter, чтобы поговорить с другими бойцами.
-To recharge battery of handheld radio, go to a generator	Чтобы зарядить батарею ручной рации, подойдите к генератору.
-Use Base Radio to call your squad to that base	По стационарной рации можно вызвать своё отделение на эту базу.
-Press "F1" two times to make your squad follow	Дважды нажмите F1, чтобы отделение следовало за вами.
-F1, F2 and F3 opens sub-menus for squad command	Клавиши F1, F2 и F3 открывают меню команд отделению.
-Equip field manuals or special items on 2nd inventory screen ("i")	Полевые наставления и особые предметы можно экипировать на второй странице инвентаря (I).
-Troop count % can be set from 10% to 400% for both factions	Численность войск можно настроить от 10% до 400% для обеих сторон.
-When in tunnels, press "2" to equip flashlight + sidearm	В тоннеле нажмите 2, чтобы достать фонарь и личное оружие.
-Refill Water bottle at rivers or water jerry cans at bases	Наполняйте флягу у рек или у канистр с водой на базах.
-Press "u" while looking at squad member to give your weapon	Посмотрите на бойца отделения и нажмите U, чтобы передать ему своё оружие.
-Eye icon in top left corner fading shows level of concealment	Чем прозрачнее значок глаза в левом верхнем углу, тем лучше вы скрыты.
-Hint: Look at ground to set pos	Совет: посмотрите на землю, чтобы указать позицию.
-Hint: Use Inventory (I) to equip carried special items	Совет: особые предметы можно экипировать через инвентарь (I).
+		Use map to command other squads (if near radio)	Пользуйтесь картой, чтобы отдавать приказы другим отделениям. Для этого нужна рация поблизости.
+		Use base radios to redeploy to that base	Через стационарную рацию можно перевестись на базу, где она установлена.
+		Squad radio can req. chinook to drop vehicles & supplies	По рации отделения можно вызвать «Чинук», который доставит технику и припасы.
+		Interact with civilians using LMB holding no weapon	Чтобы заговорить с мирным жителем, уберите оружие и нажмите ЛКМ.
+		ATC & ATC(H) boats & LVTP5  can be deployed as bases	Катера ATC и ATC(H), а также плавающий бронетранспортёр LVTP-5 можно развернуть как базу.
+		Use "q" to spot enemies for squad or doorgunners	Нажмите Q, чтобы указать на противника отделению или бортстрелкам.
+		Stay near squad or friendly bases to avoid capture as POW	Держитесь рядом со своим отделением или базой, чтобы не попасть в плен.
+		Eat rations to two times a day to maintain energy	Ешьте паёк дважды в день, чтобы сохранять силы.
+		Staying near squad will protect you from tigers	Держитесь рядом с отделением, чтобы уберечься от тигров.
+		Don't tell you squad to "kill civilians"	Не приказывайте отделению убивать мирных жителей.
+		Use "F5" to command  soldiers of other squads to follow	Нажмите F5, чтобы приказать бойцам других отделений следовать за вами.
+		Use map to fast travel as VC/NVA	За Вьетконг и ВНА доступно быстрое перемещение через карту.
+		Radios at bases can be used to req. vehicles	На базе можно запросить технику по стационарной рации.
+		Use "q" to spot enemies for your squad	Нажмите Q, чтобы указать отделению на противника.
+		Eat rations two times a day to maintain energy	Ешьте паёк дважды в день, чтобы сохранять силы.
+		Use "F5" to command soldiers of other squads to follow	Нажмите F5, чтобы приказать бойцам других отделений следовать за вами.
+		Press "F4" several times to set waypoints	Нажмите F4 несколько раз, чтобы расставить точки маршрута.
+		Press "x" near Radioman to use his radio	Подойдите к радисту и нажмите X, чтобы воспользоваться его рацией.
+		To clean weapon, go to inventory "i" page 2, then press "k"	Чтобы почистить оружие, откройте вторую страницу инвентаря (I) и нажмите K.
+		Each squad member carries some construction supplies	Каждый боец отделения несёт немного стройматериалов.
+		Press "Enter" to chat with other soldiers	Нажмите Enter, чтобы поговорить с другими бойцами.
+		To recharge battery of handheld radio, go to a generator	Чтобы зарядить батарею ручной рации, подойдите к генератору.
+		Use Base Radio to call your squad to that base	По стационарной рации можно вызвать своё отделение на эту базу.
+		Press "F1" two times to make your squad follow	Дважды нажмите F1, чтобы отделение следовало за вами.
+		F1, F2 and F3 opens sub-menus for squad command	Клавиши F1, F2 и F3 открывают меню команд отделению.
+		Equip field manuals or special items on 2nd inventory screen ("i")	Полевые наставления и особые предметы можно экипировать на второй странице инвентаря (I).
+		Troop count % can be set from 10% to 400% for both factions	Численность войск можно настроить от 10% до 400% для обеих сторон.
+		When in tunnels, press "2" to equip flashlight + sidearm	В тоннеле нажмите 2, чтобы достать фонарь и личное оружие.
+		Refill Water bottle at rivers or water jerry cans at bases	Наполняйте флягу у рек или у канистр с водой на базах.
+		Press "u" while looking at squad member to give your weapon	Посмотрите на бойца отделения и нажмите U, чтобы передать ему своё оружие.
+		Eye icon in top left corner fading shows level of concealment	Чем прозрачнее значок глаза в левом верхнем углу, тем лучше вы скрыты.
+		Hint: Look at ground to set pos	Совет: посмотрите на землю, чтобы указать позицию.
+		Hint: Use Inventory (I) to equip carried special items	Совет: особые предметы можно экипировать через инвентарь (I).
