@@ -1,0 +1,139 @@
+using System.Text.RegularExpressions;
+
+namespace VietnamWar.Ru;
+
+internal sealed class Catalog
+{
+    private readonly Dictionary<(string Scene, string Object, string Text), string> lines = new();
+    private readonly List<(Regex Pattern, string Translation)> templates = new();
+    private readonly Dictionary<string, string> statLabels = new(StringComparer.Ordinal);
+    private readonly Dictionary<(string Scene, string Object, string Source), string?> recent = new();
+
+    public int TextCount => lines.Count;
+
+    public Catalog(string directory)
+    {
+        foreach (var file in Directory.EnumerateFiles(directory, "text*.tsv").OrderBy(path => path, StringComparer.Ordinal))
+        {
+            foreach (var row in Rows(file))
+            {
+                if (row.Length != 2 && row.Length != 4)
+                    throw new FormatException($"{file}: expected 2 or 4 columns");
+
+                var key = row.Length == 2 ? ("", "", Normalize(row[0])) : (row[0], row[1], Normalize(row[2]));
+                var translation = row[^1];
+                if (key.Item3.Length == 0 || translation.Length == 0)
+                    throw new FormatException($"{file}: empty source or translation");
+                if (lines.TryGetValue(key, out var previous) && previous != translation)
+                    throw new FormatException($"{file}: conflicting translations for {key}");
+                lines[key] = translation;
+            }
+        }
+
+        foreach (var row in Rows(Path.Combine(directory, "templates.tsv")))
+        {
+            if (row.Length != 2 || !row[0].StartsWith('^') || !row[0].EndsWith('$'))
+                throw new FormatException("templates.tsv: expected an anchored regex and its translation");
+            templates.Add((new Regex(row[0], RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25)), row[1]));
+        }
+
+        foreach (var row in Rows(Path.Combine(directory, "statistics.tsv")))
+        {
+            if (row.Length != 2 || row.Any(string.IsNullOrWhiteSpace))
+                throw new FormatException("statistics.tsv: expected two field names");
+            statLabels.Add(row[0], row[1]);
+        }
+    }
+
+    public string? Translate(string scene, string objectName, string source)
+    {
+        // HUD values can be assigned every frame, including values without a translation.
+        if (source.Length > 1024)
+            return FindTranslation(scene, objectName, source);
+
+        var key = (scene, objectName, source);
+        if (recent.TryGetValue(key, out var translation))
+            return translation;
+
+        translation = FindTranslation(scene, objectName, source);
+        if (recent.Count >= 4096)
+            recent.Clear();
+        recent[key] = translation;
+        return translation;
+    }
+
+    private string? FindTranslation(string scene, string objectName, string source)
+    {
+        var text = Normalize(source);
+        if (text.Length == 0)
+            return null;
+
+        if (lines.TryGetValue((scene, objectName, text), out var translation)
+            || lines.TryGetValue((scene, "", text), out translation)
+            || lines.TryGetValue(("", objectName, text), out translation)
+            || lines.TryGetValue(("", "", text), out translation))
+            return translation;
+
+        const string tipPrefix = "Tip: ";
+        if (text.StartsWith(tipPrefix, StringComparison.Ordinal) &&
+            lines.TryGetValue(("", "", text[tipPrefix.Length..]), out translation))
+            return "Совет: " + translation;
+
+        foreach (var (pattern, translated) in templates)
+        {
+            var match = pattern.Match(text);
+            if (match.Success)
+                return match.Result(translated);
+        }
+        if (objectName == "InventoryMainText" ||
+            (scene == "StartMenu" && objectName is "CommonStatsNam" or "USStatsNam" or "VCStatsNam"))
+            return TranslateFields(source, objectName == "InventoryMainText");
+        return null;
+    }
+
+    private static readonly Regex InventoryValue = new(@"^(\s*)(.*?)(\s+[\d.,]+ lb)$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+
+    private string? TranslateFields(string source, bool inventory)
+    {
+        var rows = source.Replace("\r\n", "\n").Split('\n');
+        bool modified = false;
+        for (int i = 0; i < rows.Length; i++)
+        {
+            string row = rows[i];
+            int colon = row.IndexOf(':');
+            if (colon <= 0 || !statLabels.TryGetValue(row[..colon].Trim(), out var title))
+                continue;
+            string value = row[(colon + 1)..];
+            if (inventory)
+            {
+                var match = InventoryValue.Match(value);
+                if (match.Success)
+                {
+                    var item = match.Groups[2].Value;
+                    value = match.Groups[1].Value + lines.GetValueOrDefault(("", "", item), item) +
+                        match.Groups[3].Value.Replace(" lb", " фнт.");
+                }
+                else if (value.EndsWith(" lb", StringComparison.Ordinal))
+                    value = value[..^3] + " фнт.";
+            }
+            rows[i] = title + ":" + value;
+            modified = true;
+        }
+        return modified ? string.Join("\n", rows) : null;
+    }
+
+    private static string Normalize(string value) => value.Replace("\r\n", "\n").Replace('\r', '\n').Trim();
+
+    private static IEnumerable<string[]> Rows(string file)
+    {
+        if (!File.Exists(file))
+            yield break;
+        foreach (string line in File.ReadLines(file))
+        {
+            if (string.IsNullOrWhiteSpace(line) || line.StartsWith('#'))
+                continue;
+            yield return line.Split('\t').Select(field => field.Replace(@"\n", "\n")).ToArray();
+        }
+    }
+}

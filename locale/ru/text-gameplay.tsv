@@ -1,0 +1,806 @@
+# Интерфейс боя, техники, строительства и карты
+Aim / Fire	Прицел / Огонь
+Aim	Прицелиться
+Reload	Перезарядить
+Auto	Авто
+Fire	Огонь
+Bonus effect	Эффект
+Skill Name	Название навыка
+Build	Строить
+Change\nWeapon	Сменить\nоружие
+Available	Доступно
+LMB	ЛКМ
+RMB	ПКМ
+Destroy Building!	Снести здание!
+Neutral	Нейтральные
+Radio	Радио
+Fuel:	Топливо:
+Cars:	Автомобили:
+Anti Tank	Противотанковое
+Optics Type	Тип прицела
+Place	Разместить
+Req. Rank X!	Требуется звание X!
+Military	Военные
+Industrial	Промышленные
+Commercial	Торговые
+Traditional	Традиционные
+Stay	Остаться
+Drop M37 Ithaca	Бросить Ithaca M37
+Reinforcements : G	Подкрепление: G
+Follow	За мной
+Whistle	Свистнуть
+Housing:	Жильё:
+Electricity:	Электричество:
+HP: XXX	Здоровье: XXX
+Front\nView	Вид\nспереди
+Reserves	Резерв
+Mortar	Миномёт
+Food:	Продовольствие:
+Field\nKitchen	Полевая\nкухня
+hold	удерживать
+X: Radiator	X: Радиатор
+X: Misc.	X: Прочее
+X: Tires	X: Шины
+X: Interior	X: Салон
+B: Back	B: Назад
+Storage	Склад
+Combat Knife	Боевой нож
+Single	Одиночный
+Airstrike : B	Авиаудар: B
+Dress Code:	Форма одежды:
+Rocket Artillery	Реактивная артиллерия
+Transfer	Перевести
+International Flights:	Международные рейсы:
+Change Projectile	Сменить боеприпас
+Mercenaries:	Наёмники:
+Name	Имя
+Throw	Бросить
+Napalm : N	Напалм: N
+Rearm & refuel	Пополнить боезапас и заправиться
+Saber	Сабля
+Transm./ Receiver	Передатчик / приёмник
+Voltage (V): 4.5	Напряжение (В): 4,5
+Resupply : V	Снабжение: V
+Enter	Войти
+Camp\nFire	Костёр
+Attack\nBase	Атаковать\nбазу
+Equipment:	Снаряжение:
+Freq.(MHz): 5.5	Частота (МГц): 5,5
+Channel: Army HQ	Канал: штаб армии
+Direction: XXX	Направление: XXX
+Projectile:	Боеприпас:
+Building Type:	Тип сооружения:
+Services & Statistics:	Услуги и показатели:
+Revolver	Револьвер
+Info:	Сведения:
+Unirrigated	Без орошения
+Power:	Мощность:
+Fighter	Истребитель
+Security	Охрана
+Residents	Жители
+Artillery	Артиллерия
+Map	Карта
+Health	Здоровье
+Inventory	Инвентарь
+Rank	Звание
+Squad	Отделение
+Missions	Задания
+Mission	Задание
+Objective	Цель
+Objectives	Цели
+Mission Complete	Задание выполнено
+Mission Completed	Задание выполнено
+Mission Failed	Задание провалено
+Abort Mission	Прервать задание
+Squad Leader	Командир отделения
+Rifleman	Стрелок
+Medic	Санитар
+Radioman	Радист
+Grenadier	Гранатомётчик
+Machine Gunner	Пулемётчик
+Combat Engineer	Военный инженер
+Sapper	Сапёр
+Military Police	Военная полиция
+Sergeant	Сержант
+Lieutenant	Лейтенант
+Captain	Капитан
+Major	Майор
+Colonel	Полковник
+General Officer	Генерал
+Corporal	Капрал
+Private First Class	Рядовой первого класса
+Specialist	Специалист
+Supply Point	Пункт снабжения
+Barracks	Казармы
+Base Camp	Базовый лагерь
+Fire Support Base	База огневой поддержки
+Air Base	Авиабаза
+Naval Base	Военно-морская база
+Command Outpost	Командный пост
+Command Post	Командный пункт
+Field Hospital	Полевой госпиталь
+Helipad	Вертолётная площадка
+Repair Pad	Ремонтная площадка
+Airstrip	Взлётная полоса
+Guard Tower	Сторожевая вышка
+Trench	Траншея
+Bunker	Бункер
+Sandbags	Мешки с песком
+Checkpoint	КПП
+Ammo	Боеприпасы
+Fuel	Топливо
+Supplies	Припасы
+Rations	Пайки
+Munitions	Боеприпасы
+Morale	Боевой дух
+Unarmed	Без оружия
+Enemy	Противник
+Friendly	Союзник
+Wounded	Ранен
+Killed	Погиб
+Unknown	Неизвестно
+Status:	Состояние:
+Distance:	Расстояние:
+Speed:	Скорость:
+Altitude:	Высота:
+Reinforcements	Подкрепление
+Resupply	Снабжение
+Repair	Ремонт
+Refuel	Заправить
+Rearm	Пополнить боезапас
+Passengers	Пассажиры
+Driver	Водитель
+Pilot	Лётчик
+Copilot	Второй пилот
+Gunner	Стрелок
+Engine	Двигатель
+Landing Gear	Шасси
+Flaps	Закрылки
+Throttle	Тяга
+Brake	Тормоз
+Rudder	Руль направления
+Warning	Внимание
+Smoke	Дым
+Smoke Grenade	Дымовая граната
+Binoculars	Бинокль
+Entrenchment Tool	Сапёрная лопата
+Knife	Нож
+First Aid	Первая помощь
+Morphine	Морфин
+Bandage	Бинт
+Super Glue	Суперклей
+Healing	Лечение
+Use	Использовать
+Drop	Бросить
+Equip	Взять
+Unequip	Убрать
+Take	Взять
+Buy	Купить
+Sell	Продать
+Sell All	Продать всё
+Talk	Поговорить
+Give	Передать
+Fast Travel	Быстрое перемещение
+Saigon	Сайгон
+Danang	Дананг
+Da Nang	Дананг
+Hanoi	Ханой
+Hue	Хюэ
+Pleiku	Плейку
+Cam Ranh	Камрань
+Vung Tau	Вунгтау
+Phnom Penh	Пномпень
+Vientiane	Вьентьян
+Pakse	Паксе
+Khe Sanh	Кхешань
+Quang Tri	Куангчи
+DMZ	ДМЗ
+Mekong Delta	Дельта Меконга
+Ho Chi Minh Trail	Тропа Хо Ши Мина
+Kansota City	Кансота-Сити
+Press 4 to close carried radio	Нажмите 4, чтобы убрать рацию
+Press 4 to use carried radio	Нажмите 4, чтобы воспользоваться рацией
+Press E to equip	Нажмите E, чтобы взять
+Press E to unequip	Нажмите E, чтобы убрать
+Press G to Request Extraction	Нажмите G, чтобы запросить эвакуацию
+Press G to apply	Нажмите G, чтобы подать заявление
+Press Z to sleep.	Нажмите Z, чтобы лечь спать.
+You changed the track	Дорожка переключена
+Mods: 1	Модификации: 1
+Ammo: 10	Боезапас: 10
+Ammo: 0.5	Боезапас: 0,5
+Naval	Морские
+Charge	В атаку
+	SoldiersChargeForwardButtonF4/NameText	Charge	Атака
+Stats:	Статистика:
+Electricity	Электричество
+Deploy\nTroops	Развернуть\nвойска
+Fuse Timer: 0.5	Взрыватель: 0,5 с
+Musket	Мушкет
+Structure: 100	Прочность: 100
+Shell (Expl.)	Фугасный снаряд
+Column	Колонна
+Barbed\nWire	Колючая\nпроволока
+Connected	Есть соединение
+Mortar\nBarge	Миномётная\nбаржа
+Targets Hit: 0 / 4	Поражено целей: 0 / 4
+Army:	Армия:
+Weak	Слабый
+Kills:	Убито:
+Military Advisor	Военный советник
+Identity Card:	Удостоверение:
+Light Vehicles	Лёгкая техника
+Aircrafts	Авиация
+Light Vehicles:	Лёгкая техника:
+Average	Средний
+Aircrafts:	Авиация:
+Truck	Грузовик
+Skills	Навыки
+Health: 100	Здоровье: 100
+Ship Type	Тип судна
+Binoc.	Бинокль
+Not Connected!	Нет связи!
+Production	Производство
+Steamer\nGunboat	Паровая\nканонерка
+Retry	Повторить
+Region:	Регион:
+SMG	Пистолет-пулемёт
+Production:	Производство:
+Tanks	Танки
+USA:	США:
+Required	Требуется
+Rested	Отдохнул
+Man defenses	Занять укрепления
+Size: XXXXXX	Размер: XXXXXX
+Budget:	Бюджет:
+Tank	Танк
+Pressure: 0	Давление: 0
+Loyalty: xxx	Лояльность: xxx
+Losses:	Потери:
+Depth: XXXXm	Глубина: XXXX м
+Report	Доклад
+Cannon	Пушка
+Small\nHouse	Малый\nдом
+Board\nTroops	Посадить\nвойска
+Howitzer	Гаубица
+Dig	Копать
+Large\nBuilding	Большое\nздание
+Fuel: XXX	Топливо: XXX
+No Reserves!\nDraft More Soldiers!	Нет резерва!\nПризовите солдат!
+Machine Gun	Пулемёт
+Army Tent	Армейская палатка
+Medium\nHouse	Средний\nдом
+Crouch	Пригнуться
+Line	Шеренга
+Fire Support : F	Огневая поддержка: F
+Pickup\nTroops	Забрать\nбойцов
+Request\nTarget	Запросить\nцель
+Aircraft	Воздушная техника
+Arrest	Задержать
+Weather\nReport	Сводка\nпогоды
+Code\nRed!	Красный\nкод!
+Night\nRaid	Ночной\nрейд
+Go to\nWaypoint	К точке\nмаршрута
+Rally\nTroops	Собрать\nбойцов
+Anti Air Missile	Зенитная ракета
+War\nReport	Боевая\nсводка
+SA-2\nRadar	РЛС\nС-75
+Send\nScouts	Выслать\nразведку
+Water\nWell	Колодец
+Field\nHospital	Полевой\nгоспиталь
+Defend\nOnly	Только\nоборона
+Barrage	Заградительный огонь
+Defend\nBase	Оборонять\nбазу
+Air\nstrike	Авиаудар
+Concrete\nBunker	Бетонный\nбункер
+Field\nReport	Доклад\nс места
+Tent	Палатка
+Save\nAmmo	Беречь\nбоезапас
+Fast\nFire	Беглый\nогонь
+Request\nTroops	Запросить\nбойцов
+Basename	Название базы
+Color : V	Цвет: V
+AN/APQ-120 Radar	РЛС AN/APQ-120
+Electronics:	Электроника:
+Air to Air Missiles:	Ракеты «воздух — воздух»:
+M61 Vulcan 20mm	20-мм пушка M61 Vulcan
+Req. new Mission : F9	Запросить задание: F9
+Change Loadout	Изменить вооружение
+Machine Gun:	Пулемёт:
+Total Payload:	Общая нагрузка:
+Fortify\nVillage	Укрепить\nдеревню
+Loadout:	Вооружение:
+Rockets / Missiles:	Неуправляемые / управляемые ракеты:
+Req. CAS Mission : F10	Запросить авиаподдержку: F10
+V: Ammo Type	V: Тип боеприпаса
+Hydra 70mm Rockets	70-мм ракеты Hydra
+Airlift : H	Перевозка по воздуху: H
+Bench	Скамья
+Antique	Антиквариат
+V: Arrow Type	V: Тип стрелы
+Leave\nBunker	Покинуть\nбункер
+Tow\nBarge	Буксировать\nбаржу
+Fire\nSignal\nFlare	Подать\nсигнал\nракетой
+Break\nForm.	Разомкнуть\nстрой
+Mininum	Минимум
+IR\nFlare	Тепловая\nловушка
+Build\nShips	Строить\nкорабли
+Outpost	Пост
+Connection:	Связь:
+Repair\nTool	Ремонтный\nинструмент
+Mount	Занять место
+Water\nReservoir	Водохранилище
+Allow	Разрешить
+Use Gun	Встать к орудию
+Repeating Rifle	Магазинная винтовка
+Sled	Сани
+Value	Значение
+Throttle: XXX	Тяга: XXX
+Down	Вниз
+M1 Helmet	Каска M1
+M1 Helmet\n-Explosive. Dmg	Каска M1\nСнижает урон от взрывов
+Jacket	Куртка
+Jacket\nNo Effect	Куртка\nБез эффекта
+Trousers	Брюки
+Trousers\nNo Effect	Брюки\nБез эффекта
+Healthy	Здоров
+M79 Grenade Launcher	Гранатомёт M79
+Meds	Медицина
+Ration	Паёк
+Follow\nMenu	Меню\nследования
+Halt\nMenu	Меню\nостановки
+Action\nMenu	Меню\nдействий
+All\nFollow	Все\nза мной
+Waypoint	Точка маршрута
+	SoldiersChargeForwardButtonF4/WaypointText	Waypoint	Маршрут
+Loading Region...	Загрузка региона…
+Loading	Загрузка
+Loading.	Загрузка.
+Loading..	Загрузка..
+Entering Saigon Region	Вход в регион Сайгон
+Blackhorse Base Camp	База Блэкхорс
+New Mission	Новое задание
+Orders	Приказы
+Mission:	Задание:
+Hint: click <Tab> for Objectives screen	Совет: нажмите Tab, чтобы открыть список целей
+Straw Hat	Соломенная шляпа
+Straw Hat\n+Camo	Соломенная шляпа\nМаскировка
+Bl. Pajamas Shirt	Чёрная рубаха
+Bl. Pajamas Shirt\n+Night Camo	Чёрная рубаха\nНочная маскировка
+Bl. Pajamas Pants	Чёрные штаны
+Bl. Pajamas Pants\n+Night Camo	Чёрные штаны\nНочная маскировка
+Time	Время
+Gren.	Граната
+Hué S1	Хюэ, сектор 1
+105mm\nHowitzer	105-мм\nгаубица
+122mm\nHowitzer	122-мм\nгаубица
+203mm\nHowitzer	203-мм\nгаубица
+76mm \nHowitzer	76-мм\nгаубица
+AA\nGun	Зенитное\nорудие
+AFVN\nStation	Радиостанция\nAFVN
+AP\nMine	Противопехотная\nмина
+AT\nMine	Противотанковая\nмина
+AT\nRifle	Противотанковое\nружьё
+Add to\nFormation	Добавить\nв строй
+Air\nStrip	Взлётная\nполоса
+Airforce\nBarracks	Казармы\nВВС
+Ambush	Засада
+Antenna	Антенна
+Armorer	Оружейник
+Armory	Оружейная
+Army\nCheck\nPoint	Армейский\nКПП
+Artillery\nBarracks	Казармы\nартиллеристов
+Attack	Атака
+Attack Base	Атаковать базу
+B: Board	B: Сесть
+B:Board	B: Сесть
+Bamboo\nHut	Бамбуковая\nхижина
+Banana Palm	Банановая пальма
+Alert	Тревога
+At\nEase	Вольно
+Be\nQuiet	Тихо
+Cigs.	Сигареты
+Cmdr.	Командир
+Destroy Base	Уничтожить базу
+Dig\nIn	Окопаться
+Dynamite	Динамит
+Fall\nBack	Отступить
+Find\nCover	В укрытие
+First Aid Kit	Аптечка
+Flak\nVest	Бронежилет
+Hand Grenade	Ручная граната
+Hatch	Люк
+Heal	Лечить
+Hold\nFire	Не открывать\nогонь
+Hold\nPos	Держать\nпозицию
+Hold Ranks	Сохранять строй
+Kill\nCivs	Убить\nмирных
+Loader	Заряжающий
+Manual	Ручной
+Meat	Мясо
+Mine M16	Мина M16
+Molotov	Коктейль Молотова
+Name Surname	Имя Фамилия
+Open\nFire	Открыть\nогонь
+Pills	Таблетки
+Prone	Лечь
+Raw Meat	Сырое мясо
+Regroup	Перегруппироваться
+Sapper Charge	Сапёрный заряд
+Sapper\ncharge	Сапёрный\nзаряд
+Set\nRange	Задать\nдальность
+Spread\nOut	Рассредоточиться
+Strat.\nHamlet\nProgram	Программа\nзащищённых\nдеревень
++Soldiers	+Солдаты
+AA Gun	Зенитное орудие
+AT Rifle	Противотанковое ружьё
+Auto Cannon	Автоматическая пушка
+Biplane\nTrainer	Учебный\nбиплан
+Ground Attack	Штурмовик
+Gunship	Ударный вертолёт
+Heavy\nArtillery	Тяжёлая\nартиллерия
+IFV	БМП
+MBT	Основной танк
+Medicine	Медицина
+Minibus	Микроавтобус
+Pickup T.	Пикап
+Propeller\nTrainer	Учебный винтовой\nсамолёт
+Rockets	Ракеты
+Trainer	Учебный
+Assault Rifle	Автомат
+Bayonet	Штык
+Bamboo	Бамбук
+Claymore Mine	Мина «Клеймор»
+Concussion	Ударная волна
+Demolition	Подрывной
+Flamethrower	Огнемёт
+Fragmentation	Осколочный
+General Purpose	Общего назначения
+Incendiary	Зажигательный
+Lighter	Зажигалка
+Machete	Мачете
+Non Issue	Нештатный
+Smoke Grenade, Green	Зелёная дымовая граната
+Smoke Grenade, Red	Красная дымовая граната
+Smoke Grenade, White	Белая дымовая граната
+Smoke Grenade, Yellow	Жёлтая дымовая граната
+White Phosphorus	Белый фосфор
+anti pers	противопехотный
+anti tank	противотанковый
+Bonfire	Костёр
+Camp	Лагерь
+Change\nBuild	Сменить\nсооружение
+Cook\nMeat	Приготовить\nмясо
+Destr	Снести
+Drop\nConstr.\nSupplies	Выложить\nстройматериалы
+Drop\nSup.	Выложить\nприпасы
+Forward	Вперёд
+Left	Влево
+Right	Вправо
+Level	Выровнять
+Light Fuse	Зажечь фитиль
+Pin	Чека
+Pull Pin	Выдернуть чеку
+Supply\nPoint	Пункт\nснабжения
+Tunnel	Тоннель
+Ammo Resupply : F	Пополнить боезапас: F
+Artillery : B	Артиллерия: B
+BTR60 : L	БТР-60: L
+Gunship : J	Ударный вертолёт: J
+Medevac : K	Медэвакуация: K
+Mi8 Air support : J	Авиаподдержка Ми-8: J
+Mi8 Airlift : H	Переброска на Ми-8: H
+Request BTR60 : J	Запросить БТР-60: J
+Request PT76 : B	Запросить ПТ-76: B
+Request T55 : O	Запросить Т-55: O
+Request Truck : H	Запросить грузовик: H
+Resupply : F	Снабжение: F
+Rocket Artillery : O	Реактивная артиллерия: O
+Truck : K	Грузовик: K
++1 Bandage	+1 бинт
++1 Food Ration	+1 паёк
++1 Magazine	+1 магазин
++1 Sec. Ammo	+1 боезапас дополнительного оружия
++2 Handgrenades	+2 ручные гранаты
+Civ. Interactions	Общение с мирными жителями
+Construction Supplies+	Стройматериалы+
+M79 Flachettes	Стреловидные боеприпасы M79
+Melee Weap Dmg+	Урон в ближнем бою+
+Squad Fire Accuracy+	Меткость отделения+
+Squad Xp Gain+	Прирост опыта отделения+
+Stamina+	Выносливость+
+Strength+	Сила+
+Ammo Box	Ящик боеприпасов
+Bow	Лук
+Camera	Фотоаппарат
+Crossbow	Арбалет
+Fuel Can	Канистра
+Ground\nRadar	Наземная\nРЛС
+Sensor	Датчик
+AN/PRR9 Radio: Improved antenna	Рация AN/PRR-9: улучшенная антенна
+AN/PRR9:	AN/PRR-9:
+AN/PRR9: High volt. electret capacitor	AN/PRR-9: высоковольтный конденсатор
+AN/PRR9: New battery	AN/PRR-9: новая батарея
+Cleaning and lubrication:	Чистка и смазка:
+Gas port enlargement:	Расширение газоотводного отверстия:
+Heavy buffer spring:	Усиленная возвратная пружина:
+Muzzle brake (improvised):	Самодельный дульный тормоз:
+Cost: None	Бесплатно
++100% Range	Дальность +100%
++50% Battery	Заряд +50%
++Mag. capacity\nLow Reliability	Магазин увеличенной ёмкости\nНизкая надёжность
++Reliability	Надёжность+
+Trickle charge\n100% per 24h	Подзарядка\n100% за сутки
+Attack : G	Атака: G
+CBU87 Airstrike : L	Авиаудар CBU-87: L
+Follow : F	Следовать: F
+Gunship support : J	Поддержка вертолётов: J
+Helis Attack : G	Вертолётам атаковать: G
+Helis Follow : H	Вертолётам следовать: H
+Req. Rescue : H	Запросить спасение: H
+General Information:	Общие сведения:
+No operation active...	Нет активной операции…
+No orders yet...	Приказов пока нет…
+Barbed Wire	Колючая проволока
+Claymore Mines	Мины «Клеймор»
+Perimeter Defenses	Укрепления периметра
+Rally all squads to base	Собрать все отделения на базе
+Request deployment	Запросить развёртывание
+Trenches	Траншеи
+Crouched (Ctrl)	Пригнувшись (Ctrl)
+Prone (Z)	Лёжа (Z)
+Running (shift)	Бег (Shift)
+Squad Holding Fire!	Отделение сдерживает огонь!
+Wheelchair	Кресло-коляска
+Accept : F10	Принять: F10
+Reject : F11	Отклонить: F11
+Helis Return : B	Вертолётам вернуться: B
+Drop Weapon	Бросить оружие
+Give to Squad Member	Передать бойцу отделения
+Plant C4 Explosive	Заложить заряд C4
+pickup M16A1	подобрать M16A1
+search	обыскать
+Req. Ammo drop	Запросить сброс боеприпасов
+Req. EVAC	Запросить эвакуацию
+Req. Reinforcements	Запросить подкрепление
+Armourer mods.:	Доработки у оружейника:
+Come back when you have unlocked AN/PRR9 Radio	Возвращайтесь, когда откроете рацию AN/PRR-9
+Electronics repairs and modifications:	Ремонт и доработка электроники:
+Strategic Hamlet Program:	Программа защищённых деревень:
+Age:	Возраст:
+Gender:	Пол:
+Height:	Рост:
+LMB: Take pic	ЛКМ: сделать снимок
+V: Wide/Narrow	V: широкий / узкий
+BE READY TO\nTAKE CONTROL!	ПРИГОТОВЬТЕСЬ\nПРИНЯТЬ УПРАВЛЕНИЕ!
+Request fire support	Запросить огневую поддержку
+Welding Torch	Сварочная горелка
+Welding\nTorch	Сварочная\nгорелка
+Wrench	Гаечный ключ
+Army Base	Военная база
+Support:	Поддержка:
+Channel: Base Com.	Канал: командование базы
+Channel: Emergency	Канал: аварийный
+Skills and Statistics:	Навыки и статистика:
+Device	Устройство
+Retrieve Supply Point	Забрать пункт снабжения
+LMB or RMB to Detonate!	ЛКМ или ПКМ для подрыва!
+LMB: place, RMB: detonate	ЛКМ: установить, ПКМ: подорвать
+Recruit A.R.V.N. unit	Призвать бойца АРВ
+Loadout Name	Название комплекта
+Standard	Стандартный
+Paddy\nKnife	Нож для\nрисовых полей
+IR Missile: Locked	ИК-ракета: захват цели
+K-13 Missile: Locked	Ракета К-13: захват цели
+Rifle	Винтовка
+Sniper Rifle	Снайперская винтовка
+Brigadier General,	Бригадный генерал,
+General,	Генерал,
+Check\nPapers	Проверить\nдокументы
+Pet	Погладить
+Check\nPassport	Проверить\nпаспорт
+Recruit\nSoldier	Призвать\nсолдата
+II Corps H.Q.:	Штаб II корпуса:
+Incoming Radio Transm.:	Входящее радиосообщение:
+VP	ОП
+Your\nBase	Ваша\nбаза
+LZ	Площадка посадки
+Buy Hamburger	Купить гамбургер
+Staging Area	Район сбора
+Main Objective	Главная цель
+Armourer	Оружейник
+Bus	Автобус
+Buy Coffee	Купить кофе
+Job applications accepted	Принимаем заявления на работу
+Truck Driver\nJob	Работа\nводителем
+LAOS	ЛАОС
+Retrieve Weapons (G)	Забрать оружие (G)
+FSB	База огневой поддержки
+Buy Donuts	Купить пончики
+Buy Pizza slice	Купить кусок пиццы
+Buy Beer	Купить пиво
+Buy Chicken	Купить курицу
+Buy Taco	Купить тако
+-Explosive Dmg x2\nWeight: 22 lb	Защита от взрывов x2\nВес: 22 фнт.
+!\nModified M1 Helmet\n400$	!\nДоработанная каска M1\n400 $
+!\nHeavy Flak Jacket\n500$	!\nТяжёлый бронежилет\n500 $
+!\nT61-5 Flak Jacket\n1000$	!\nБронежилет T61-5\n1000 $
+!\nIncendiary Ammo\n25$	!\nЗажигательные патроны\n25 $
+-Expl. Damage x1.25, -25% Head Bullet Dmg\nweight: 7 lb	Защита от взрывов x1,25. Урон от пуль в голову −25%.\nВес: 7 фнт.
+!\nVariable Body Armor (VBA)\n2000$	!\nмодульный бронежилет VBA\n2000 $
+Patriot Arsenal\nGunshop	Оружейный магазин\n«Патриот»
+SF Camp	Лагерь спецназа
+CAMBODIA	КАМБОДЖА
+Sell Weed\n(wholesale)	Продать марихуану\n(оптом)
+ARVN Base	База АРВ
+Operations	Операции
+Op	Операция
+Your Squad	Ваше отделение
+REPUBLIC OF VIETNAM	РЕСПУБЛИКА ВЬЕТНАМ
+Bank	Банк
+FOB	Передовая база
+Cash & Gold	Наличные и золото
+Cash	Наличные
+Withdraw	Снять
+Deposit	Внести
+Munitions:	Боеприпасы:
+Rations:	Пайки:
+***  Request  ***\n\nUrgent delivery!	*** Заявка ***\n\nСрочная доставка!
+Improved\nJungle Boots\n300$	Улучшенные ботинки\nдля джунглей\n300 $
+M79 Bandolier\n250$	Патронташ M79\n250 $
++3 M79 Ammo	+3 выстрела для M79
++10% Run speed	Скорость бега +10%
++Mental Health\n-Faith	Психическое здоровье +\nВера −
+Magazine\n25$	Магазин\n25 $
++3 Hand Grenades	+3 ручные гранаты
+M56 Ammo Pouch\n250$	Подсумок M56\n250 $
++2 mags	+2 магазина
+M1944\nHand Grenade Pouch\n150$	Подсумок M1944\nдля гранат\n150 $
+Mining\nGhost Town	Заброшенный\nшахтёрский городок
+THAILAND	ТАИЛАНД
+Target Area	Район цели
+STATION	СТАНЦИЯ
+Criminal Evidence	Вещественные доказательства
+Board\nPlane	Посадка\nна самолёт
+Entering Laos	Вход в Лаос
+Entering Mekong Region	Дельта Меконга
+Entering Highlands Region	Центральное нагорье
+Entering DMZ Region	Демилитаризованная зона
+Entering North Vietnam	Вход в Северный Вьетнам
+Entering Cambodia	Вход в Камбоджу
+Entering Thailand	Вход в Таиланд
+Entering U.S.A.	Вход в США
+Entering U.S.S.R.	Вход в СССР
+Lightly Injured	Слегка ранен
+Badly Wounded	Тяжело ранен
+Critically Wounded	Критическое ранение
+Unconscious	Без сознания
+Saving...	Сохранение…
+
+(Mission)	(Задание)
+Mission Target	Цель задания
+VietnamMain	ObjectivePrimary	TARGET	ЦЕЛЬ
+Request new Mission	Запросить задание
+Call Squad to this base	Вызвать отделение на базу
+Request Reinforcements	Запросить подкрепление
+Base Management	Управление базой
+Base Command\n(new base)	Командный пункт\n(новая база)
+Outpost\nCommand	Командный пункт\nзаставы
+FSB\nCommand	Командный пункт\nбазы огневой поддержки
+Bunker\nCommand	Командный\nбункер
+Castle\nCommand	Командный пункт\nв крепости
+Comms\nBunker	Бункер\nсвязи
+Fuel\nDepot	Склад\nтоплива
+Munitions\nStorage	Склад\nбоеприпасов
+Munitions\nWorkshop	Мастерская\nбоеприпасов
+Supply\nDump	Склад\nприпасов
+Repair\nPad	Ремонтная\nплощадка
+Electro.\nRepair	Ремонт\nэлектроники
+Resupply\n&\nRepair	Снабжение\nи\nремонт
+Barracks\nSmall	Малые\nказармы
+Barracks\nMedium	Средние\nказармы
+Barracks\nBig	Большие\nказармы
+Large\nBarracks	Большие\nказармы
+Infantry\nBarracks	Казармы\nпехоты
+Tank\nBarracks	Казармы\nтанкистов
+Big Field\nHospital	Большой полевой\nгоспиталь
+Shower	Душ
+Mess\nHall	Полевая\nстоловая
+Latrine	Уборная
+Morgue	Морг
+Chapel\nTent	Походная\nчасовня
+Chapel	Часовня
+Dog\nHouse	Собачья\nбудка
+Water\nTank	Бак\nдля воды
+Water\nTower	Водонапорная\nбашня
+Water\nPump	Водяной\nнасос
+Shooting\nRange	Учебное\nстрельбище
+Obstacle\nCourse	Полоса\nпрепятствий
+Floating\nDock	Плавучий\nпричал
+Control\nTower	Диспетчерская\nвышка
+Guard\nTower	Сторожевая\nвышка
+Small\nTower	Малая\nвышка
+Medium\nTower	Средняя\nвышка
+Big\nTower	Большая\nвышка
+Huge\nAntenna	Большая\nантенна
+Barbed\nWire\nFence	Забор\nиз колючей\nпроволоки
+Barbed\nWire X4	Колючая\nпроволока ×4
+Brick\nWall	Кирпичная\nстена
+Concrete\nBarrier	Бетонное\nзаграждение
+Dragon\nTeeth	Противотанковые\nнадолбы
+Hedgehog	Противотанковый ёж
+Sandbag\nLine	Вал из\nмешков
+Sandbag\nCircle	Кольцо из\nмешков
+Sandbag\nBlock	Блок из\nмешков
+Sandbag\nCastle	Укрепление\nиз мешков
+MG\nNest	Пулемётное\nгнездо
+Bunker\nSmall	Малый\nбункер
+Bunker\nMedium	Средний\nбункер
+Bunker\nBig	Большой\nбункер
+Bunker\nCovered	Крытый\nбункер
+Conrete\nAT Bunker	Бетонный\nпротивотанковый бункер
+Defend Base	Защищать базу
+Fortify	Укрепить позицию
+Stand\nGround	Держать\nпозицию
+Setup\nAmbush	Устроить\nзасаду
+Search\nVillage	Обыскать\nдеревню
+Burn\nVillage	Сжечь\nдеревню
+Tax\nVillage	Собрать налог\nс деревни
+Rice Tax	Налог рисом
+VietnamMain	RecruitText	Recruit	Набрать бойцов
+AmericaMain	RecruitText	Recruit	Нанять
+HawaiiMain	RecruitText	Recruit	Нанять
+SiberiaMain	RecruitText	Recruit	Нанять
+Muster\nTroops	Собрать\nбойцов
+Disembark\nSoldiers	Высадить\nбойцов
+Operate\nMortar	Сесть за\nминомёт
+Exit\nMortar	Отойти от\nминомёта
+Operate\nArtillery	Сесть за\nорудие
+Exit\nArtillery	Отойти от\nорудия
+Enter\nTunnel	Войти в\nтоннель
+Exit\nTunnel	Выйти из\nтоннеля
+Hold down\nto aim!	Удерживайте\nдля прицела
+Hold Fire button\ndown to set fuse!	Удерживайте огонь,\nчтобы задать задержку
+press "G" to inspect boat	G: досмотреть лодку
+(Press Flags to set target)	(Нажмите на флаг, чтобы указать цель)
+(Req. Artillery support)	(Нужна поддержка артиллерии)
+Set\nTarget	Указать\nцель
+Mark\nTarget	Отметить\nцель
+Provide\nTarget	Передать\nцель
+Send\ntarget\nCoords	Передать\nкоординаты\nцели
+Fast\nTravel	Быстрое\nперемещение
+Request\nTransfer	Запросить\nпереброску
+Quit\n&\nSave	Сохранить\nи\nвыйти
+G:Change Side	G: сменить сторону
+E: Enter	E: войти
+E:Exit	E: выйти
+E: Exit	E: выйти
+E: Pilot	E: за штурвал
+F:Pilot	F: за штурвал
+F: DoorGun	F: бортовой пулемёт
+J:DoorGun	J: бортовой пулемёт
+F:Turret	F: в башню
+H:Hover	H: зависнуть
+H: Hatch	H: люк
+U:Engine	U: двигатель
+U:Bombsight	U: бомбовый прицел
+L:Land	L: посадка
+C:Freelook	C: свободный обзор
+V:View	V: вид
+V: View	V: вид
+V: Scope	V: оптика
+G: Bipod	G: сошки
+G:Lift Cargo	G: поднять груз
+G:Drop Cargo	G: сбросить груз
+J: Carry	J: нести
+J: Drop	J: бросить
+N:Deploy	N: развернуть
+N: Deploy	N: развернуть
+F4: Waypoint	F4: точка маршрута
+LMB: Fire	ЛКМ: огонь
+RMB: Aim	ПКМ: прицел
+RMB: Place	ПКМ: поставить
+Alt+LMB: Info	Alt+ЛКМ: сведения
+WASD: Control	WASD: управление
+Space: Brake	Space: тормоз
+LOADING\nREGION	ЗАГРУЗКА\nРЕГИОНА

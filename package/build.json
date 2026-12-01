@@ -1,0 +1,10 @@
+{
+  "steamApp": 1837480,
+  "testedSteamBuild": 26638604,
+  "requiredFiles": [
+    "UnityPlayer.dll",
+    "GameAssembly.dll",
+    "Vietnam War_Data/globalgamemanagers",
+    "Vietnam War_Data/il2cpp_data/Metadata/global-metadata.dat"
+  ]
+}
