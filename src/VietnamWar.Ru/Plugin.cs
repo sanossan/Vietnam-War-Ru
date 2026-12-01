@@ -1,0 +1,313 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Text.Json;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
+using HarmonyLib;
+using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace VietnamWar.Ru;
+
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.1.0")]
+public sealed class Plugin : BasePlugin
+{
+    private const string ChargeButton = "SoldiersChargeForwardButtonF4";
+    private const string ChargeCaption = ChargeButton + "/NameText";
+    private const string WaypointCaption = ChargeButton + "/WaypointText";
+
+    internal static Catalog Locale = null!;
+    internal static ManualLogSource Logger = null!;
+    internal static ConfigEntry<bool> Survey = null!;
+    internal static Font? Cyrillic;
+    private static readonly Dictionary<int, byte[]> FontGlyphs = new();
+
+    public override void Load()
+    {
+        string directory = Path.Combine(Paths.PluginPath, "VietnamWar.Ru", "ru");
+        Locale = new Catalog(directory);
+        Logger = Log;
+        Survey = Config.Bind("Diagnostics", "Survey", false, "Записывать неизвестные экранные строки.");
+        Cyrillic = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        var harmony = new Harmony("vietnamwar.ru");
+        Patch(harmony, AccessTools.PropertySetter(typeof(Text), nameof(Text.text)), nameof(TranslateText));
+        Patch(harmony, AccessTools.PropertySetter(typeof(TextMesh), nameof(TextMesh.text)), nameof(TranslateMesh));
+        LocalizationBehaviour.ScanUiPeriodically = !Patch(harmony,
+            AccessTools.DeclaredMethod(typeof(Text), "OnEnable"), nameof(TranslateEnabledText), postfix: true);
+        AddComponent<LocalizationBehaviour>();
+        Log.LogInfo($"ru: {Locale.TextCount} строк.");
+    }
+
+    private bool Patch(Harmony harmony, MethodInfo? method, string handler, bool postfix = false)
+    {
+        if (method is null)
+        {
+            Log.LogWarning($"Не найден метод Unity для {handler}.");
+            return false;
+        }
+
+        try
+        {
+            var patch = new HarmonyMethod(typeof(Plugin), handler);
+            if (postfix)
+                harmony.Patch(method, postfix: patch);
+            else
+                harmony.Patch(method, prefix: patch);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.LogWarning($"Не удалось подключиться к {method}: {ex.Message}");
+            return false;
+        }
+    }
+
+    private static void TranslateEnabledText(Text __instance) => CheckText(__instance, SceneName);
+
+    internal static void CheckText(Text? label, string scene)
+    {
+        if (!label || !label!.isActiveAndEnabled)
+            return;
+        var source = label.text;
+        if (string.IsNullOrWhiteSpace(source))
+            return;
+        var name = label.name;
+        var context = TextContext(label, name, source);
+        var replacement = Locale.Translate(scene, context, source);
+        if (replacement is not null)
+        {
+            ApplyFont(label, context, source, replacement);
+            if (replacement != source)
+            {
+                ObserveTranslation(scene, name, source, replacement);
+                label.text = replacement;
+            }
+        }
+        else if (Survey.Value && !source.Any(character => character is >= '\u0400' and <= '\u04ff'))
+            ObserveText(scene, name, source);
+    }
+
+    private static void TranslateText(Text __instance, ref string __0)
+    {
+        if (!__instance || string.IsNullOrEmpty(__0))
+            return;
+        var scene = SceneName;
+        var name = __instance.name;
+        var context = TextContext(__instance, name, __0);
+        var translation = Locale.Translate(scene, context, __0);
+        if (translation is not null)
+        {
+            ApplyFont(__instance, context, __0, translation);
+            ObserveTranslation(scene, name, __0, translation);
+            __0 = translation;
+        }
+        else
+            ObserveText(scene, name, __0);
+    }
+
+    private static string TextContext(Text label, string name, string source)
+    {
+        if (name == "NameText" && source.Trim() == "Charge" && label.transform.parent?.name == ChargeButton)
+            return ChargeCaption;
+        if (name == "WaypointText" && source.Trim() == "Waypoint" && label.transform.parent?.name == ChargeButton)
+            return WaypointCaption;
+        return name;
+    }
+
+    private static void TranslateMesh(TextMesh __instance, ref string __0)
+    {
+        if (!__instance || string.IsNullOrEmpty(__0))
+            return;
+        var translation = Locale.Translate(SceneName, __instance.name, __0);
+        if (translation is not null)
+        {
+            NativeUnity.EnsureMeshFont(__instance, translation);
+            __0 = translation;
+        }
+    }
+
+    internal static void ApplyFont(Text label, string name, string source, string translated)
+    {
+        if (Cyrillic && !HasCyrillic(label.font, translated))
+            label.font = Cyrillic;
+        if (!label.resizeTextForBestFit && label.fontSize >= 12 && label.verticalOverflow == VerticalWrapMode.Truncate)
+        {
+            label.resizeTextMaxSize = label.fontSize;
+            label.resizeTextMinSize = Math.Max(10, label.fontSize * 3 / 4);
+            label.resizeTextForBestFit = true;
+        }
+        if (name is "SkillGainLine1" or "SkillGainLine2" or "SkillGainLine3" or "SkillGainLine4" && label.resizeTextForBestFit)
+        {
+            int minimum = Math.Max(10, label.resizeTextMaxSize / 2);
+            if (label.resizeTextMinSize > minimum)
+                label.resizeTextMinSize = minimum;
+        }
+        if (name == ChargeCaption)
+        {
+            // Leave room for both outlines at the bottom of the F4 button.
+            var rect = label.rectTransform;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -7);
+        }
+        if (name == "TextShadow" && label.resizeTextForBestFit)
+            MatchButtonShadow(label, source, translated);
+    }
+
+    private static void MatchButtonShadow(Text foreground, string source, string translated)
+    {
+        // The career buttons call the white foreground TextShadow and the black offset copy Text.
+        var foregroundRect = foreground.rectTransform;
+        var parent = foregroundRect.parent;
+        if (!parent || !parent.GetComponent<Button>())
+            return;
+
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            var child = parent.GetChild(i);
+            if (child.name != "Text")
+                continue;
+            var shadow = child.GetComponent<Text>();
+            if (!shadow || (shadow.text != source && shadow.text != translated))
+                continue;
+
+            var shadowRect = shadow.rectTransform;
+            if (shadowRect.anchorMin != foregroundRect.anchorMin ||
+                shadowRect.anchorMax != foregroundRect.anchorMax || shadowRect.pivot != foregroundRect.pivot)
+                continue;
+
+            // Both layers must wrap within the same bounds, while retaining the authored offset.
+            int minimum = Math.Max(10, foreground.resizeTextMaxSize / 2);
+            foreground.resizeTextMinSize = Math.Min(foreground.resizeTextMinSize, minimum);
+            shadow.resizeTextMinSize = foreground.resizeTextMinSize;
+            shadow.resizeTextMaxSize = foreground.resizeTextMaxSize;
+            shadow.resizeTextForBestFit = true;
+            shadowRect.sizeDelta = foregroundRect.sizeDelta;
+            return;
+        }
+    }
+
+    internal static bool HasCyrillic(Font? font, string text)
+    {
+        byte[]? glyphs = null;
+        foreach (var character in text)
+        {
+            if (character is < '\u0400' or > '\u04ff')
+                continue;
+            if (glyphs is null)
+            {
+                if (!font)
+                    return false;
+                int id = font!.GetInstanceID();
+                if (!FontGlyphs.TryGetValue(id, out glyphs))
+                {
+                    if (FontGlyphs.Count >= 32)
+                        FontGlyphs.Clear();
+                    FontGlyphs[id] = glyphs = new byte[256];
+                }
+            }
+            int index = character - '\u0400';
+            if (glyphs[index] == 0)
+                glyphs[index] = font!.HasCharacter(character) ? (byte)1 : (byte)2;
+            if (glyphs[index] == 2)
+                return false;
+        }
+        return true;
+    }
+
+    private static readonly HashSet<(string Scene, string Name, string Value)> SeenText = new();
+    private static readonly HashSet<(string Scene, string Name, string Value)> SeenTranslations = new();
+    internal static string SceneName => NativeUnity.ActiveScene();
+
+    internal static void ObserveText(string scene, string name, string value)
+    {
+        if (!Survey.Value || !value.Any(character => character is >= 'A' and <= 'Z' or >= 'a' and <= 'z'))
+            return;
+        if (SeenText.Add((scene, name, value)))
+            Logger.LogInfo("TEXT " + JsonSerializer.Serialize(new { scene, name, value }));
+    }
+
+    internal static void ObserveTranslation(string scene, string name, string source, string translation)
+    {
+        if (!Survey.Value)
+            return;
+        if (SeenTranslations.Add((scene, name, source)))
+            Logger.LogInfo("RU " + JsonSerializer.Serialize(new { scene, name, source, translation }));
+    }
+}
+
+public sealed class LocalizationBehaviour : MonoBehaviour
+{
+    internal static bool ScanUiPeriodically;
+    private static readonly long ScanBudget = Stopwatch.Frequency / 2000;
+    private Il2CppReferenceArray<UnityEngine.Object>? pending;
+    private int nextLabel;
+    private bool scanUi = true;
+    private float nextScan;
+    private string scanScene = "";
+
+    public LocalizationBehaviour(IntPtr native) : base(native) { }
+
+    public void Update()
+    {
+        if (pending is null)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (now < nextScan)
+                return;
+
+            nextScan = now + (ScanUiPeriodically ? 0.4f : 0.8f);
+            scanScene = Plugin.SceneName;
+            // Catch labels enabled before the hook was installed. TextMesh has no
+            // OnEnable callback and still needs discovery for serialized world text.
+            var type = scanUi ? Il2CppType.Of<Text>() : Il2CppType.Of<TextMesh>();
+            pending = UnityEngine.Object.FindObjectsOfType(type, false);
+            nextLabel = 0;
+            return;
+        }
+
+        if (Plugin.SceneName != scanScene)
+        {
+            pending = null;
+            scanUi = ScanUiPeriodically;
+            nextScan = 0;
+            return;
+        }
+
+        long deadline = Stopwatch.GetTimestamp() + ScanBudget;
+        int count = pending.Length;
+        while (nextLabel < count)
+        {
+            var item = pending[nextLabel++];
+            if (scanUi)
+                Plugin.CheckText(item?.TryCast<Text>(), scanScene);
+            else
+                CheckMesh(item?.TryCast<TextMesh>());
+            if (Stopwatch.GetTimestamp() >= deadline)
+                break;
+        }
+
+        if (nextLabel == count)
+        {
+            pending = null;
+            scanUi = ScanUiPeriodically && !scanUi;
+        }
+    }
+
+    private void CheckMesh(TextMesh? label)
+    {
+        if (!label || !label!.gameObject.activeInHierarchy)
+            return;
+        var source = NativeUnity.MeshText(label);
+        if (string.IsNullOrWhiteSpace(source))
+            return;
+        var replacement = Plugin.Locale.Translate(scanScene, label.name, source);
+        if (replacement is not null && replacement != source)
+        {
+            NativeUnity.EnsureMeshFont(label, replacement);
+            label.text = replacement;
+        }
+    }
+}

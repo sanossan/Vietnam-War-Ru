@@ -1,0 +1,240 @@
+# Задания и уведомления от игровых контроллеров
+Squad deselected	Выбор отделения снят
+Squad moving to Map Waypoint	Отделение движется к точке на карте
+Squad moving to your position	Отделение движется к вам
+No Squad selected	Отделение не выбрано
+Squad fortifying	Отделение укрепляет позицию
+Squad setting up ambush	Отделение готовит засаду
+Village deselected	Выбор деревни снят
+Village: Set up Ambush	Деревня: устроить засаду
+too exhausted	Слишком сильная усталость
+No Travel from tunnels	В тоннелях быстрое перемещение недоступно
+Marker set	Метка поставлена
+Marker removed	Метка снята
+No orders	Приказов нет
+Too far from base to receive orders (use Base Radio to transfer)	Вы слишком далеко от базы, чтобы получить приказ. Воспользуйтесь стационарной рацией.
+Liberate the village marked on map from Vietcong infiltrators.	Вытесните бойцов Вьетконга из деревни, отмеченной на карте.
+Villagers have reported an enemy horizontal tunnel entrance near the approximate location shown on map. Find and destroy it and ensure it is blocked by debris	Местные жители сообщили о горизонтальном входе во вражеский тоннель. Примерное место отмечено на карте. Найдите вход и обрушьте его так, чтобы проход перекрыли обломки.
+Aerial recon has spotted an enemy squad in your area of operations. Locate and destroy it. Take no prisoners.	Воздушная разведка обнаружила в вашем районе вражеское отделение. Найдите и уничтожьте его. Пленных не брать.
+Enemy forces are infiltrating our area of operations. Ensure they are neutralized.	Противник проникает в наш район операций. Необходимо его нейтрализовать.
+Inspect the group of local farmers marker on map and ensure none of them carry weapons or contraband. Deal with any V.C. loyalists on the spot.	Проверьте группу местных крестьян, отмеченную на карте. Убедитесь, что они не несут оружия или контрабанды. Со сторонниками Вьетконга разберитесь на месте.
+Check the group of farmers marked on map. Some of them could be armed V.C. loyalists, so take precautions.	Проверьте группу крестьян, отмеченную на карте. Среди них могут быть вооружённые сторонники Вьетконга. Соблюдайте осторожность.
+Order to report for induction. \n You are hereby ordered for induction into the Armed Forces of the United States and to report at your local Armed Forces Induction Station. \n Willful failure to report at the place and hour of the day named in this Order subjects the violator to fine and imprisonment. \n(You must hide in desolate mountains in Canada, Mexico or W. Ashington in order to lose your permanent wanted level.)	Повестка о призыве.\nВам предписано явиться в местный призывной пункт для зачисления в Вооружённые силы США.\nУмышленная неявка в указанное место и время влечёт штраф и тюремное заключение.\n(Чтобы прекратить постоянный розыск, скройтесь в горах Канады, Мексики или западной части штата Вашингтон.)
+No active operation	Нет активной операции
+Near Region Boundary (Load)	Граница региона (загрузка)
+Cantina Water 100%	Фляга заполнена на 100%
+Can't prone with bow equipped	С луком нельзя лечь
+Parachute Deployed	Парашют раскрыт
+Eating Ration...	Вы едите паёк…
+No rations left	Пайки закончились
+You feel well fed	Вы сыты
+No bandages left	Бинты закончились
+Healing done	Лечение завершено
+Enemy spotted!	Замечен противник!
+Dog: attacking target!	Собака атакует цель!
+Dog: Hesitates (loyalty low)	Собака медлит (низкая преданность)
+Dog: can't attack, staying near	Собака не может атаковать и остаётся рядом
+Aircraft Spotted	Замечен самолёт
+Enemy Spotted	Замечен противник
+You are unconscious!	Вы потеряли сознание!
+Not possible. Use Hatch (f) first	Сначала откройте люк (F)
+Not possible while using periscope	Недоступно при работе с перископом
+Not possible	Действие недоступно
+Not possible, use Hatch (f) first!	Сначала откройте люк (F)!
+Spray ran out	Баллончик закончился
+No AT3 left	Ракеты AT-3 закончились
+Can't abandon base	Нельзя оставить базу
+Can't destroy Base	Нельзя снести базу
+Cant destroy this	Этот объект нельзя снести
+Look at object to destroy	Посмотрите на объект, который хотите снести
+No bayonet for this weapon	Для этого оружия нет штыка
+Column Formation	Построение в колонну
+Line Formation	Построение в шеренгу
+Squad holding position	Отделение держит позицию
+Vehicle Refueled	Техника заправлена
+Not enough fuel in can	В канистре недостаточно топлива
+Spy Camera: No obj. in view	Шпионская камера: объект вне кадра
+Magazines taken from ammo box	Магазины взяты из ящика
+Use all magazines first	Сначала израсходуйте магазины
+Ammo in box is other caliber	В ящике патроны другого калибра
+Ammo box is empty	Ящик с боеприпасами пуст
+Radar Mode: Narrow	Радар: узкий сектор
+Radar Mode: Wide	Радар: широкий сектор
+Using XM148	Выбран XM148
+Using M16A1	Выбрана M16A1
+Using Rifle Grenade	Выбрана винтовочная граната
+Using MAS49	Выбрана MAS-49
+Using MAS36	Выбрана MAS-36
+Fire support requested	Запрошена огневая поддержка
+Too far from radioman	Радист слишком далеко
+Radioman is not here	Радиста здесь нет
+Can not use Map while reloading	Карта недоступна при перезарядке
+They can't handle such firepower	Им не справиться с такой огневой мощью
+No A.R.V.N. forces available	Нет доступных частей АРВ
+Negative. (No gunners)	Отказано. Нет стрелков.
+Negative. (No terrain marked)	Отказано. Место не отмечено.
+Dog was reprimanded	Вы отчитали собаку
+You petted your dog	Вы погладили собаку
+You petted your dog again	Вы снова погладили собаку
+You fed your dog some meat	Вы дали собаке мяса
+No meat. Dog fed 1 Ration	Мяса нет. Собаке выдан один паёк.
+Dog not hungry yet	Собака пока не проголодалась
+You have no food for dog!	У вас нет еды для собаки!
+You gave your dog a treat	Вы дали собаке лакомство
+You have no treats for dog!	У вас нет лакомства для собаки!
+Civilian has no info.	Местный житель ничего не знает
+You gave a Janky Bar	Вы отдали батончик «Джэнки»
+You gave a Ration	Вы отдали паёк
+You gave 10$	Вы отдали 10 $
+You have nothing to give	Вам нечего предложить
+Civilan politely declined	Местный житель вежливо отказался
+Civilan rejected your gift	Местный житель отверг подарок
+Civilian don't care	Местному жителю всё равно
+10 Loyalty needed	Требуется лояльность 10
+You're not Commander	Требуются полномочия командира
+No PRR9 Reception	У PRR-9 нет связи
+Tip: Better reception at higher elevations	Совет: на возвышенности связь лучше
+Bad weather, no reception	Из-за непогоды нет связи
+PRR9 allows short range radio calls,	PRR-9 позволяет связаться по радио на небольшом расстоянии.
+Squad: Flak vest too hot!	Отделение: в бронежилетах слишком жарко!
+Wedge Formation	Построение клином
+Squad tight formation: on	Плотный строй: вкл.
+Squad tight formation: off	Плотный строй: выкл.
+Squad: Fire at will	Отделение: огонь по готовности
+Squad: Holding fire	Отделение: огонь не открывать
+Squad hold fire end	Запрет на открытие огня снят
+Squad hold ranks: On	Отделение: сохранять строй
+Squad hold ranks: Off	Отделение: строй свободный
+Can't do that already	Действие пока недоступно
+New recruit	Новобранец
+Charge Position set	Точка атаки задана
+You gave your weapon away	Вы передали своё оружие
+You can't give this weapon	Это оружие нельзя передать
+Squad Member equipped	Боец отделения экипирован
+Squad: Flak Vests ON	Отделение: надеть бронежилеты
+Squad don't want to wear it now.	Бойцы пока не готовы снова надеть бронежилеты.
+To Squad: Flak Vests OFF	Отделение: снять бронежилеты
+Your SF squad don't carry vests	У вашего отделения спецназа нет бронежилетов
+Squad have no flak vests	У бойцов нет бронежилетов
+Dog: Stay near	Собака: держись рядом
+Dog: Free to attack	Собака: можешь атаковать
+American unit defeated	Подразделение США разгромлено
+A base is under attack by the VC/NVA.	На одну из баз напали силы Вьетконга или ВНА.
+The base has been secured	База под контролем
+Mission objective updated	Цель задания обновлена
+Negative, don't spam the channel!	Отрицательно. Не засоряйте эфир!
+Negative, stop calling every 2 seconds!	Отрицательно. Не вызывайте нас каждые две секунды!
+Negative, take it easy.	Отрицательно. Спокойнее.
+Negative, wait a minute.	Отрицательно. Подождите минуту.
+Negative, I'm working on it.	Отрицательно. Уже занимаюсь.
+Negative, just give me a minute.	Отрицательно. Дайте мне минуту.
+Negative, just a moment.	Отрицательно. Одну минуту.
+Negative, just a second.	Отрицательно. Одну секунду.
+Request urgent close air support!	Срочно запрашиваю непосредственную авиаподдержку!
+Pilot Downed! Request rescue!	Лётчик сбит! Запрашиваю эвакуацию!
+Mission Accomplished	Задание выполнено
+Guerilla Warfare+	Партизанская война+
+Ground Attack+	Атака наземных целей+
+Mental Health+	Психическое здоровье+
+Hearts And Minds+	Сердца и умы+
+Tunnel Rat+	Тоннельная крыса+
+Special Ops+	Спецоперации+
+Mission aborted	Задание прервано
+Village: Hearts & Minds	Деревня: сердца и умы
+Village: Search	Деревня: обыскать
+Village: Fortify	Деревня: укрепить
+Village: Burn	Деревня: сжечь
+War Crimes+	Военные преступления+
+Village: Tax	Деревня: собрать налог
+Using map coords to target!	Цель задана по координатам на карте!
+Saving Ammo!	Беречь боеприпасы!
+Art. Fast Fire!	Артиллерия, беглый огонь!
+
+# Оповещения о боях, погоде и состоянии бойца
+A base is under attack by the U.S.	На одну из баз напали войска США.
+VC/NVA unit defeated	Подразделение Вьетконга или ВНА разгромлено
+Infantry unit in battle!	Пехота вступила в бой!
+Air Base taken by enemy!	Противник захватил авиабазу!
+Our forces are attacking FSB Alpine	Наши войска атакуют базу огневой поддержки «Альпайн»
+Rainy Season begins...	Начинается сезон дождей…
+Rainy Season ended.	Сезон дождей закончился.
+You survived!	Вы выжили!
+...You were patched up by your men.	…Ваши бойцы перевязали вас.
+Mental Health-	Психическое здоровье −
+MentalHealth +	Психическое здоровье +
+MentalHealth+	Психическое здоровье +
+MentalHealth-	Психическое здоровье −
+MentalHealh+ (Faith)	Психика + (вера)
+MentalHealth+ (Chaplain)	Психика + (капеллан)
+MentalHealth+ (Hostess)	Психика + (хостес)
+MentalHealth+ (Night Club)	Психика + (ночной клуб)
+MentalHealth+ (barbell)	Психика + (тренировка)
+MentalHealth+ (beer)	Психика + (пиво)
+MentalHealth+ (bonfire)	Психика + (костёр)
+MentalHealth+ (church)	Психика + (церковь)
+MentalHealth+ (coffee)	Психика + (кофе)
+MentalHealth+ (dog)	Психика + (собака)
+MentalHealth+ (elephant)	Психика + (слон)
+MentalHealth+ (food)	Психика + (еда)
+MentalHealth+ (healed)	Психика + (лечение)
+MentalHealth+ (monkey)	Психика + (обезьяна)
+MentalHealth+ (shower)	Психика + (душ)
+MentalHealth+ (vodka)	Психика + (водка)
+MentalHealth++ (home)	Психика ++ (дома)
+MentalHealth++ (sleep)	Психика ++ (сон)
+MentalHealth- (Bus ride)	Психика − (поездка на автобусе)
+MentalHealth- (FF)	Психика − (огонь по своим)
+MentalHealth- (Jam)	Психика − (оружие заклинило)
+MentalHealth- (Night Club)	Психика − (ночной клуб)
+MentalHealth- (Rain)	Психика − (дождь)
+MentalHealth- (ants)	Психика − (муравьи)
+MentalHealth- (bodybags)	Психика − (мешки с телами)
+MentalHealth- (corpse)	Психика − (труп)
+MentalHealth- (dig in rain)	Психика − (рытьё под дождём)
+MentalHealth- (dog hungry)	Психика − (голодная собака)
+MentalHealth- (dog)	Психика − (собака)
+MentalHealth- (elephant)	Психика − (слон)
+MentalHealth- (monkey)	Психика − (обезьяна)
+MentalHealth- (mosquito)	Психика − (комары)
+MentalHealth- (pills)	Психика − (таблетки)
+MentalHealth- (poison)	Психика − (отравление)
+MentalHealth- (prison food)	Психика − (тюремная еда)
+MentalHealth- (shit)	Психика − (нечистоты)
+MentalHealth- (sober)	Психика − (отрезвление)
+MentalHealth- (warcrime)	Психика − (военное преступление)
+MentalHealth- (wheelchair)	Психика − (инвалидная коляска)
+Stamina- (Mental Health)	Выносливость − (психика)
+
+Neutralize enemy bases and control all villages in the province.	Нейтрализуйте вражеские базы и возьмите под контроль все деревни провинции.
+A Barracks has been bombed by the US Airforce.	Авиация США разбомбила казарму.
+A Checkpoint is under attack.	Блокпост атакован.
+An Army Barracks is under siege by Enemy forces	Противник осадил нашу казарму.
+An Enemy Aemy Barracks is under siege by our forces	Наши войска осадили казарму противника.
+Defend order completed!	Приказ об обороне выполнен!
+Enemy Commander Killed!	Вражеский командир убит!
+Enemy Soldier Killed!	Вражеский боец убит!
+Enemy Vehicle Destroyed!	Техника противника уничтожена!
+Enemy Vehicle Destroyed	Техника противника уничтожена
+Enemy MIGs incoming!	Приближаются вражеские МиГи!
+Enemy artillery incoming!	Противник ведёт артобстрел!
+Enemy counter attack!	Противник контратакует!
+Enemy flak incoming!	Противник ведёт зенитный огонь!
+Enemy map of base found!	Найдена карта вражеской базы!
+Enemy pos calculated (see map)	Позиция противника отмечена на карте
+Our Air defenses has shot down a USA Jet!	Наша ПВО сбила американский самолёт!
+Our defenses are broken	Наша оборона прорвана
+Our forces defending a Checkpoint were defeated.	Наши войска потеряли блокпост.
+The Americans are invading. They have landed M60A1 Tank Units.	Американцы начали вторжение. Они высадили танковые подразделения на M60A1.
+The Tet Offensive begins!	Началось Тетское наступление!
+The Tet Offensive has ended!	Тетское наступление завершилось!
+Return to the battlefield!	Вернитесь на поле боя!
+Take the materials to nearest munitions workshop	Отнесите материалы в ближайшую мастерскую боеприпасов
+You are leaving the province, get back to your AO now!	Вы покидаете провинцию. Вернитесь в район операции!
+You entered military restricted area!	Вы вошли на закрытую военную территорию!
+You escaped POW camp!	Вы сбежали из лагеря военнопленных!
+You failed to report for duty.	Вы не явились на службу.
+You left target area	Вы покинули район цели
+You left the restricted area	Вы покинули закрытую зону
+You were released as part of prisoner swap	Вас освободили при обмене пленными
+You were transferred to Hoa Lo Prison in Hanoi	Вас перевели в тюрьму Хоало в Ханое
+Your Squad has arrived	Ваше отделение прибыло

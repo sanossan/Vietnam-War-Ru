@@ -1,0 +1,6 @@
+.work/
+dist/
+**/bin/
+**/obj/
+/AGENTS.md
+/MODLOG.md

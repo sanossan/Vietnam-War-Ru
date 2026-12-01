@@ -1,0 +1,70 @@
+#requires -Version 7.0
+[CmdletBinding()]
+param(
+    [string]$LoaderZip = (Join-Path $PSScriptRoot '../.work/bepinex.zip'),
+    [string]$Plugin = (Join-Path $PSScriptRoot '../.work/VietnamWar.Ru.dll'),
+    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.1.0.zip')
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+if ((Get-FileHash -LiteralPath $LoaderZip -Algorithm SHA256).Hash -ne
+    '616EC7EB06CF11B2A0000E8FCEF04D1B12BB58E84A2E0BDAC9523234FC193CEB') {
+    throw 'Не совпала контрольная сумма BepInEx 6.0.0-pre.2 для IL2CPP x64.'
+}
+
+$stage = Join-Path $repo ('.work/package-' + [guid]::NewGuid().ToString('N'))
+$payload = Join-Path $stage 'payload'
+$pluginDirectory = Join-Path $payload 'BepInEx/plugins/VietnamWar.Ru'
+Expand-Archive -LiteralPath $LoaderZip -DestinationPath $payload
+# Steam can inherit DOORSTOP_DISABLE when the game starts the Steam client.
+$doorstopConfig = Join-Path $payload 'doorstop_config.ini'
+$config = [IO.File]::ReadAllText($doorstopConfig)
+$disableSwitch = '(?m)^ignore_disable_switch = false(?=\r?$)'
+if ([regex]::Matches($config, $disableSwitch).Count -ne 1) {
+    throw 'В конфигурации Doorstop не найден ожидаемый параметр ignore_disable_switch.'
+}
+$config = [regex]::Replace($config, $disableSwitch, 'ignore_disable_switch = true')
+[IO.File]::WriteAllText($doorstopConfig, $config)
+New-Item -ItemType Directory -Force -Path $pluginDirectory | Out-Null
+Copy-Item -LiteralPath $Plugin -Destination (Join-Path $pluginDirectory 'VietnamWar.Ru.dll')
+Copy-Item -Recurse -LiteralPath (Join-Path $repo 'locale/ru') -Destination $pluginDirectory
+$configDirectory = Join-Path $payload 'BepInEx/config'
+New-Item -ItemType Directory -Force -Path $configDirectory | Out-Null
+@('[IL2CPP]', 'UnityBaseLibrariesSource =', '', '[Logging.Console]', 'Enabled = false') |
+    Set-Content -LiteralPath (Join-Path $configDirectory 'BepInEx.cfg') -Encoding utf8NoBOM
+
+$manifest = Get-ChildItem -LiteralPath $payload -File -Force -Recurse | Sort-Object FullName | ForEach-Object {
+    [ordered]@{
+        path = [IO.Path]::GetRelativePath($payload, $_.FullName).Replace('\', '/')
+        sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash
+    }
+}
+$manifestPath = Join-Path $stage 'payload.json'
+@{ files = @($manifest) } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $manifestPath -Encoding utf8NoBOM
+$payloadZip = Join-Path $stage 'payload.zip'
+[IO.Compression.ZipFile]::CreateFromDirectory($payload, $payloadZip, [IO.Compression.CompressionLevel]::Optimal, $false)
+
+$framework = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319'
+$compiler = Join-Path $framework 'csc.exe'
+$release = Join-Path $stage 'release'
+New-Item -ItemType Directory -Path $release | Out-Null
+$setupName = 'VietnamWar-ru-Setup.exe'
+$setup = Join-Path $release $setupName
+$build = Join-Path $repo 'package/build.json'
+$source = @(Get-ChildItem -LiteralPath (Join-Path $repo 'package') -Filter '*.cs' -File | Select-Object -ExpandProperty FullName)
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/out:$setup" `
+    /r:System.IO.Compression.dll /r:System.Web.Extensions.dll "/resource:$build,build.json" `
+    "/resource:$manifestPath,payload.json" "/resource:$payloadZip,payload.zip" $source
+if ($LASTEXITCODE) { throw "Не удалось собрать установщик. Код компилятора $LASTEXITCODE." }
+
+Copy-Item -LiteralPath (Join-Path $repo 'README.md') -Destination $release
+$archive = Join-Path $stage 'release.zip'
+[IO.Compression.ZipFile]::CreateFromDirectory($release, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)
+$target = [IO.Path]::GetFullPath($Destination)
+$targetDirectory = Split-Path -Parent $target
+New-Item -ItemType Directory -Force -Path $targetDirectory | Out-Null
+$setupTarget = Join-Path $targetDirectory $setupName
+Copy-Item -LiteralPath $setup -Destination $setupTarget -Force
+Move-Item -LiteralPath $archive -Destination $target -Force
+Get-Item -LiteralPath $setupTarget, $target
