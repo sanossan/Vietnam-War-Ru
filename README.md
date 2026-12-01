@@ -1,6 +1,6 @@
 # Vietnam War — русский язык
 
-**Русификатор 0.3.0 для Vietnam War на Windows x64. Проверено на Update 62 (Steam BuildID `26638604`)..**
+**Русификатор 0.3.0 для Vietnam War на Windows x64. Проверено на Update 62 (Steam BuildID `26638604`).**
 
 | Раздел | Готовность |
 | --- | --- |
