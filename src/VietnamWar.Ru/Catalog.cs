@@ -79,6 +79,16 @@ internal sealed class Catalog
             lines.TryGetValue(("", "", text[tipPrefix.Length..]), out translation))
             return "Совет: " + translation;
 
+        if (objectName == "CommanderNameText")
+        {
+            // The game combines the army rank and the generated name in one label.
+            for (int end = text.LastIndexOf(' '); end > 0; end = text.LastIndexOf(' ', end - 1))
+            {
+                if (lines.TryGetValue(("", objectName, text[..end]), out var rank))
+                    return rank + text[end..];
+            }
+        }
+
         foreach (var (pattern, translated) in templates)
         {
             var match = pattern.Match(text);
