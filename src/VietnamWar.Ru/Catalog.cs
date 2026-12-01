@@ -4,6 +4,9 @@ namespace VietnamWar.Ru;
 
 internal sealed class Catalog
 {
+    internal const string CharacterSummary = "GeneralInfo/MainText";
+    internal const string CharacterSkills = "CharacterInfoUI/Skills";
+
     private readonly Dictionary<(string Scene, string Object, string Text), string> lines = new();
     private readonly List<(Regex Pattern, string Translation)> templates = new();
     private readonly Dictionary<string, string> statLabels = new(StringComparer.Ordinal);
@@ -95,16 +98,16 @@ internal sealed class Catalog
             if (match.Success)
                 return match.Result(translated);
         }
-        if (objectName == "InventoryMainText" ||
+        if (objectName is "InventoryMainText" or CharacterSummary or CharacterSkills ||
             (scene == "StartMenu" && objectName is "CommonStatsNam" or "USStatsNam" or "VCStatsNam"))
-            return TranslateFields(source, objectName == "InventoryMainText");
+            return TranslateFields(source, objectName);
         return null;
     }
 
     private static readonly Regex InventoryValue = new(@"^(\s*)(.*?)(\s+[\d.,]+ lb)$",
         RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
 
-    private string? TranslateFields(string source, bool inventory)
+    private string? TranslateFields(string source, string objectName)
     {
         var rows = source.Replace("\r\n", "\n").Split('\n');
         bool modified = false;
@@ -112,10 +115,13 @@ internal sealed class Catalog
         {
             string row = rows[i];
             int colon = row.IndexOf(':');
-            if (colon <= 0 || !statLabels.TryGetValue(row[..colon].Trim(), out var title))
+            if (colon <= 0)
+                continue;
+            string field = row[..colon].Trim();
+            if (!statLabels.TryGetValue(field, out var title))
                 continue;
             string value = row[(colon + 1)..];
-            if (inventory)
+            if (objectName == "InventoryMainText")
             {
                 var match = InventoryValue.Match(value);
                 if (match.Success)
@@ -127,10 +133,48 @@ internal sealed class Catalog
                 else if (value.EndsWith(" lb", StringComparison.Ordinal))
                     value = value[..^3] + " фнт.";
             }
+            else if (objectName == CharacterSummary)
+                value = TranslateCharacterValue(field, value);
+
+            if (objectName is CharacterSummary or CharacterSkills && value.Length > 0 && !char.IsWhiteSpace(value[0]))
+                value = " " + value;
             rows[i] = title + ":" + value;
             modified = true;
         }
         return modified ? string.Join("\n", rows) : null;
+    }
+
+    private string TranslateCharacterValue(string field, string value)
+    {
+        string text = value.Trim();
+        if (field == "Region")
+        {
+            const string counter = "VP: ";
+            int split = text.LastIndexOf(counter, StringComparison.Ordinal);
+            if (split >= 0)
+            {
+                string region = text[..split].TrimEnd();
+                string points = statLabels.GetValueOrDefault("VP", "VP") + ": " + text[(split + counter.Length)..];
+                string name = region.Length == 0 ? "—" : CharacterName(region);
+                return " " + name + "  " + points;
+            }
+        }
+
+        if (text.Length == 0)
+            return value;
+        if (field == "Rank" && lines.TryGetValue(("", "CommanderNameText", text), out var rank))
+            return " " + rank;
+        if (field is "Region" or "Corps" or "Rank" or "Deployment" or "Home state" or "Birthplace")
+            return " " + CharacterName(text);
+        return value;
+    }
+
+    private string CharacterName(string text)
+    {
+        if (lines.TryGetValue(("", CharacterSummary, text), out var translation) ||
+            lines.TryGetValue(("", "", text), out translation))
+            return translation;
+        return text;
     }
 
     private static string Normalize(string value) => value.Replace("\r\n", "\n").Replace('\r', '\n').Trim();

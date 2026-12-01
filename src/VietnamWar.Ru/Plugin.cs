@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.2.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.3.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -115,6 +115,11 @@ public sealed class Plugin : BasePlugin
             return ChargeCaption;
         if (name == "WaypointText" && source.Trim() == "Waypoint" && label.transform.parent?.name == ChargeButton)
             return WaypointCaption;
+        if (name == "MainText" && label.transform.parent?.name == "GeneralInfo")
+            return Catalog.CharacterSummary;
+        if (name is "SkillsMainText" or "SkillsMainText2" &&
+            label.transform.parent?.name is "SkillsUI" or "SkillsUIpage2" or "SkillsUIpage3")
+            return Catalog.CharacterSkills;
         return name;
     }
 

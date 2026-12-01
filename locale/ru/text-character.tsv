@@ -1,0 +1,38 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Меню персонажа (I)
+	ChangePageHint (1)	Page >>	Далее
+	CleaningKitText	Gun\nCleaning\nKit	Набор\nдля чистки\nоружия
+	EquipmentHead	Head:	Голова:
+	EquipmentBody	Body:	Торс:
+	EquipmentLegs	Legs:	Ноги:
+	SpecialItemHeader	Special Items:	Особые предметы:
+
+# Значения в общих сведениях
+	GeneralInfo/MainText	Kansota	Кансота
+	GeneralInfo/MainText	Mekong	Дельта Меконга
+	GeneralInfo/MainText	Highlands	Центральное нагорье
+	GeneralInfo/MainText	U.S.A.	США
+	GeneralInfo/MainText	Unauthorized Area!	Запретная зона!
+	GeneralInfo/MainText	Mobile Rivirine Force	Мобильные речные силы
+	GeneralInfo/MainText	Army Pilot	Армейская авиация
+	GeneralInfo/MainText	Marine Corps Pilot	Авиация морской пехоты
+	GeneralInfo/MainText	Navy Pilot	Авиация ВМС
+	GeneralInfo/MainText	Rice Farmer	Рисовод
+	GeneralInfo/MainText	NVAF	ВВС Северного Вьетнама
+	GeneralInfo/MainText	set using base radio	Укажите по рации на базе
+	GeneralInfo/MainText	Dong Tam Base Camp	База Донгтам
+	GeneralInfo/MainText	Dong Tam Naval Base	Военно-морская база Донгтам
+	GeneralInfo/MainText	Tay Ninh Combat Base	Боевая база Тэйнинь
+	GeneralInfo/MainText	Quang Tri Combat Base	Боевая база Куангчи
+	GeneralInfo/MainText	Khe Sanh Combat Base	Боевая база Кхешань
+	GeneralInfo/MainText	Con Thien Combat Base	Боевая база Контхиен
+	GeneralInfo/MainText	Phu Bai Combat Base	Боевая база Фубай
+	GeneralInfo/MainText	Bearcat Base Camp	База Бэркэт
+	GeneralInfo/MainText	Blackhorse Base Camp	База Блэкхорс
+	GeneralInfo/MainText	Cu Chi Base Camp	База Кути
+	GeneralInfo/MainText	Pleiku Base Camp	База Плейку
+	GeneralInfo/MainText	Cam Ranh Base Camp	База Камрань
+	GeneralInfo/MainText	Danang Base Camp	База Дананг
+	GeneralInfo/MainText	Solid Anchor Naval Base	Военно-морская база «Солид Энкор»
+	GeneralInfo/MainText	Vung Tau Naval Base	Военно-морская база Вунгтау
+	GeneralInfo/MainText	Cam Ranh Port Facility	Порт Камрань

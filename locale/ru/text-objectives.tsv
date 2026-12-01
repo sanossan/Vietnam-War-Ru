@@ -1,3 +1,4 @@
+﻿# Сцена	Объект	Оригинал	Перевод
 # Меню целей и сводки по провинции (Tab).
 	CommanderText	Commander:	Командир:
 	CommanderNameText	unknown	Неизвестно
@@ -35,8 +36,8 @@
 	GlobalEnemySuppliesText	Nationwide Supplies V.C.:	Припасы ВК по стране:
 	LocalSuppliesUSText	Province Supplies U.S.:	Припасы США в провинции:
 	GlobalSuppliesUSText	Nationwide Supplies U.S.:	Припасы США по стране:
-Not in S. Vietnam	Вы вне Южного Вьетнама
-Province Objectives Completed!	Цели в провинции выполнены!
+		Not in S. Vietnam	Вы вне Южного Вьетнама
+		Province Objectives Completed!	Цели в провинции выполнены!
 # Названия из списка провинций игры.
 	ProvinceNameHeaderText	Quang Tri Province	Провинция Куангчи
 	ProvinceNameHeaderText	Thua Thien Province	Провинция Тхыатхьен
