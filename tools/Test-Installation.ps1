@@ -1,9 +1,10 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$Archive = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.3.0.zip'),
+    [string]$Archive = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.3.1.zip'),
     [string[]]$PreviousArchive = @(),
-    [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\VietnamWar'
+    [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\VietnamWar',
+    [string]$ManualArchive
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,6 +45,23 @@ $ledgerPath = Join-Path $copy 'VietnamWar.Ru.install.json'
 $custom = Join-Path $copy 'test-save.dat'
 'isolated-sentinel' | Set-Content -LiteralPath $custom
 $customHash = (Get-FileHash -LiteralPath $custom).Hash
+
+if ($ManualArchive) {
+    $originalFiles = @(Get-ChildItem -LiteralPath $copy -File -Force -Recurse | Select-Object -ExpandProperty FullName)
+    Expand-Archive -LiteralPath $ManualArchive -DestinationPath $copy
+    $unityTarget = Join-Path $copy 'BepInEx/unity-libs'
+    New-Item -ItemType Directory -Path $unityTarget | Out-Null
+    Get-ChildItem -LiteralPath $libraries -Filter 'UnityEngine*.dll' -File | Copy-Item -Destination $unityTarget
+
+    $manualFiles = Get-ChildItem -LiteralPath $copy -File -Force -Recurse |
+        Where-Object { $_.FullName -notin $originalFiles }
+    $manualHashes = @{}
+    foreach ($file in $manualFiles) {
+        $relative = [IO.Path]::GetRelativePath($copy, $file.FullName).Replace('\', '/')
+        $manualHashes[$relative] = (Get-FileHash -LiteralPath $file.FullName).Hash
+        Remove-Item -LiteralPath $file.FullName -Force
+    }
+}
 
 function Invoke-Setup([string]$Operation, [int]$ExpectedExit = 0, [string]$Executable = $setup) {
     $output = (& $Executable $Operation $copy 2>&1 | Out-String).Trim()
@@ -96,10 +114,19 @@ if ($doorstopConfig -notmatch '(?m)^ignore_disable_switch = true(?=\r?$)') {
 }
 $markerBytes = [IO.File]::ReadAllBytes($marker)
 $ledger = Get-Content -LiteralPath $ledgerPath -Raw | ConvertFrom-Json
+if ($ManualArchive -and $manualHashes.Count -ne $ledger.files.Count) {
+    throw 'Состав ручной установки отличается от автоматической.'
+}
 foreach ($file in $ledger.files) {
     if ((Get-FileHash -LiteralPath (Join-Path $copy $file.path)).Hash -ne $file.sha256) {
         throw "Не совпала контрольная сумма установленного файла $($file.path)."
     }
+    if ($ManualArchive -and $manualHashes[$file.path] -ne $file.sha256) {
+        throw "При ручной установке отсутствует или отличается файл $($file.path)."
+    }
+}
+if ($ManualArchive) {
+    Write-Output "Ручная установка проверена на изолированной копии. Совпали все $($manualHashes.Count) файлов."
 }
 Invoke-Setup --check
 if ((Invoke-Setup --install) -notmatch 'Русификатор обновлён') { throw 'Повторная установка не распознана.' }

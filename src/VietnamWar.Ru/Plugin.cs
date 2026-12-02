@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.3.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.3.1")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -115,6 +115,8 @@ public sealed class Plugin : BasePlugin
             return ChargeCaption;
         if (name == "WaypointText" && source.Trim() == "Waypoint" && label.transform.parent?.name == ChargeButton)
             return WaypointCaption;
+        if (name == "DifficultyDisplayText" && label.transform.parent?.name == "QualityLevel")
+            return "QualityLevel/DifficultyDisplayText";
         if (name == "MainText" && label.transform.parent?.name == "GeneralInfo")
             return Catalog.CharacterSummary;
         if (name is "SkillsMainText" or "SkillsMainText2" &&
@@ -139,6 +141,31 @@ public sealed class Plugin : BasePlugin
     {
         if (Cyrillic && !HasCyrillic(label.font, translated))
             label.font = Cyrillic;
+        if (name is "SubTextUS" or "SubTextVCNVA" && label.transform.parent?.name == "PlayContinueButton")
+        {
+            FitContinueSummary(label, translated);
+            return;
+        }
+        if (name is "TerrainCratersText" or "TreeDestructionText" or "DayNightText" or "PreLoadRegions"
+            or "FullScreenSettingText" or "ViewDistModifier" or "NonStopMusicText"
+            or "InvertedFlightControlsText" or "InvertedInfantryControlsText" or "YawRollFlightControlsText" &&
+            label.transform.parent?.parent?.name is "SettingsGeneralSettings" or "SettingsGeneralPage2"
+                or "SettingsGraphics" or "SettingsAudio" or "SettingsControlsMenu")
+        {
+            // These rows share a 425-unit caption column before the left arrow button.
+            FitSingleLine(label, translated, 420, 40);
+            return;
+        }
+        if (name == "Text" && source == "Apply" && label.transform.parent?.name == "ApplySettings" &&
+            label.transform.parent.parent?.parent?.name == "SettingsGraphics")
+        {
+            const int buttonWidth = 210;
+            var button = label.transform.parent.Cast<RectTransform>();
+            button.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
+            label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
+            FitSingleLine(label, translated, buttonWidth - 10, 40);
+            return;
+        }
         if (!label.resizeTextForBestFit && label.fontSize >= 12 && label.verticalOverflow == VerticalWrapMode.Truncate)
         {
             label.resizeTextMaxSize = label.fontSize;
@@ -157,8 +184,38 @@ public sealed class Plugin : BasePlugin
             var rect = label.rectTransform;
             rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -7);
         }
+        if (name is "BetaText" or "BetaText (1)" && label.transform.parent?.name == "CorpContinueButton")
+        {
+            // Leave room for «Род войск» between the badges.
+            const float badgeOffset = 250;
+            var rect = label.rectTransform;
+            rect.anchoredPosition = new Vector2(Mathf.Sign(rect.anchoredPosition.x) * badgeOffset, rect.anchoredPosition.y);
+        }
         if (name == "TextShadow" && label.resizeTextForBestFit)
             MatchButtonShadow(label, source, translated);
+    }
+
+    private static void FitContinueSummary(Text label, string text)
+    {
+        // The flag edges are at x = ±270 in both versions of the button.
+        // Leave 10 canvas units on each side and fit the whole summary on one line.
+        const int width = 520;
+        label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        FitSingleLine(label, text, width, 32);
+    }
+
+    private static void FitSingleLine(Text label, string text, float width, int maxFontSize)
+    {
+        label.resizeTextForBestFit = false;
+
+        var settings = label.GetGenerationSettings(label.rectTransform.rect.size);
+        settings.horizontalOverflow = HorizontalWrapMode.Overflow;
+        var generator = new TextGenerator();
+        float availableWidth = width * label.pixelsPerUnit;
+        settings.fontSize = maxFontSize;
+        while (settings.fontSize > 1 && generator.GetPreferredWidth(text, settings) > availableWidth)
+            settings.fontSize--;
+        label.fontSize = settings.fontSize;
     }
 
     private static void MatchButtonShadow(Text foreground, string source, string translated)

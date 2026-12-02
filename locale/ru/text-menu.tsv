@@ -101,6 +101,7 @@
 		HARDCORE MODE (BETA):\nINSTEAD OF GOING TO FIELD HOSPITAL,\nIT IS GAME OVER AND BACK TO START MENU!! NO SAVE LOAD	ХАРДКОРНЫЙ РЕЖИМ (БЕТА)\nПри гибели игра заканчивается и открывается главное меню.\nЗагрузить сохранение нельзя.
 		Scorched Ground :	Выжженная земля:
 		[BETA TEST INFO]	[О БЕТА-ТЕСТЕ]
+StartMenu	BetaPasswordText	Password: fixitnowthor	Пароль: fixitnowthor
 		Tip:	Совет:
 		Gun Range	Стрельбище
 		Few	Мало
@@ -198,7 +199,9 @@
 		Yes(Borders)	Да (с рамкой)
 		Inverted	Инверсия
 		Quality	Качество
+		Very Low	Очень низкое
 		Low	Низкое
+StartMenu	QualityLevel/DifficultyDisplayText	Normal	Обычное
 		Medium	Среднее
 		High	Высокое
 		Very High	Очень высокое
@@ -246,6 +249,16 @@
 StartMenu	FlightControlInvertedStateText	Normal	Обычное
 StartMenu	InfantryControlInvertedStateText	Normal	Обычное
 StartMenu	ModeDifficultyDisplayText	Normal	Обычная
+StartMenu	DayNightCycleDisplayText	1 hour	1 ч.
+StartMenu	DayNightCycleDisplayText	4 hours	4 ч.
+StartMenu	DayNightCycleDisplayText	12 hours	12 ч.
+StartMenu	DayNightCycleDisplayText	24 hours	24 ч.
+StartMenu	LessArtilleryTextDisplay	Normal	Обычная
+StartMenu	LessArtilleryTextDisplay	Reduced	Ослабленная
+StartMenu	PreLoadRegionsDisplayText	S. Vietnam	Южный Вьетнам
+StartMenu	PreLoadRegionsDisplayText	All	Все
+StartMenu	InvertedFlightControlsDisplayText	Normal	Обычная
+StartMenu	InvertedInfantryControlsDisplayText	Normal	Обычная
 		Mannerheim Line	Линия Маннергейма
 		Summa	Сумма
 StartMenu	Content0Text	Updated: November 10, 2026.\n\n[COMBAT AI UPGRADE]:\n* NPC combat AI upgraded (detection & targets analysis frequency, reaction/AI-update speed)\n* NPCs will now sometimes panic when getting shot if it causes health to get under 33HP. This doesn't apply to special forces.\n\n[SQUAD COMMAND]:\n* Squad Flak vest command. Toggles flak vests on/off. These gives increased protection against direct and indirect explosive damage.\nAfter some time under the hot sun, they will take them off again. There is cooldown timer limiting how fast they can be equipped again.\nSome soldiers (grenadiers, artillerists etc) always have flak jackets on and thus also explosive damage protection.\nIf player is U.S. special forces or V.C./N.V.A. flak vest command is unavailable.\n\n[IMPROVEMENTS]:\n* Player squad members and allied soldiers will now stop hating player due to being near player regarded as a traitor. However, it takes a lot longer for non squad members.\n* NPC aim animation state update improved.\n* NPC animation transitions to walking states improved.\n\n[NEW STUFF]:\n* Asian Black Bears can now be found in desolate hilly or mountainous forests and jungles.\n\n[BUGFIXES]:\n* Issue with soldiers sometimes having a sideways rotation while aiming should be fixed.\n* Crocodile gravity increased.\n	Обновление от 10 ноября 2026 г.\n\n[БОЕВОЙ ИИ]\n* Бойцы под управлением ИИ чаще проверяют обстановку и оценивают цели, а также быстрее реагируют.\n* Если попадание снижает здоровье бойца ниже 33 ед., он может запаниковать. Бойцы спецназа сохраняют самообладание.\n\n[КОМАНДА ОТДЕЛЕНИЮ]\n* Отделению можно приказать надеть или снять бронежилеты. Они уменьшают урон от прямых попаданий взрывных боеприпасов и от взрывов поблизости.\nНа жаре бойцы со временем снимают бронежилеты. Надеть их снова можно после паузы.\nНекоторые бойцы, например гранатомётчики и артиллеристы, носят бронежилеты постоянно.\nКоманда недоступна спецназу США и всем бойцам Вьетконга и ВНА.\n\n[УЛУЧШЕНИЯ]\n* Если игрока сочли предателем, бойцы его отделения и союзники со временем перестают относиться к нему враждебно. У бойцов вне отделения это занимает гораздо больше времени.\n* Улучшено обновление анимации прицеливания у бойцов под управлением ИИ.\n* Улучшены переходы к анимации ходьбы.\n\n[НОВОЕ]\n* В глухих лесах и джунглях на холмах и в горах теперь встречаются гималайские медведи.\n\n[ИСПРАВЛЕНИЯ]\n* Исправлен ошибочный поворот бойцов боком при прицеливании.\n* Увеличена сила тяжести, действующая на крокодилов.\n
