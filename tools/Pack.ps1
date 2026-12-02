@@ -3,7 +3,7 @@
 param(
     [string]$LoaderZip = (Join-Path $PSScriptRoot '../.work/bepinex.zip'),
     [string]$Plugin = (Join-Path $PSScriptRoot '../.work/VietnamWar.Ru.dll'),
-    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.3.0.zip')
+    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.3.1.zip')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -65,6 +65,8 @@ $target = [IO.Path]::GetFullPath($Destination)
 $targetDirectory = Split-Path -Parent $target
 New-Item -ItemType Directory -Force -Path $targetDirectory | Out-Null
 $setupTarget = Join-Path $targetDirectory $setupName
+$manualTarget = Join-Path $targetDirectory ([IO.Path]::GetFileNameWithoutExtension($target) + '-Manual.zip')
 Copy-Item -LiteralPath $setup -Destination $setupTarget -Force
+Copy-Item -LiteralPath $payloadZip -Destination $manualTarget -Force
 Move-Item -LiteralPath $archive -Destination $target -Force
-Get-Item -LiteralPath $setupTarget, $target
+Get-Item -LiteralPath $setupTarget, $target, $manualTarget
