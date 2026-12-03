@@ -13,12 +13,14 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.3.1")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.3.2")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
     private const string ChargeCaption = ChargeButton + "/NameText";
     private const string WaypointCaption = ChargeButton + "/WaypointText";
+    private const string RationsMenu = "RationsSubMenuMainUI";
+    private const string RationsMeatCaption = RationsMenu + "/MeatNameText";
 
     internal static Catalog Locale = null!;
     internal static ManualLogSource Logger = null!;
@@ -117,8 +119,23 @@ public sealed class Plugin : BasePlugin
             return WaypointCaption;
         if (name == "DifficultyDisplayText" && label.transform.parent?.name == "QualityLevel")
             return "QualityLevel/DifficultyDisplayText";
+        if (name == "Text" && source.Trim() == "Confirm" && label.transform.parent?.name == "ConfirmButton" &&
+            label.transform.parent.parent?.name is "CorpTextButtons" or "CorpsSelectMenuVC")
+            return "CorpsSelect/ConfirmButton/Text";
+        if (name == "Text" && source.Trim() == "< Back" &&
+            label.transform.parent?.name == "BackButton" &&
+            label.transform.parent.parent?.name == "SettingsGeneralSettings" &&
+            label.transform.parent.parent.parent?.name is "SettingsMenuUI_Off" or "SettingsMenu")
+            return "SettingsGeneralSettings/BackButton/Text";
+        if (name == "NameText" && label.transform.parent?.name is "RationSub3" or "RationSub4" &&
+            label.transform.parent?.parent?.name == RationsMenu)
+            return RationsMeatCaption;
         if (name == "MainText" && label.transform.parent?.name == "GeneralInfo")
             return Catalog.CharacterSummary;
+        if (name is "Equipment1" or "Equipment2" or "Equipment3")
+            return Catalog.CharacterEquipment;
+        if (name is "SpecialItem1" or "SpecialItem2" or "SpecialItem3")
+            return Catalog.CharacterSpecialItem;
         if (name is "SkillsMainText" or "SkillsMainText2" &&
             label.transform.parent?.name is "SkillsUI" or "SkillsUIpage2" or "SkillsUIpage3")
             return Catalog.CharacterSkills;
@@ -141,19 +158,30 @@ public sealed class Plugin : BasePlugin
     {
         if (Cyrillic && !HasCyrillic(label.font, translated))
             label.font = Cyrillic;
+        if (name is "NameText" or RationsMeatCaption && label.transform.parent?.parent?.name == RationsMenu)
+        {
+            // Reserve room on both sides for the outlined caption.
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 8, 20);
+            return;
+        }
+        if (name is Catalog.CharacterEquipment or Catalog.CharacterSpecialItem)
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 8, 32);
+            return;
+        }
         if (name is "SubTextUS" or "SubTextVCNVA" && label.transform.parent?.name == "PlayContinueButton")
         {
             FitContinueSummary(label, translated);
             return;
         }
         if (name is "TerrainCratersText" or "TreeDestructionText" or "DayNightText" or "PreLoadRegions"
-            or "FullScreenSettingText" or "ViewDistModifier" or "NonStopMusicText"
+            or "FullScreenSettingText" or "ViewDistModifier" or "NonStopMusicText" or "LessArtilleryText"
             or "InvertedFlightControlsText" or "InvertedInfantryControlsText" or "YawRollFlightControlsText" &&
             label.transform.parent?.parent?.name is "SettingsGeneralSettings" or "SettingsGeneralPage2"
                 or "SettingsGraphics" or "SettingsAudio" or "SettingsControlsMenu")
         {
             // These rows share a 425-unit caption column before the left arrow button.
-            FitSingleLine(label, translated, 420, 40);
+            FitTextWidth(label, translated, 420, 40);
             return;
         }
         if (name == "Text" && source == "Apply" && label.transform.parent?.name == "ApplySettings" &&
@@ -163,7 +191,7 @@ public sealed class Plugin : BasePlugin
             var button = label.transform.parent.Cast<RectTransform>();
             button.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
             label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
-            FitSingleLine(label, translated, buttonWidth - 10, 40);
+            FitTextWidth(label, translated, buttonWidth - 10, 40);
             return;
         }
         if (!label.resizeTextForBestFit && label.fontSize >= 12 && label.verticalOverflow == VerticalWrapMode.Truncate)
@@ -201,10 +229,10 @@ public sealed class Plugin : BasePlugin
         // Leave 10 canvas units on each side and fit the whole summary on one line.
         const int width = 520;
         label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
-        FitSingleLine(label, text, width, 32);
+        FitTextWidth(label, text, width, 32);
     }
 
-    private static void FitSingleLine(Text label, string text, float width, int maxFontSize)
+    private static void FitTextWidth(Text label, string text, float width, int maxFontSize)
     {
         label.resizeTextForBestFit = false;
 

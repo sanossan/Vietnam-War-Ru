@@ -6,6 +6,8 @@ internal sealed class Catalog
 {
     internal const string CharacterSummary = "GeneralInfo/MainText";
     internal const string CharacterSkills = "CharacterInfoUI/Skills";
+    internal const string CharacterEquipment = "CharacterInfoUI/Equipment";
+    internal const string CharacterSpecialItem = "CharacterInfoUI/SpecialItem";
 
     private readonly Dictionary<(string Scene, string Object, string Text), string> lines = new();
     private readonly List<(Regex Pattern, string Translation)> templates = new();
@@ -71,6 +73,9 @@ internal sealed class Catalog
         if (text.Length == 0)
             return null;
 
+        if (objectName == CharacterEquipment && TranslateEquipmentCaption(text) is { } caption)
+            return caption;
+
         if (lines.TryGetValue((scene, objectName, text), out var translation)
             || lines.TryGetValue((scene, "", text), out translation)
             || lines.TryGetValue(("", objectName, text), out translation)
@@ -106,6 +111,36 @@ internal sealed class Catalog
 
     private static readonly Regex InventoryValue = new(@"^(\s*)(.*?)(\s+[\d.,]+ lb)$",
         RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+    private static readonly Regex EquipmentWeight = new(@"^(.*?)(,\s+[\d.,]+)Lb$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+    private static readonly Regex EquipmentCondition = new(@" [0-9]+%$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+
+    private string? TranslateEquipmentCaption(string text)
+    {
+        int newline = text.IndexOf('\n');
+        if (newline < 0)
+            return null;
+
+        string item = text[..newline].TrimEnd();
+        var weight = EquipmentWeight.Match(item);
+        if (weight.Success)
+            item = weight.Groups[1].Value;
+        if (!TryEquipmentName(item, out var name))
+            return null;
+
+        string effect = text[(newline + 1)..].Trim();
+        var condition = EquipmentCondition.Match(effect);
+        if (condition.Success)
+            effect = effect[..condition.Index];
+        effect = lines.GetValueOrDefault(("", CharacterEquipment, effect), effect);
+        string weightText = weight.Success ? weight.Groups[2].Value + " фнт." : "";
+        return name + weightText + "\n" + effect + condition.Value;
+    }
+
+    private bool TryEquipmentName(string item, out string? translation) =>
+        lines.TryGetValue(("", CharacterEquipment, item), out translation) ||
+        lines.TryGetValue(("", "", item), out translation);
 
     private string? TranslateFields(string source, string objectName)
     {
@@ -118,7 +153,8 @@ internal sealed class Catalog
             if (colon <= 0)
                 continue;
             string field = row[..colon].Trim();
-            if (!statLabels.TryGetValue(field, out var title))
+            if (!statLabels.TryGetValue(field, out var title) &&
+                !(objectName == CharacterSkills && TryEquipmentName(field, out title)))
                 continue;
             string value = row[(colon + 1)..];
             if (objectName == "InventoryMainText")
@@ -127,7 +163,7 @@ internal sealed class Catalog
                 if (match.Success)
                 {
                     var item = match.Groups[2].Value;
-                    value = match.Groups[1].Value + lines.GetValueOrDefault(("", "", item), item) +
+                    value = match.Groups[1].Value + (TryEquipmentName(item.Trim(), out var name) ? name : item) +
                         match.Groups[3].Value.Replace(" lb", " фнт.");
                 }
                 else if (value.EndsWith(" lb", StringComparison.Ordinal))
