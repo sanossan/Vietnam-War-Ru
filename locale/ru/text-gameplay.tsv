@@ -417,7 +417,7 @@
 		Hold Ranks	Сохранять строй
 		Kill\nCivs	Убить\nмирных
 		Loader	Заряжающий
-		Manual	Ручной
+		Manual	Руководство
 		Meat	Мясо
 		Mine M16	Мина M16
 		Molotov	Коктейль Молотова
@@ -805,3 +805,19 @@ SiberiaMain	RecruitText	Recruit	Нанять
 		WASD: Control	WASD: управление
 		Space: Brake	Space: тормоз
 		LOADING\nREGION	ЗАГРУЗКА\nРЕГИОНА
+
+# Названия в меню припасов (9)
+		JankyBar	Джанки
+	RationsSubMenuMainUI/MeatNameText	Beef	Говядина
+	RationsSubMenuMainUI/MeatNameText	Ox	Бык
+	RationsSubMenuMainUI/MeatNameText	Duck	Утка
+	RationsSubMenuMainUI/MeatNameText	Crane	Журавль
+	RationsSubMenuMainUI/MeatNameText	Bird	Птица
+	RationsSubMenuMainUI/MeatNameText	Fish	Рыба
+	RationsSubMenuMainUI/MeatNameText	Tiger	Тигр
+	RationsSubMenuMainUI/MeatNameText	Monkey	Обезьяна
+	RationsSubMenuMainUI/MeatNameText	Snake	Змея
+	RationsSubMenuMainUI/MeatNameText	Frog	Лягушка
+	RationsSubMenuMainUI/MeatNameText	Pork	Свинина
+	RationsSubMenuMainUI/MeatNameText	Eleph.	Слон
+	RationsSubMenuMainUI/MeatNameText	Tapir	Тапир

@@ -3,7 +3,7 @@
 param(
     [string]$LoaderZip = (Join-Path $PSScriptRoot '../.work/bepinex.zip'),
     [string]$Plugin = (Join-Path $PSScriptRoot '../.work/VietnamWar.Ru.dll'),
-    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.3.1.zip')
+    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.3.2.zip')
 )
 
 $ErrorActionPreference = 'Stop'

@@ -8,7 +8,7 @@
 		Normal	Обычные
 		Stats	Статистика
 		Graphics	Графика
-		Tree Fire Dmg :	Горение деревьев:
+		Tree Fire Dmg :	Деревья горят:
 		Region Name	Название региона
 		Load Game	Загрузить игру
 		New Game	Новая игра
@@ -33,7 +33,7 @@
 		Time played: XXX:XX:XX	Время в игре: XXX:XX:XX
 		Marine Corps	Морская пехота
 		Special Forces	Спецназ
-		Day / Night cycle:	Смена дня и ночи:
+		Day / Night cycle:	Длительность суток:
 		Beta	Бета
 		Navy	ВМС
 		Warning: High Unit count may cause lag or crash!	Внимание! Большое число бойцов может вызвать зависания и сбои.
@@ -58,7 +58,7 @@
 		Army\nGunship Pilot	Лётчик ударного\nвертолёта армии
 		Frame Rate:	Частота кадров:
 		Riverine\nForce	Речная\nфлотилия
-		CRATERS, FIRE & SCORCH SETTINGS ARE CURRENTLY EXPERIMENTAL !\nMAY CAUSE LAG SPIKES & CRASHES!!	Воронки, пожары и выжженная земля — экспериментальные настройки.\nОни могут вызывать зависания и сбои.
+		CRATERS, FIRE & SCORCH SETTINGS ARE CURRENTLY EXPERIMENTAL !\nMAY CAUSE LAG SPIKES & CRASHES!!	Воронки, пожары и выжженная земля — тестовые эффекты.\nВозможны зависания и сбои.
 		Shooting\nRange\nNVA	Стрельбище\nВНА
 		Terrain Craters:	Воронки на местности:
 		Airplanes:	Самолёты:
@@ -74,9 +74,9 @@
 		Evening	Вечер
 		Night	Ночь
 		View Distance:	Дальность прорисовки:
-		Run in background	Работа в фоновом режиме
+		Run in background	Работа в фоне:
 		Animals :	Животные:
-		Requires MIN 32GB RAM!!!	Нужно не менее 32 ГБ ОЗУ!
+		Requires MIN 32GB RAM!!!	От 32 ГБ ОЗУ!
 		U.S. Army, Infantry deployment, South Vietnam:	Армия США. Пехотные части в Южном Вьетнаме:
 		Tanks:	Танки:
 		Trees:	Деревья:
@@ -182,8 +182,8 @@ StartMenu	BetaPasswordText	Password: fixitnowthor	Пароль: fixitnowthor
 		Rank Name, XP, Sector, SaveTime	Звание, опыт, сектор, время сохранения
 		Tree Destruction:	Разрушение деревьев:
 		Existing VC/NVA Career will be lost!\n\nProceed?	Текущая карьера за ВК/ВНА будет потеряна.\n\nПродолжить?
-		Roll Yaw switch:	Поменять крен и рыскание:
-		Mobile Riverine Force, deployment, South Vietnam:	Мобильные речные силы в Южном Вьетнаме:
+		Roll Yaw switch:	Крен и рыскание местами:
+		Mobile Riverine Force, deployment, South Vietnam:	Речная флотилия в Южном Вьетнаме:
 		Sector Selection	Выбор сектора
 		Starting Year:	Начальный год:
 		Epic	Эпические
@@ -245,20 +245,78 @@ StartMenu	QualityLevel/DifficultyDisplayText	Normal	Обычное
 		Oct	окт.
 		Nov	нояб.
 		Dec	дек.
-		Map + 3D	На карте и в мире
-StartMenu	FlightControlInvertedStateText	Normal	Обычное
-StartMenu	InfantryControlInvertedStateText	Normal	Обычное
-StartMenu	ModeDifficultyDisplayText	Normal	Обычная
+		Map + 3D	Карта и мир
+StartMenu	FlightControlInvertedStateText	Normal	Выкл.
+StartMenu	InfantryControlInvertedStateText	Normal	Выкл.
+StartMenu	ModeDifficultyDisplayText	Normal	Обычный
 StartMenu	DayNightCycleDisplayText	1 hour	1 ч.
 StartMenu	DayNightCycleDisplayText	4 hours	4 ч.
 StartMenu	DayNightCycleDisplayText	12 hours	12 ч.
 StartMenu	DayNightCycleDisplayText	24 hours	24 ч.
-StartMenu	LessArtilleryTextDisplay	Normal	Обычная
-StartMenu	LessArtilleryTextDisplay	Reduced	Ослабленная
+StartMenu	LessArtilleryTextDisplay	Normal	Обычный
+StartMenu	LessArtilleryTextDisplay	Reduced	Сниженный
 StartMenu	PreLoadRegionsDisplayText	S. Vietnam	Южный Вьетнам
 StartMenu	PreLoadRegionsDisplayText	All	Все
-StartMenu	InvertedFlightControlsDisplayText	Normal	Обычная
-StartMenu	InvertedInfantryControlsDisplayText	Normal	Обычная
+StartMenu	InvertedFlightControlsDisplayText	Normal	Выкл.
+StartMenu	InvertedInfantryControlsDisplayText	Normal	Выкл.
 		Mannerheim Line	Линия Маннергейма
 		Summa	Сумма
 StartMenu	Content0Text	Updated: November 10, 2026.\n\n[COMBAT AI UPGRADE]:\n* NPC combat AI upgraded (detection & targets analysis frequency, reaction/AI-update speed)\n* NPCs will now sometimes panic when getting shot if it causes health to get under 33HP. This doesn't apply to special forces.\n\n[SQUAD COMMAND]:\n* Squad Flak vest command. Toggles flak vests on/off. These gives increased protection against direct and indirect explosive damage.\nAfter some time under the hot sun, they will take them off again. There is cooldown timer limiting how fast they can be equipped again.\nSome soldiers (grenadiers, artillerists etc) always have flak jackets on and thus also explosive damage protection.\nIf player is U.S. special forces or V.C./N.V.A. flak vest command is unavailable.\n\n[IMPROVEMENTS]:\n* Player squad members and allied soldiers will now stop hating player due to being near player regarded as a traitor. However, it takes a lot longer for non squad members.\n* NPC aim animation state update improved.\n* NPC animation transitions to walking states improved.\n\n[NEW STUFF]:\n* Asian Black Bears can now be found in desolate hilly or mountainous forests and jungles.\n\n[BUGFIXES]:\n* Issue with soldiers sometimes having a sideways rotation while aiming should be fixed.\n* Crocodile gravity increased.\n	Обновление от 10 ноября 2026 г.\n\n[БОЕВОЙ ИИ]\n* Бойцы под управлением ИИ чаще проверяют обстановку и оценивают цели, а также быстрее реагируют.\n* Если попадание снижает здоровье бойца ниже 33 ед., он может запаниковать. Бойцы спецназа сохраняют самообладание.\n\n[КОМАНДА ОТДЕЛЕНИЮ]\n* Отделению можно приказать надеть или снять бронежилеты. Они уменьшают урон от прямых попаданий взрывных боеприпасов и от взрывов поблизости.\nНа жаре бойцы со временем снимают бронежилеты. Надеть их снова можно после паузы.\nНекоторые бойцы, например гранатомётчики и артиллеристы, носят бронежилеты постоянно.\nКоманда недоступна спецназу США и всем бойцам Вьетконга и ВНА.\n\n[УЛУЧШЕНИЯ]\n* Если игрока сочли предателем, бойцы его отделения и союзники со временем перестают относиться к нему враждебно. У бойцов вне отделения это занимает гораздо больше времени.\n* Улучшено обновление анимации прицеливания у бойцов под управлением ИИ.\n* Улучшены переходы к анимации ходьбы.\n\n[НОВОЕ]\n* В глухих лесах и джунглях на холмах и в горах теперь встречаются гималайские медведи.\n\n[ИСПРАВЛЕНИЯ]\n* Исправлен ошибочный поворот бойцов боком при прицеливании.\n* Увеличена сила тяжести, действующая на крокодилов.\n
+# Меню паузы
+		Save	Сохранить
+		Respawn	Возродиться
+		Change Corps	Род войск
+		!Beta!	Бета
+		Guide\nBook	Справочник\nигрока
+		Game\nGuide\nBook	Руководство\nпо\nигре
+		UI / Screen Adjust:	Настройка интерфейса:
+		Resources	Ресурсы
+	IngameMenuDisclaimer	(Some options are only available in startmenu settings)	(Часть настроек доступна только в главном меню)
+		Can't respawn in Hardcore mode!	В хардкорном режиме возрождение недоступно!
+		Restart needed for full effect	Нужен перезапуск игры
+		Restart needed to take effect	Нужен перезапуск
+	SettingsGeneralSettings/BackButton/Text	< Back	<
+
+# Карьера и выбор рода войск
+StartMenu	LoyaltyText	Loyalty:	Выберите сторону
+StartMenu	CorpsSelect/ConfirmButton/Text	Confirm	Выбрать
+StartMenu		N.V.A.	ВНА
+StartMenu		N.V.A.F.	ВВС ДРВ
+StartMenu	CareerModeDisplayText	Normal	Обычный
+StartMenu	CareerModeDisplayText	Career	Карьера
+StartMenu	DeploymentBaseDisplayText	Bearcat	Бэркэт
+StartMenu	DeploymentBaseDisplayText	Pleiku	Плейку
+StartMenu	DeploymentBaseDisplayText	Nha Trang	Нячанг
+StartMenu	DeploymentBaseDisplayText	Saigon	Сайгон
+StartMenu	DeploymentBaseDisplayText	Blackhorse	Блэкхорс
+StartMenu	DeploymentBaseDisplayText	Tay Ninh	Тэйнинь
+StartMenu	DeploymentBaseDisplayText	Dong Tam	Донгтам
+StartMenu	DeploymentBaseDisplayText	BinhThuy	Биньтхюи
+StartMenu	DeploymentBaseDisplayText	Phan Rang	Фанранг
+StartMenu	DeploymentBaseDisplayText	Cam Ranh	Камрань
+StartMenu	DeploymentBaseDisplayText	Phu Cat	Фукат
+StartMenu	DeploymentBaseDisplayText	Quang Ngai	Куангнгай
+StartMenu	DeploymentBaseDisplayText	Cu Chi	Кути
+StartMenu	DeploymentBaseDisplayText	Chu Lai	Чулай
+StartMenu	DeploymentBaseDisplayText	Danang	Дананг
+StartMenu	DeploymentBaseDisplayText	Khe Sanh	Кхешань
+StartMenu	DeploymentBaseDisplayText	Phu Bai	Фубай
+StartMenu	DeploymentBaseDisplayText	Quang Tri	Куангчи
+StartMenu	DeploymentBaseDisplayText	Con Tien	Контхьен
+StartMenu	DeploymentBaseDisplayText	FSB Bastogne	Бастонь
+StartMenu	DeploymentBaseDisplayText	Firebase A2	База A2
+StartMenu	DeploymentBaseDisplayText	FSB Ripcord	Рипкорд
+StartMenu	DeploymentBaseDisplayText	FSB EaglesNest	Иглс-Нест
+StartMenu	DeploymentBaseDisplayText	FSB Thor	Тор
+StartMenu	DeploymentBaseDisplayText	A Shau SF	Ашау (спецназ)
+StartMenu	DeploymentBaseDisplayText	FSB Gladiator	Гладиатор
+
+# Настройки главного меню
+StartMenu	HeaderText	Controls:	Управление
+StartMenu	LessArtilleryText	Artillery:	Темп огня артиллерии:
+StartMenu	LessAnimalsDisplayText	Normal	Умеренно
+StartMenu	LessAnimalsDisplayText	No animals	Нет
+StartMenu	FlightControlInvertedStateText	Inverted	Вкл.
+StartMenu	InfantryControlInvertedStateText	Inverted	Вкл.
+StartMenu	InvertedFlightControlsDisplayText	Inverted	Вкл.
+StartMenu	InvertedInfantryControlsDisplayText	Inverted	Вкл.
