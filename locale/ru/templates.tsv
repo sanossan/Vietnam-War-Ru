@@ -1,67 +1,89 @@
 ﻿# Шаблон	Перевод
 # Выражение должно совпадать со всей строкой. Группы подставляются через $1, $2 и т. д.
 ^Rank: (.+?) XP: ([\d.]+) VP: ([\d/]+)$	Звание: $1   Опыт: $2   ОП: $3
+^Rank: (\d+) Xp: (\S+) (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}:\d{1,2})$	Звание: $1  Опыт: $2  $4.$3.$5 $6
+^Rank: (\d+) Xp: (\S+)$	Звание: $1  Опыт: $2
 ^Unlocked \((\d+)\)$	Без ограничения ($1)
 ^(\d+) mins?$	$1 мин.
 ^(\d+) minutes$	$1 мин.
-^Sector (\d+)$	Сектор $1
-^Time played:\s*(\d+:\d+:\d+)$	Время в игре: $1
-^Kills:\s*(\d+)$	Убито: $1
 ^Friendly Kills:\s*(\d+)$	Убито своих: $1
-^Kill streak:\s*(\d+)$	Серия убийств: $1
 ^Hospital admissions:\s*(\d+)$	Попаданий в госпиталь: $1
+^Kill streak:\s*(\d+)$	Серия убийств: $1
+^Kills:\s*(\d+)$	Убито: $1
+^Page (\d+)$	Страница $1
 ^Press ([A-Za-z0-9]+) to equip (.+)$	Нажмите $1, чтобы взять: $2
 ^Press ([A-Za-z0-9]+) to unequip (.+)$	Нажмите $1, чтобы убрать: $2
 ^Press ([A-Za-z0-9]+) to Buy \((.+)\)$	Нажмите $1, чтобы купить ($2)
 ^Press ([A-Za-z0-9]+) to use$	Нажмите $1, чтобы использовать
 ^press ([A-Za-z0-9]+) to use$	Нажмите $1, чтобы использовать
-^Page (\d+)$	Страница $1
+^Sector (\d+)$	Сектор $1
 ^The enemy has captured (.+?)\. You must retake it\.$	Противник захватил объект «$1». Отбейте его.
+^Time played:\s*(\d+:\d+:\d+)$	Время в игре: $1
 ^(.+?) has fallen to the enemy\. It must be retaken!$	«$1» перешёл к противнику. Нужно его вернуть!
 ^Body of (.+)$	Тело: $1
 ^Dog Loyalty:\s*([+-]?\d+)$	Преданность собаки: $1
 ^Village Loyalty\s*([+-]\s*\d+)$	Лояльность деревни: $1
 ^(\d+) new recruits$	Новобранцы: $1
-^South Vietnam, (\d{4})$	Южный Вьетнам, $1 год
-^South East Asia, (\d{4})$	Юго-Восточная Азия, $1 год
-^Kansota City, Kansota, U\.S\.A\. (\d{4})$	Кансота-Сити, Кансота, США. $1 год
-^Laos, (\d{4})$	Лаос, $1 год
-^Bootcamp, Thailand, (\d{4})$	Учебный лагерь, Таиланд. $1 год
-^NVA training camp, Laos, (\d{4})$	Учебный лагерь ВНА, Лаос. $1 год
-^Mods:\s*(\d+)$	Модификации: $1
 ^Ammo:\s*([\d.,]+)$	Боезапас: $1
-^Health:\s*(\d+)$	Здоровье: $1
-^Targets Hit:\s*(\d+)\s*/\s*(\d+)$	Поражено целей: $1 / $2
-^Xp:\s*([\d.,]+)\s+VP:\s*([\d/]+)$	Опыт: $1  ОП: $2
-^Blood Loss:\s*(?:Blood Loss:\s*)?([\d.,]+)HP/Minute$	Кровопотеря: $1 ед. здоровья/мин.
-^Movement:\s*(\d+)%$	Передвижение: $1%
-^Swim:\s*(\d+)%$	Плавание: $1%
-^Recoil:\s*(\d+)%$	Отдача: $1%
-^Melee, throw:\s*(\d+)%$	Ближний бой, бросок: $1%
 ^Blackhorse Base Camp, (\d+\.\d+\.\d+ \d+:\d+)$	База Блэкхорс, $1
+^Blood Loss:\s*(?:Blood Loss:\s*)?([\d.,]+)HP/Minute$	Кровопотеря: $1 ед. здоровья/мин.
+^Bootcamp, Thailand, (\d{4})$	Учебный лагерь, Таиланд. $1 год
+^Health:\s*(\d+)$	Здоровье: $1
 ^Hearts and minds: Go to the local village of (.+?) and provide security\. Stay alert, VC units or loyal villagers might be in area\. Village is marked on map\.$	«Сердца и умы». Отправляйтесь в деревню «$1» и обеспечьте её безопасность. В районе могут быть отряды Вьетконга или его сторонники. Деревня отмечена на карте.
 ^Hué S(\d+), (\d+\.\d+\.\d+ \d+:\d+)$	Хюэ, сектор $1, $2
+^Kansota City, Kansota, U\.S\.A\. (\d{4})$	Кансота-Сити, Кансота, США. $1 год
+^Laos, (\d{4})$	Лаос, $1 год
+^Melee, throw:\s*(\d+)%$	Ближний бой, бросок: $1%
+^Mods:\s*(\d+)$	Модификации: $1
+^Movement:\s*(\d+)%$	Передвижение: $1%
+^NVA training camp, Laos, (\d{4})$	Учебный лагерь ВНА, Лаос. $1 год
+^Recoil:\s*(\d+)%$	Отдача: $1%
+^South East Asia, (\d{4})$	Юго-Восточная Азия, $1 год
+^South Vietnam, (\d{4})$	Южный Вьетнам, $1 год
+^Swim:\s*(\d+)%$	Плавание: $1%
+^Targets Hit:\s*(\d+)\s*/\s*(\d+)$	Поражено целей: $1 / $2
+^Xp:\s*([\d.,]+)\s+VP:\s*([\d/]+)$	Опыт: $1  ОП: $2
 ^(.+?) is under attack! Request air supprt!$	«$1» под атакой! Запрашиваю авиаподдержку!
-^Skills \((\d)/(\d)\):$	Навыки ($1/$2):
+^Altitude: (X{2,4})$	Высота: $1
+^BA (\d+) Tunnels, (\d+\.\d+\.\d+ \d+:\d+)$	Тоннели базы $1, $2
+^Buy Ticket\s+(\d+)\$$	Купить билет\n$1 $
+^Command Kill (\d+)XP$	Убийство по приказу. Опыт +$1
+^Construction Supplies:\s*(\d+)$	Стройматериалы: $1
 ^Cost: (\d+) Reputation$	Цена: $1 ед. репутации
 ^Cost: (\d+)\$$	Цена: $1 $
-^Time: ([\d.]+)h$	Время: $1 ч
-^Freq\.\(MHz\): ([\d.]+)$	Частота (МГц): $1
-^Altitude: (X{2,4})$	Высота: $1
-^Waypoint (\d+)$	Точка маршрута $1
-^Buy Ticket\s+(\d+)\$$	Купить билет\n$1 $
-^Construction Supplies:\s*(\d+)$	Стройматериалы: $1
-^BA (\d+) Tunnels, (\d+\.\d+\.\d+ \d+:\d+)$	Тоннели базы $1, $2
-^Squad Kill (\d+)XP$	Убийство бойцом отделения. Опыт +$1
-^Command Kill (\d+)XP$	Убийство по приказу. Опыт +$1
+^Freq\. ?\(MHz\): (\d+(?:[.,]\d+)?)$	Частота (МГц): $1
 ^MentalHealth\s*\+(\d+)$	Психическое здоровье +$1
 ^Our forces are attacking (.+)$	Наши войска атакуют «$1»
+^Skills \((\d)/(\d)\):$	Навыки ($1/$2):
+^Squad Kill (\d+)XP$	Убийство бойцом отделения. Опыт +$1
+^Time: ([\d.]+)h$	Время: $1 ч
+^Waypoint (\d+)$	Точка маршрута $1
 ^(.+) taken by enemy!$	Противник захватил «$1»!
 
-^Player:\n\nObjectives:     tab\nRadio \(near\):   x \nSpot Enemy:     q\nCrouch:         ctrl\nProne:          z\nRun:\t        shift\nJump:           space\nReload:         r\nFire Mode:      v\nInventory:      i\nMap: \t        m\nCompass:        k\nWatch:          o\nBinoculars:     b\nHealth Stats:   h\nMission:        F8\nZoom in/out:    MMB\nChat:           enter\nRaise Weapon:   MB4/Alt\+X$	Игрок:\n\nЦели:             tab\nРация рядом:      x\nОтметить врага:   q\nПрисесть:         ctrl\nЛечь:             z\nБег:              shift\nПрыжок:           space\nПерезарядка:      r\nРежим огня:       v\nИнвентарь:        i\nКарта:            m\nКомпас:           k\nЧасы:             o\nБинокль:          b\nЗдоровье:         h\nЗадание:          F8\nМасштаб:          СКМ\nЧат:              enter\nПоднять оружие:   MB4/Alt+X
 ^Enemy bases neutralized:\s*(\d+)$	Нейтрализовано баз противника: $1
+^Player:\n\nObjectives:     tab\nRadio \(near\):   x \nSpot Enemy:     q\nCrouch:         ctrl\nProne:          z\nRun:\t        shift\nJump:           space\nReload:         r\nFire Mode:      v\nInventory:      i\nMap: \t        m\nCompass:        k\nWatch:          o\nBinoculars:     b\nHealth Stats:   h\nMission:        F8\nZoom in/out:    MMB\nChat:           enter\nRaise Weapon:   MB4/Alt\+X$	Игрок:\n\nЦели:             tab\nРация рядом:      x\nОтметить врага:   q\nПрисесть:         ctrl\nЛечь:             z\nБег:              shift\nПрыжок:           space\nПерезарядка:      r\nРежим огня:       v\nИнвентарь:        i\nКарта:            m\nКомпас:           k\nЧасы:             o\nБинокль:          b\nЗдоровье:         h\nЗадание:          F8\nМасштаб:          СКМ\nЧат:              enter\nПоднять оружие:   MB4/Alt+X
 ^(\d+) enemy squads spotted nearby \(see Map\)\.$	Замечены отряды противника: $1 (см. карту).
 ^Enemy Aircraft Destroyed (\d+)XP$	Самолёт противника уничтожен. Опыт +$1
 ^Enemy Aircraft hit (\d+)XP$	Попадание по самолёту. Опыт +$1
 ^Enemy Target Hit (\d+)XP$	Цель поражена. Опыт +$1
 ^You are bleeding out! -(\d+)HP$	Сильное кровотечение! −$1 ОЗ
+
+# Боевой интерфейс и приказы
+^Range: (\d+)m?$	Дальность: $1 м
+^Zoom: (\d+)x$	Кратность: $1×
+^Waypoint \+(\d+)XP$	Точка маршрута. Опыт +$1
+^(.+) is back from hospital!$	$1 снова в строю!
+
+# Радиосвязь и поддержка
+^PRR9 Battery: (\d+)%$	Заряд PRR-9: $1 %
+^PRR9: dist (\d+)m, elev (-?\d+)m$	PRR-9: до базы $1 м, высота $2 м
+^BirdDog FAC: (\d+) enemy squads spotted nearby \(see Map\)\.$	«Бёрд-Дог»: обнаружено отделений противника: $1. Смотрите карту.
+^(.+?) is under attack! Request air supprt!$	$1 под ударом! Нужна авиаподдержка!
+^(.+?): Affirmative!?$	$1: принято
+^(.+?): [Oo]ut of range$	$1: цель вне дальности огня
+^(.+?): Negative$	$1: отказано
+^Reinforcement points -(\d+)$	Очки подкрепления: −$1
+
+# Оружие. Уведомления оружейника и магазина
+^Armourer mod\. \+(\d+)XP$	Доработка оружия: +$1 опыта
+^Weapon purchased\s*-(\d+)\$$	Оружие куплено: −$1 $

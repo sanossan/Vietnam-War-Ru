@@ -1,0 +1,111 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+
+# Меню рации и команды поддержки
+		"Request urgent air support!"	«Срочно нужна авиаподдержка!»
+		Air Cav : G	Аэромобильный отряд: G
+		Air Support : J	Авиаподдержка: J
+		AN/PCR90	AN/PRC-90
+		B52 Airstrike : O	Удар B-52: O
+		Battleship Strike : Q	Огонь линкора: Q
+		Broken Arrow	«Сломанная стрела»
+		C130 Paradrop supplies : C	Сброс припасов с C-130: C
+		C130 Paratroopers : Z	Десант с C-130: Z
+		Call Ambulance : L	Вызвать скорую: L
+		Channel: Dispatch	Канал: диспетчерская
+		Chatter (backspace)	Переговоры (Backspace)
+		Extraction\nPoint	Точка\nэвакуации
+		FAC Recon : N	Возд. разведка: N
+		Infantry Platoon : N	Пехотный взвод: N
+		M102 Beehive strike : B	M102, стреловидный снаряд: B
+		M102 Fire Support : F	Поддержка M102: F
+		M102 Howitzer : H	Гаубица M102: H
+		M107 Fire Support : H	Поддержка M107: H
+		M113a1ACAV : L	M113A1 ACAV: L
+		M131A2 Jeep : J	Джип M131A2: J
+		M50A1 Ontos : O	M50A1 «Онтос»: O
+		M551 Sheridan : F	M551 «Шеридан»: F
+		PBRmkII : K	Катер PBR Mk II: K
+		PT76 : Y	ПТ-76: Y
+		Rally nearby squads : V	Собрать ближайшие отделения: V
+		Rep. Officer Down : O	Доложить о ранении офицера: O
+		Req. AC47 Spooky : B	Вызвать AC-47 «Спуки»: B
+		Req. Agent Orange : N	Запросить Agent Orange: N
+		Req. Backup : B	Вызвать подкрепление: B
+		Req. Barrage	Запросить обстрел
+		Req. Dispatch : H	Связаться с диспетчером: H
+		Req. FAC Recon : F	Возд. разведка: F
+		Req.\nIntel	Запросить\nразведданные
+		Request Extraction\n(Press G)	Запросить эвакуацию\n(нажмите G)
+		Return To Base: B	На базу: B
+		Supplies : B	Припасы: B
+	RequestDeploymentText2	to this base	на эту базу
+		Transmission	Передача
+		T55 : U	Т-55: U
+		Use\nRadio	Связь по\nрации
+		X: Transmission	X: передача
+		Y: Transmission	Y: передача
+		Volume (+/-)	Громкость (+/-)
+
+# Названия радиоканалов при переключении частоты
+	ChannelNameText	(Static)	Помехи
+	ChannelNameText	AFVN Radio	Радио AFVN
+	ChannelNameText	Base Com.	Командование базы
+	ChannelNameText	FAC/Agent O.	Авиация / Agent Orange
+	ChannelNameText	Field Com.	Полевое командование
+	ChannelNameText	Firebase Com.	База огневой поддержки
+	ChannelNameText	Logistics	Снабжение
+	ChannelNameText	Radio Hanoi	Радио Ханоя
+
+# Уведомления и радиосообщения
+		10-999 - Officer Down!	10-999: сотрудник ранен!
+		Airdrop incoming...	Груз для сброса в пути…
+		Airdrop more supplies	Запросите сброс доп. припасов
+		Airlift inbound...	Транспортный вертолёт в пути…
+		Airstrike destr Supplies 4XP	Авиаудар: припасы уничтожены, +4 опыта
+		Airstrike Destr vehicle 8XP	Авиаудар: техника уничтожена, +8 опыта
+		Airstrike Hit Arty 4XP	Авиаудар: артиллерия поражена, +4 опыта
+		Airstrike Hit Vehicle 2XP	Авиаудар: техника поражена, +2 опыта
+		Airstrike hit village!	Авиаудар пришёлся по деревне!
+		Airstrike Kill +2XP	Авиаудар: противник убит, +2 опыта
+		Airstrikes on base incoming!	По базе скоро нанесут авиаудар!
+		Ambulance called	Скорая вызвана
+		Ammo Resupply incoming...	Боеприпасы в пути…
+		Artillery Barrage Starting!	Начинается артобстрел!
+		Artillery out of range	Цель вне дальности артиллерии
+		Artillery: Affirmative	Артиллерия: принято
+		Backup Requested	Запрошено подкрепление
+		Backup Unit dispatched	Группа подкрепления выехала
+		BirdDog FAC: An enemy squad spotted nearby (see Map).	«Бёрд-Дог»: рядом замечено вражеское отделение. Смотрите карту.
+		BirdDog FAC: No enemies spotted nearby.	«Бёрд-Дог»: противник поблизости не обнаружен.
+		Cobra inbound...	«Кобра» в пути…
+		Dispatch info Requested	Запрошена сводка диспетчера
+		Extraction requested...	Запрошена эвакуация…
+		F4s incoming!	F-4 на подходе!
+		Helicopter inbound...	Вертолёт в пути…
+		Medevac inbound...	Санитарный вертолёт в пути…
+		Mi8: Airlift inbound...	Ми-8 в пути…
+		Negative	Отрицательно
+		No Battery power left	Батарея разряжена
+		No patrol cars near, sorry.	Поблизости нет патрульных машин.
+		No Units available	Свободных нарядов нет
+		press X to use	Для связи нажмите X
+		PRR9 Antenna modified	Антенна PRR-9 улучшена
+		PRR9 Battery modified	Батарея PRR-9 улучшена
+		PRR9 Battery Recharged	Батарея PRR-9 заряжена
+		PRR9 Electret modified	Конденсатор PRR-9 установлен
+		PRR9 Radio Unlocked	Доступна рация PRR-9
+		Radio cooldowns reset	Запросы по рации снова доступны
+		Radioman called in airstrike!	Радист вызвал авиаудар!
+		Radioman called in artillery support	Радист запросил артподдержку
+		Radioman called in cluster strike!	Радист вызвал удар кассетными бомбами!
+		Radioman: called in napalm!	Радист вызвал удар напалмом!
+		Reinforcement points too low	Недостаточно очков подкрепления
+		Reinforcements are not ready yet	Подкрепление ещё не готово
+		Reinforcements arrived	Подкрепление прибыло
+		Reinforcements available if needed.	Можно запросить подкрепление.
+		Reinforcements inbound	Подкрепление в пути
+		Request granted	Запрос одобрен
+		Requested helicopter has arrived	Запрошенный вертолёт прибыл
+		Requested vehicle has arrived	Запрошенная техника прибыла
+		Vehicle is inbound...	Техника в пути…
+		Waiting for supplies...	Ожидание припасов…

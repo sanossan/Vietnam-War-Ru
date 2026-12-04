@@ -1,155 +1,155 @@
 ﻿# Поле	Перевод
 # Поля динамической статистики, инвентаря и меню персонажа
-Common	Общая статистика
-US	США
-VC / NVA	Вьетконг и ВНА
-Kills	Убито противников
-Deaths	Погиб раз
-k/d	Отношение убийств к смертям
-Friendly Kills	Убито своих
-Kill Streak	Серия убийств
-Warcrimes	Военные преступления
-Warcrime Oders	Преступные приказы
-Civilians Killed	Убито мирных жителей
+Ace of Spades	Пиковых тузов
 Animals Killed	Убито животных
+Bases Captured	Захвачено баз
+Battlefield revives	Спасений на поле боя
+Body	Торс
+Cigs. Smoked	Выкурено сигарет
+Civilians Killed	Убито мирных жителей
+Common	Общая статистика
+Deaths	Погиб раз
 Deaths by Animal	Гибель от животных
+Deaths by F.F.	Гибель от огня своих
 Deaths by Tiger	Гибель от тигров
 Deaths by Traps	Гибель в ловушках
-Deaths by F.F.	Гибель от огня своих
-Battlefield revives	Спасений на поле боя
-Hospital Admissions	Госпитализаций
-Cigs. Smoked	Выкурено сигарет
-Snake Bites	Укусов змей
+Dog Tags taken	Собрано жетонов
 Enemy Aircraft Destr.	Сбито вражеских самолётов
+Enemy bases found	Обнаружено вражеских баз
+Friendly Kills	Убито своих
+Head	Голова
 Head Shots	Попаданий в голову
-XP	Опыт
-Vehicles Destroyed	Уничтожено техники
-Provinces Cleared	Зачищено провинций
+Hospital Admissions	Госпитализаций
+k/d	Отношение убийств к смертям
+Kill Streak	Серия убийств
+Kills	Убито противников
+Legs	Ноги
+Main weapon	Основное оружие
+Melee Weapon	Оружие ближнего боя
 Missions Completed	Выполнено заданий
-Bases Captured	Захвачено баз
 POW	Попаданий в плен
 POW Escapes	Побегов из плена
-Ace of Spades	Пиковых тузов
-Enemy bases found	Обнаружено вражеских баз
-Tunnels neutralized	Обезврежено тоннелей
-Dog Tags taken	Собрано жетонов
-Main weapon	Основное оружие
+Provinces Cleared	Зачищено провинций
 Secondary weapon	Дополнительное оружие
 Sidearm	Личное оружие
-Melee Weapon	Оружие ближнего боя
-Head	Голова
-Body	Торс
-Legs	Ноги
+Snake Bites	Укусов змей
+Tunnels neutralized	Обезврежено тоннелей
+US	США
+VC / NVA	Вьетконг и ВНА
+Vehicles Destroyed	Уничтожено техники
+Warcrime Oders	Преступные приказы
+Warcrimes	Военные преступления
 Weight total	Общий вес
+XP	Опыт
 
 # Общие сведения
-Region	Регион
-VP	ОП
-Victory Points Total	Всего очков победы
-Victory Points	Очки победы
-Corps	Род войск
-Rank	Звание
-Deployment	Место службы
-Age	Возраст
-Home state	Родной штат
-Birthplace	Место рождения
 $	Наличные ($)
-Pay Grade	Жалованье
-Enemies Killed	Убито противников
-Tours of service	Сроков службы
-Days left	Осталось дней
+Age	Возраст
+Birthplace	Место рождения
+Corps	Род войск
 Days in hospital	Дней в госпитале
+Days left	Осталось дней
+Deployment	Место службы
+Enemies Killed	Убито противников
+Home state	Родной штат
 Medals	Медали
+Pay Grade	Жалованье
+Rank	Звание
+Region	Регион
+Tours of service	Сроков службы
+Victory Points	Очки победы
+Victory Points Total	Всего очков победы
+VP	ОП
 
 # Навыки
-Reputation	Репутация
-Patriotism	Патриотизм
-Mental Health	Психическое здоровье
-Stamina	Выносливость
-Strength	Сила
-Courage	Храбрость
-Perception	Внимательность
-Swimming	Плавание
-Sailing	Управление судами
-Driving	Вождение
-Hunting	Охота
-DogTrainer	Дрессировка собак
-Hearts and Minds	Сердца и умы
-Collateral Damage	Сопутствующий ущерб
-War Crimes	Военные преступления
-Faith	Вера
-Luck	Удача
-Leadership	Лидерство
-Tactics	Тактика
-Guerilla Warfare	Партизанская война
-Tank Warfare	Танковый бой
-Special Ops.	Спецоперации
-Radio Operator	Радиосвязь
-Night Patrol	Ночной патруль
-Camouflage	Маскировка
-Survival	Выживание
-Medic	Первая помощь
+Aerial Recon.	Воздушная разведка
+AgentOExposure	Воздействие Agent Orange
 Aim	Прицеливание
-Hipfire	Стрельба от бедра
-Rifle	Стрельба из винтовки
-Sniper	Снайперская стрельба
-Artillery	Артиллерия
+Air Combat	Воздушный бой
 AntiAircraft	Зенитная стрельба
 Archery	Стрельба из лука
-Tunnel Rat	Зачистка тоннелей
-WeaponsMaintenance	Уход за оружием
-Melee	Ближний бой
-Flying	Пилотирование
-Air Combat	Воздушный бой
-Ground Attack	Удары по наземным целям
-Radar Avoidance	Уход от радаров
-Aerial Recon.	Воздушная разведка
-F.A.C.	Наведение авиации
-Jetpack	Реактивный ранец
+Artillery	Артиллерия
+Camouflage	Маскировка
+Collateral Damage	Сопутствующий ущерб
+Courage	Храбрость
+CriminalsKilled	Убито преступников
+CriminalXp	Опыт в преступном мире
+DogTrainer	Дрессировка собак
 Door Gunner	Бортовой стрелок
-Engineering	Инженерное дело
+Driving	Вождение
 ElectricEngineering	Электротехника
+Engineering	Инженерное дело
+F.A.C.	Наведение авиации
+Faith	Вера
+Flying	Пилотирование
 Geology	Геология
+Ground Attack	Удары по наземным целям
+Guerilla Warfare	Партизанская война
+Hearts and Minds	Сердца и умы
+Hipfire	Стрельба от бедра
+Hunting	Охота
+IncendiaryWeapons	Зажигательное оружие
+Jetpack	Реактивный ранец
+LawAndOrder	Закон и порядок
+Leadership	Лидерство
+Lockpicking	Взлом замков
+Luck	Удача
+Mechanic	Ремонт техники
+Medic	Первая помощь
+Melee	Ближний бой
+Mental Health	Психическое здоровье
 Mining	Горное дело
 Mountain Climbing	Альпинизм
-Mechanic	Ремонт техники
-Stimulant	Стимуляторы
-Smoking	Курение
-AgentOExposure	Воздействие Agent Orange
 Napalm	Напалм
-IncendiaryWeapons	Зажигательное оружие
-U.S.A.	США
+Night Patrol	Ночной патруль
+Patriotism	Патриотизм
+Perception	Внимательность
 PoliceXP	Опыт в полиции
-CriminalXp	Опыт в преступном мире
-LawAndOrder	Закон и порядок
-Vigilante	Самосуд
-CriminalsKilled	Убито преступников
-Lockpicking	Взлом замков
 PrisonGuard	Охрана тюрьмы
+Radar Avoidance	Уход от радаров
+Radio Operator	Радиосвязь
+Reputation	Репутация
+Rifle	Стрельба из винтовки
+Sailing	Управление судами
+Smoking	Курение
+Sniper	Снайперская стрельба
+Special Ops.	Спецоперации
+Stamina	Выносливость
+Stimulant	Стимуляторы
+Strength	Сила
+Survival	Выживание
+Swimming	Плавание
+Tactics	Тактика
+Tank Warfare	Танковый бой
+Tunnel Rat	Зачистка тоннелей
+U.S.A.	США
+Vigilante	Самосуд
+War Crimes	Военные преступления
+WeaponsMaintenance	Уход за оружием
 
 # Снаряжение на страницах навыков
-M63 Carbine	Карабин M63
-M1 Carbine	Карабин M1
-M16A1 Camo	M16A1 (камуфляж)
-M16A1 30mag	M16A1 (30 патронов)
-Mosin Nagant	Винтовка Мосина
-K50mag35	K50 (35 патронов)
-K50mag71	K50 (71 патрон)
-M67 Recoilless R.	Безоткатное орудие M67
-M2Mortar	Миномёт M2
-Mine M16	Мина M16
-Jerry Can	Канистра
-First Aid Kit	Аптечка
-Radio PRC25	Радиостанция PRC25
-Radio ANPRC90	Радиостанция ANPRC90
-Repair Tool	Ремкомплект
-Welding Tool	Сварочный аппарат
-Bow	Лук
-Seismic Sensor	Сейсмодатчик
+Ammo Box	Ящик с боеприпасами
 ANPPS4 Ground Radar	Наземный радар ANPPS4
 Bamboo Stick	Бамбуковая палка
-Mortar 82mm	82-мм миномёт
-TM46 AT Mine	Противотанковая мина TM46
-Crossbow	Арбалет
+Bow	Лук
 Camera	Фотоаппарат
-Ammo Box	Ящик с боеприпасами
+Crossbow	Арбалет
+First Aid Kit	Аптечка
+Jerry Can	Канистра
+K50mag35	K50 (35 патронов)
+K50mag71	K50 (71 патрон)
+M1 Carbine	Карабин M1
+M16A1 30mag	M16A1 (30 патронов)
+M16A1 Camo	M16A1 (камуфляж)
+M2Mortar	Миномёт M2
+M63 Carbine	Карабин M63
+M67 Recoilless R.	Безоткатное орудие M67
+Mine M16	Мина M16
+Mortar 82mm	82-мм миномёт
+Mosin Nagant	Винтовка Мосина
+Radio ANPRC90	Радиостанция AN/PRC-90
+Radio PRC25	Радиостанция AN/PRC-25
+Repair Tool	Ремкомплект
+Seismic Sensor	Сейсмодатчик
+TM46 AT Mine	Противотанковая мина TM46
+Welding Tool	Сварочный аппарат

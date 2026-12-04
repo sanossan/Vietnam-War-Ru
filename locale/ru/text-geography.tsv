@@ -1,0 +1,100 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Провинции
+	ProvinceNameHeaderText	An Giang Province	Провинция Анзянг
+	ProvinceNameHeaderText	An Xuyen Province	Провинция Ансюен
+	ProvinceNameHeaderText	Ba Xuyen Province	Провинция Басюен
+	ProvinceNameHeaderText	Bac Lieu Province	Провинция Бакльеу
+	ProvinceNameHeaderText	Bien Hoa Province	Провинция Бьенхоа
+	ProvinceNameHeaderText	Binh Dinh Province	Провинция Биньдинь
+	ProvinceNameHeaderText	Binh Duong Province	Провинция Биньзыонг
+	ProvinceNameHeaderText	Binh Long Province	Провинция Биньлонг
+	ProvinceNameHeaderText	Binh Thuan Province	Провинция Биньтхуан
+	ProvinceNameHeaderText	Binh Tuy Province	Провинция Биньтуй
+	ProvinceNameHeaderText	Chau Doc Province	Провинция Тяудок
+	ProvinceNameHeaderText	Chuong Thien Province	Провинция Тьыонгтхьен
+	ProvinceNameHeaderText	Darlac Province	Провинция Дарлак
+	ProvinceNameHeaderText	Dinh Tuong Province	Провинция Диньтыонг
+	ProvinceNameHeaderText	Gia Dinh Province	Провинция Зядинь
+	ProvinceNameHeaderText	Go Cong Province	Провинция Гоконг
+	ProvinceNameHeaderText	Hau Nghia Province	Провинция Хаунгиа
+	ProvinceNameHeaderText	Khanh Hoa Province	Провинция Кханьхоа
+	ProvinceNameHeaderText	Kien Giang Province	Провинция Киензянг
+	ProvinceNameHeaderText	Kien Hoa Province	Провинция Киенхоа
+	ProvinceNameHeaderText	Kien Phong Province	Провинция Киенфонг
+	ProvinceNameHeaderText	Kien Tuong Province	Провинция Киентыонг
+	ProvinceNameHeaderText	Kontum Province	Провинция Контум
+	ProvinceNameHeaderText	Lam Dong Province	Провинция Ламдонг
+	ProvinceNameHeaderText	Long An Province	Провинция Лонган
+	ProvinceNameHeaderText	Long Khanh Province	Провинция Лонгкхань
+	ProvinceNameHeaderText	Ninh Thuan Province	Провинция Ниньтхуан
+	ProvinceNameHeaderText	Phong Dinh Province	Провинция Фонгдинь
+	ProvinceNameHeaderText	Phu Bon Province	Провинция Фубон
+	ProvinceNameHeaderText	Phu Yen Province	Провинция Фуйен
+	ProvinceNameHeaderText	Phuoc Long Province	Провинция Фыоклонг
+	ProvinceNameHeaderText	Phuoc Tuy Province	Провинция Фыоктуй
+	ProvinceNameHeaderText	Pleiku Province	Провинция Плейку
+	ProvinceNameHeaderText	Quang Duc Province	Провинция Куангдык
+	ProvinceNameHeaderText	Quang Nam Province	Провинция Куангнам
+	ProvinceNameHeaderText	Quang Ngai Province	Провинция Куангнгай
+	ProvinceNameHeaderText	Quang Tin Province	Провинция Куангтин
+	ProvinceNameHeaderText	Quang Tri Province	Провинция Куангчи
+	ProvinceNameHeaderText	Sa Dec Province	Провинция Шадек
+	ProvinceNameHeaderText	Tay Ninh Province	Провинция Тэйнинь
+	ProvinceNameHeaderText	Thua Thien Province	Провинция Тхыатхьен
+	ProvinceNameHeaderText	Tuyen Duc Province	Провинция Туендык
+	ProvinceNameHeaderText	Vinh Binh Province	Провинция Виньбинь
+	ProvinceNameHeaderText	Vinh Long Province	Провинция Виньлонг
+
+# Города, страны и регионы
+		Cam Ranh	Камрань
+		CAMBODIA	КАМБОДЖА
+		Cambodia	Камбоджа
+		Da Nang	Дананг
+		Danang	Дананг
+		Democratic Republic of Vietnam	Демократическая Республика Вьетнам
+		DMZ	ДМЗ
+		Finland	Финляндия
+		Hanoi	Ханой
+		Hawaii	Гавайи
+	GeneralInfo/MainText	Highlands	Центральное нагорье
+		Ho Chi Minh Trail	Тропа Хо Ши Мина
+		Hue	Хюэ
+		Hué S1	Хюэ, сектор 1
+	GeneralInfo/MainText	Kansota	Кансота
+		Kansota City	Кансота-Сити
+		Khe Sanh	Кхешань
+		LAOS	ЛАОС
+		Laos	Лаос
+		Mannerheim Line	Линия Маннергейма
+	GeneralInfo/MainText	Mekong	Дельта Меконга
+		Mekong Delta	Дельта Меконга
+		Mining\nGhost Town	Заброшенный\nшахтёрский городок
+		North Vietnam	Северный Вьетнам
+		Pakse	Паксе
+		Phnom Penh	Пномпень
+		Pleiku	Плейку
+		Quang Tri	Куангчи
+		REPUBLIC OF VIETNAM	РЕСПУБЛИКА ВЬЕТНАМ
+		Saigon	Сайгон
+		Siberia	Сибирь
+		South Vietnam	Южный Вьетнам
+		Soviet Union	Советский Союз
+		Summa	Сумма
+		THAILAND	ТАИЛАНД
+		Thailand	Таиланд
+	GeneralInfo/MainText	U.S.A.	США
+		United States	США
+		Vientiane	Вьентьян
+		Vung Tau	Вунгтау
+
+# Переходы между регионами
+		Entering Cambodia	Вход в Камбоджу
+		Entering DMZ Region	Демилитаризованная зона
+		Entering Highlands Region	Центральное нагорье
+		Entering Laos	Вход в Лаос
+		Entering Mekong Region	Дельта Меконга
+		Entering North Vietnam	Вход в Северный Вьетнам
+		Entering Saigon Region	Вход в регион Сайгон
+		Entering Thailand	Вход в Таиланд
+		Entering U.S.A.	Вход в США
+		Entering U.S.S.R.	Вход в СССР

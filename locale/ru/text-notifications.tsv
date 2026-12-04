@@ -1,0 +1,285 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Состояние бойца и погода
+		...You were patched up by your men.	…Ваши бойцы перевязали вас.
+		Badly Wounded	Тяжело ранен
+		Can't prone with bow equipped	С луком нельзя лечь
+		Cantina Water 100%	Фляга заполнена на 100%
+		Critically Wounded	Критическое ранение
+		Dog not hungry yet	Собака пока не проголодалась
+		Dog was reprimanded	Вы отчитали собаку
+		Eating Ration...	Вы едите паёк…
+		Ground Attack+	Атака наземных целей+
+		Guerilla Warfare+	Партизанская война+
+		Healing done	Лечение завершено
+		Healthy	Здоров
+		Hearts And Minds+	Сердца и умы+
+		Killed	Погиб
+		Lightly Injured	Слегка ранен
+		Mental Health+	Психическое здоровье+
+		Mental Health-	Психическое здоровье −
+		MentalHealh+ (Faith)	Психика + (вера)
+		MentalHealth +	Психическое здоровье +
+		MentalHealth+	Психическое здоровье +
+		MentalHealth+ (barbell)	Психика + (тренировка)
+		MentalHealth+ (beer)	Психика + (пиво)
+		MentalHealth+ (bonfire)	Психика + (костёр)
+		MentalHealth+ (Chaplain)	Психика + (капеллан)
+		MentalHealth+ (church)	Психика + (церковь)
+		MentalHealth+ (coffee)	Психика + (кофе)
+		MentalHealth+ (dog)	Психика + (собака)
+		MentalHealth+ (elephant)	Психика + (слон)
+		MentalHealth+ (food)	Психика + (еда)
+		MentalHealth+ (healed)	Психика + (лечение)
+		MentalHealth+ (Hostess)	Психика + (хостес)
+		MentalHealth+ (monkey)	Психика + (обезьяна)
+		MentalHealth+ (Night Club)	Психика + (ночной клуб)
+		MentalHealth+ (shower)	Психика + (душ)
+		MentalHealth+ (vodka)	Психика + (водка)
+		MentalHealth++ (home)	Психика ++ (дома)
+		MentalHealth++ (sleep)	Психика ++ (сон)
+		MentalHealth-	Психическое здоровье −
+		MentalHealth- (ants)	Психика − (муравьи)
+		MentalHealth- (bodybags)	Психика − (мешки с телами)
+		MentalHealth- (Bus ride)	Психика − (поездка на автобусе)
+		MentalHealth- (corpse)	Психика − (труп)
+		MentalHealth- (dig in rain)	Психика − (рытьё под дождём)
+		MentalHealth- (dog hungry)	Психика − (голодная собака)
+		MentalHealth- (dog)	Психика − (собака)
+		MentalHealth- (elephant)	Психика − (слон)
+		MentalHealth- (FF)	Психика − (огонь по своим)
+		MentalHealth- (Jam)	Психика − (оружие заклинило)
+		MentalHealth- (monkey)	Психика − (обезьяна)
+		MentalHealth- (mosquito)	Психика − (комары)
+		MentalHealth- (Night Club)	Психика − (ночной клуб)
+		MentalHealth- (pills)	Психика − (таблетки)
+		MentalHealth- (poison)	Психика − (отравление)
+		MentalHealth- (prison food)	Психика − (тюремная еда)
+		MentalHealth- (Rain)	Психика − (дождь)
+		MentalHealth- (shit)	Психика − (нечистоты)
+		MentalHealth- (sober)	Психика − (отрезвление)
+		MentalHealth- (warcrime)	Психика − (военное преступление)
+		MentalHealth- (wheelchair)	Психика − (инвалидная коляска)
+		No bandages left	Бинты закончились
+		No meat. Dog fed 1 Ration	Мяса нет. Собаке выдан один паёк.
+		No rations left	Пайки закончились
+		Rainy Season begins...	Начинается сезон дождей…
+		Rainy Season ended.	Сезон дождей закончился.
+		Rested	Отдохнул
+		Special Ops+	Спецоперации+
+		Squad: Flak vest too hot!	Отделение: в бронежилетах слишком жарко!
+		Stamina- (Mental Health)	Выносливость − (психика)
+		Swimming+	Плавание+
+		too exhausted	Слишком сильная усталость
+		Tunnel Rat+	Тоннельная крыса+
+		Unconscious	Без сознания
+		War Crimes+	Военные преступления+
+		Wounded	Ранен
+		You are unconscious!	Вы потеряли сознание!
+		You changed the track	Дорожка переключена
+		You fed your dog some meat	Вы дали собаке мяса
+		You feel well fed	Вы сыты
+		You gave your dog a treat	Вы дали собаке лакомство
+		You have no food for dog!	У вас нет еды для собаки!
+		You have no treats for dog!	У вас нет лакомства для собаки!
+		You petted your dog	Вы погладили собаку
+		You petted your dog again	Вы снова погладили собаку
+		You survived!	Вы выжили!
+
+# Бой и действия отряда
+		A Barracks has been bombed by the US Airforce.	Авиация США разбомбила казарму.
+		A base is under attack by the U.S.	На одну из баз напали войска США.
+		A Checkpoint is under attack.	Блокпост атакован.
+		Air Base taken by enemy!	Противник захватил авиабазу!
+		Aircraft Spotted	Замечен самолёт
+		American unit defeated	Подразделение США разгромлено
+		An Army Barracks is under siege by Enemy forces	Противник осадил нашу казарму.
+		An Enemy Aemy Barracks is under siege by our forces	Наши войска осадили казарму противника.
+		Art. Fast Fire!	Артиллерия, беглый огонь!
+		Bad weather, no reception	Из-за непогоды нет связи
+		Can not use Map while reloading	Карта недоступна при перезарядке
+		Can't do that already	Действие пока недоступно
+		Charge Position set	Точка атаки задана
+		Code\nRed!	Красный\nкод!
+		Column Formation	Построение в колонну
+		Dog: attacking target!	Собака атакует цель!
+		Dog: can't attack, staying near	Собака не может атаковать и остаётся рядом
+		Dog: Free to attack	Собака: можешь атаковать
+		Dog: Hesitates (loyalty low)	Собака медлит (низкая преданность)
+		Dog: Stay near	Собака: держись рядом
+		Enemy artillery incoming!	Противник ведёт артобстрел!
+		Enemy Commander Killed!	Вражеский командир убит!
+		Enemy counter attack!	Противник контратакует!
+		Enemy flak incoming!	Противник ведёт зенитный огонь!
+		Enemy MIGs incoming!	Приближаются вражеские МиГи!
+		Enemy Soldier Killed!	Вражеский боец убит!
+		Enemy Spotted	Замечен противник
+		Enemy spotted!	Замечен противник!
+		Enemy Vehicle Destroyed	Техника противника уничтожена
+		Enemy Vehicle Destroyed!	Техника противника уничтожена!
+		Fire support requested	Запрошена огневая поддержка
+		Infantry unit in battle!	Пехота вступила в бой!
+		Line Formation	Построение в шеренгу
+		Negative, don't spam the channel!	Отрицательно. Не засоряйте эфир!
+		Negative, I'm working on it.	Отрицательно. Уже занимаюсь.
+		Negative, just a moment.	Отрицательно. Одну минуту.
+		Negative, just a second.	Отрицательно. Одну секунду.
+		Negative, just give me a minute.	Отрицательно. Дайте мне минуту.
+		Negative, stop calling every 2 seconds!	Отрицательно. Не вызывайте нас каждые две секунды!
+		Negative, take it easy.	Отрицательно. Спокойнее.
+		Negative, wait a minute.	Отрицательно. Подождите минуту.
+		Negative. (No gunners)	Отказано. Нет стрелков.
+		Negative. (No terrain marked)	Отказано. Место не отмечено.
+		New recruit	Новобранец
+		No A.R.V.N. forces available	Нет доступных частей АРВ
+		No PRR9 Reception	У PRR-9 нет связи
+		No Squad selected	Отделение не выбрано
+		Our Air defenses has shot down a USA Jet!	Наша ПВО сбила американский самолёт!
+		Our defenses are broken	Наша оборона прорвана
+		Our forces are attacking FSB Alpine	Наши войска атакуют базу огневой поддержки «Альпайн»
+		Our forces defending a Checkpoint were defeated.	Наши войска потеряли блокпост.
+		PRR9 allows short range radio calls,	PRR-9 позволяет связаться по радио на небольшом расстоянии.
+		Radioman is not here	Радиста здесь нет
+		Saving Ammo!	Беречь боеприпасы!
+		Squad deselected	Выбор отделения снят
+		Squad don't want to wear it now.	Бойцы пока не готовы снова надеть бронежилеты.
+		Squad fortifying	Отделение укрепляет позицию
+		Squad have no flak vests	У бойцов нет бронежилетов
+		Squad hold fire end	Запрет на открытие огня снят
+		Squad hold ranks: Off	Отделение: строй свободный
+		Squad hold ranks: On	Отделение: сохранять строй
+		Squad Holding Fire!	Отделение сдерживает огонь!
+		Squad holding position	Отделение держит позицию
+		Squad Member equipped	Боец отделения экипирован
+		Squad moving to Map Waypoint	Отделение движется к точке на карте
+		Squad moving to your position	Отделение движется к вам
+		Squad setting up ambush	Отделение готовит засаду
+		Squad tight formation: off	Плотный строй: выкл.
+		Squad tight formation: on	Плотный строй: вкл.
+		Squad: Fire at will	Отделение: огонь по готовности
+		Squad: Flak Vests ON	Отделение: надеть бронежилеты
+		Squad: Holding fire	Отделение: огонь не открывать
+		The Americans are invading. They have landed M60A1 Tank Units.	Американцы начали вторжение. Они высадили танковые подразделения на M60A1.
+		The Tet Offensive begins!	Началось Тетское наступление!
+		The Tet Offensive has ended!	Тетское наступление завершилось!
+		They can't handle such firepower	Им не справиться с такой огневой мощью
+		Tip: Better reception at higher elevations	Совет: на возвышенности связь лучше
+		To Squad: Flak Vests OFF	Отделение: снять бронежилеты
+		Too far from radioman	Радист слишком далеко
+		Using map coords to target!	Цель задана по координатам на карте!
+		VC/NVA unit defeated	Подразделение Вьетконга или ВНА разгромлено
+		Village deselected	Выбор деревни снят
+		Village: Burn	Деревня: сжечь
+		Village: Fortify	Деревня: укрепить
+		Village: Hearts & Minds	Деревня: сердца и умы
+		Village: Search	Деревня: обыскать
+		Village: Set up Ambush	Деревня: устроить засаду
+		Village: Tax	Деревня: собрать налог
+		Wedge Formation	Построение клином
+		You can't give this weapon	Это оружие нельзя передать
+		You gave your weapon away	Вы передали своё оружие
+		You're not Commander	Требуются полномочия командира
+		Your SF squad don't carry vests	У вашего отделения спецназа нет бронежилетов
+		Your Squad has arrived	Ваше отделение прибыло
+
+# Взаимодействия, техника и снаряжение
+		10 Loyalty needed	Требуется лояльность 10
+		Ammo box is empty	Ящик с боеприпасами пуст
+		Ammo in box is other caliber	В ящике патроны другого калибра
+		Can't abandon base	Нельзя оставить базу
+		Can't destroy Base	Нельзя снести базу
+		Cant destroy this	Этот объект нельзя снести
+		Civilan politely declined	Местный житель вежливо отказался
+		Civilan rejected your gift	Местный житель отверг подарок
+		Civilian don't care	Местному жителю всё равно
+		Civilian has no info.	Местный житель ничего не знает
+		Look at object to destroy	Посмотрите на объект, который хотите снести
+		Magazines taken from ammo box	Магазины взяты из ящика
+		Marker removed	Метка снята
+		Marker set	Метка поставлена
+		Near Region Boundary (Load)	Граница региона (загрузка)
+		No AT3 left	Ракеты AT-3 закончились
+		No bayonet for this weapon	Для этого оружия нет штыка
+		No Travel from tunnels	В тоннелях быстрое перемещение недоступно
+		Not enough fuel in can	В канистре недостаточно топлива
+		Not possible	Действие недоступно
+		Not possible while using periscope	Недоступно при работе с перископом
+		Not possible, use Hatch (f) first!	Сначала откройте люк (F)!
+		Not possible. Use Hatch (f) first	Сначала откройте люк (F)
+		Parachute Deployed	Парашют раскрыт
+		Radar Mode: Narrow	Радар: узкий сектор
+		Radar Mode: Wide	Радар: широкий сектор
+		Spray ran out	Баллончик закончился
+		Spy Camera: No obj. in view	Шпионская камера: объект вне кадра
+		Use all magazines first	Сначала израсходуйте магазины
+		Using M16A1	Выбрана M16A1
+		Using MAS36	Выбрана MAS-36
+		Using MAS49	Выбрана MAS-49
+		Using Rifle Grenade	Выбрана винтовочная граната
+		Using XM148	Выбран XM148
+		Vehicle Refueled	Техника заправлена
+		You entered military restricted area!	Вы вошли на закрытую военную территорию!
+		You gave 10$	Вы отдали 10 $
+		You gave a Janky Bar	Вы отдали батончик «Джэнки»
+		You gave a Ration	Вы отдали паёк
+		You have nothing to give	Вам нечего предложить
+		You left the restricted area	Вы покинули закрытую зону
+
+# Боевой интерфейс и приказы
+		A.R.V.N. squad recruited	Отделение АРВ набрано
+		Aim skill+	Навык прицеливания повышен
+		Ammo box empty	Ящик с боеприпасами пуст
+		Ammo box refilled (main weap caliber)	Ящик пополнен патронами для основного оружия
+		Ammo refilled from Backpack!	Боезапас пополнен из рюкзака!
+		Bayonet off	Штык снят
+		Bayonet on	Штык примкнут
+		Can't Aim	Нельзя прицелиться
+		Friendly squad hit!	Союзное отделение под огнём!
+		Jam Cleared!	Задержка устранена!
+		Jammed! (click 'R')	Заклинило! Нажмите R
+		Look at terrain to set waypoint	Наведите прицел на землю, чтобы задать точку маршрута
+		Medic is dead	Санитар погиб
+		Medic too far away	Санитар слишком далеко
+		No magazines left!	Магазины закончились!
+		Radioman is dead	Радист погиб
+		Reload failed	Не удалось перезарядить
+		Reload rifle to use incendiary ammo	Перезарядите винтовку для стрельбы зажигательными патронами
+		Reloading Incendiary Ammo!	Заряжаются зажигательные патроны!
+		Reloading...	Перезарядка…
+		Squad Moving to Target	Отделение движется к цели
+		Squad not under your command	Это отделение вам не подчиняется
+		Squad selected	Отделение выбрано
+		Squad target set!	Цель отделения задана!
+		Waypoint reached	Точка маршрута достигнута
+		Waypoint Set	Точка маршрута задана
+		Weapon Jammed! (click 'R')	Оружие заклинило! Нажмите R
+		Weapon Reloaded	Оружие перезаряжено
+		XM148 Jammed! (click 'R')	XM148 заклинило! Нажмите R
+
+# Чистка, доработки и снабжение оружия
+		Ammo Resupplied	Боезапас пополнен
+		Armourer Mod. Completed!	Оружейник закончил доработку!
+		Armourer Service Complete	Оружейник закончил чистку
+		Box out of ammo	В ящике закончились патроны
+		Box: Contains 5.56mm bullets	В ящике патроны калибра 5,56 мм
+		Box: Contains caliber of main weapon	В ящике патроны для основного оружия
+		Box: Refilled with 5.56mm	Ящик пополнен патронами калибра 5,56 мм
+		Box: Refilled with caliber of main weapon	Ящик пополнен патронами для основного оружия
+		Box: refilled with caliber of main weapon	Ящик пополнен патронами для основного оружия
+		Cleaning and lubrication in progress...	Оружейник чистит и смазывает оружие…
+		Cleaning Failed! (Don't move)	Чистка прервана! Стойте на месте
+		Cleaning Successful!	Оружие почищено!
+		Cleaning Weapon (Don't move)...	Чистка оружия. Стойте на месте…
+		Grenades resupplied	Запас гранат пополнен
+		Incendiary Ammo Mag bought	Куплен магазин с зажигательными патронами
+		Modification in progress...	Оружейник дорабатывает оружие…
+		Modified weapon received!	Доработанное оружие получено!
+		No Main Weapon to mod!	У вас нет основного оружия!
+		No weapons to retrieve	Здесь нет вашего оружия
+		Press G to retrive weapons	Нажмите G, чтобы забрать оружие
+		Sec. Ammo Refilled	Боезапас доп. оружия пополнен
+		Sec. Ammo Resupplied	Боезапас доп. оружия пополнен
+		Sec. Ammo resupplied	Боезапас доп. оружия пополнен
+		Weapon not ready yet	Оружие ещё не готово
+		Weapon purchased	Оружие куплено
+		Weapon sold: +250$	Оружие продано: +250 $
+		You retrieved your weapons	Вы забрали своё оружие

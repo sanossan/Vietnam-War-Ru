@@ -1,226 +1,231 @@
 ﻿# Сцена	Объект	Оригинал	Перевод
 # Справочник и таблицы настроек
-		[Stationary]	[Стационарные]
-		[General Info]	[Общие сведения]
-		Resources:	Ресурсы:
-		Smoke Signals:	Дымовые сигналы:
-		[Category]	[Категория]
-		[Corps]	[Роды войск]
-		Hand Weapons:	Стрелковое оружие:
-		[Projectiles]	[Боеприпасы]
-		[Audio]	[Звук]
-		Bases:	Базы:
-		[Airplanes]	[Самолёты]
-		Stationary:	Стационарные:
-		[H.C.M. Trail]	[Тропа Хо Ши Мина]
-		[Concepts*]	[Основы*]
-		Hospitalization:	Госпитализация:
-		[Cambodia]	[Камбоджа]
-		Control Tips:	Советы по управлению:
-		[General]	[Общие]
-		Halt Menu:	Меню остановки:
-		Projectiles:	Боеприпасы:
-		[Provinces]	[Провинции]
-		[Going Home]	[Возвращение домой]
-		Supplies***:	Снабжение***:
-		[Squad Command]	[Команды отделению]
-		[Clearing Vegetation]:	[Расчистка растительности]:
-		[Follow Menu]	[Меню следования]
-		[Naval]	[Флот]
-		General Settings:	Общие настройки:
-		[Defenses]	[Укрепления]
-		Performance Tips:	Советы по производительности:
-		Going Home:	Возвращение домой:
-		Sensitivity:\n\nSens. Flying:\n\nInv Air Y Axis:\n\nRoll Yaw Switch:\n\nInv Inf Y Axis:	Чувствительность:\n\nЧувств. в полёте:\n\nИнверсия оси Y (авиация):\n\nКрен и рыскание местами:\n\nИнверсия оси Y (пехота):
-		Use your entrenchment tool to dig (LMB) and level (L) the ground.\n\nBulldozers can be used to to dig and make trenches using different plow modes.\nBulldozers can be found at larger bases, or be requested/built in a player built base.	Сапёрной лопатой можно копать (ЛКМ) и выравнивать (L) землю.\n\nБульдозер позволяет рыть рвы и траншеи. Для разных работ предусмотрены разные положения отвала.\nИщите бульдозер на крупной базе либо запросите или постройте его на собственной.
-		[Bases]	[Базы]
+		* To clean weapon, open\ninventory "I" p2 then "K"\n* In inventory p2 you\ncan equip field manuals\nand special items (3max).\n* Squad radio can request\nChinook to drop vehicles,\ntroops and supplies.\n* Stay near squad and\nfriendly bases to avoid\nbeing captured as POW.\n* Refill water at rivers\nor jerry cans.\n* Eat rations and drink\nwater to maintain energy.\n* Staying near squad\nwill protect you from\ntigers.\n* Press "enter" to chat\nother soldiers. \n* Unit count % can be set\nfrom 10% to 400%.	* Чистка оружия: инвентарь\n(I), стр. 2, затем K.\n* На стр. 2 можно взять\nполевые наставления и\nособые предметы (до 3).\n* По рации отделения:\n«Чинук» с техникой,\nбойцами и припасами.\n* У своей базы и рядом\nс отделением меньше\nриск попасть в плен.\n* Набирайте воду из рек\nили канистр.\n* Вода и пайки помогают\nвосстановить силы.\n* Держитесь рядом\nс отделением, чтобы\nне стать добычей тигра.\n* Нажмите Enter, чтобы\nпоговорить с бойцами.\n* Численность войск:\nот 10% до 400%.
 		***GUIDE BOOK***	***СПРАВОЧНИК***
-		[Weapons]	[Оружие]
-		[Concealment]	[Маскировка]
-		[Charge/Wayp.]	[Атака / маршрут]
-		General:	Общие:
-		Concealment:	Маскировка:
-		[Controls]	[Управление]
-		[Objectives]	[Цели]
-		[Gun Mods]	[Модификации оружия]
-		Land of the free...	Земля свободных…
-		Weapon, General:	Общие сведения об оружии:
-		Squad:	Отделение:
-		[Smoke Signals]	[Дымовые сигналы]
-		[Hand Weapons]	[Стрелковое оружие]
-		[Hospitalized]	[Госпитализация]
-		Missions:	Задания:
-		[North Vietnam]	[Северный Вьетнам]
-		Settings:	Настройки:
-		[Villages]	[Деревни]
-		Health:	Здоровье:
-		Ranks:	Звания:
-		[Helicopters]	[Вертолёты]
-		U.S. Soldiers	Солдаты США
-		Defenses:	Укрепления:
-		[Rank/XP]	[Звание и опыт]
-		Provinces:	Провинции:
-		[Special]	[Особое]
-		Construction, General:	Общие сведения о строительстве:
-		[POWs]	[Военнопленные]
-		Digging / Bulldozer:	Земляные работы:
-		Construction:	Строительство:
-		[Resources]	[Ресурсы]
-		Laos:	Лаос:
-		V.C. /N.V.A. Soldiers	Бойцы Вьетконга и ВНА
-		F1 Follow menu:\nPress F1 to open menu, then F1 to F5 for various formations.\nSimply press F1 twice for standard follow.	F1 — меню следования.\nНажмите F1, чтобы открыть меню. Клавиши F1–F5 выбирают строй.\nДважды нажмите F1, чтобы отделение следовало за вами обычным строем.
-		Draft Dodger:	Уклонист:
-		Cambodia:	Камбоджа:
-		[Page Down]	[Далее]
-		[Ranks]	[Звания]
-		Villages:	Деревни:
-		[Map Command]	[Команды на карте]
-		Base Management***:	Управление базой***:
-		[Squad]	[Отделение]
-		Morale:	Боевой дух:
 		[Action Menu]	[Меню действий]
-		[Airports]	[Аэропорты]
-		Squad Command:	Команды отделению:
-		Combat:	Бой:
-		[NPCs]	[Персонажи]
-		Deployment:	Развёртывание:
-		Objectives:	Цели:
-		NPC Stats***:	Показатели персонажей***:
-		[Heavy Weapons]	[Тяжёлое оружие]
-		Map Command:	Команды на карте:
-		Weapons:	Оружие:
-		Airports:	Аэропорты:
-		[Maintenance]	[Обслуживание]
-		[Repairs]	[Ремонт]
-		Quality Level:\n\nResolution:\n\nFull Screen:\n\nFOV:\n\nLighting:\n\nVSync:\n\nFrame Rate:\n\nView Distance:	Качество графики:\n\nРазрешение:\n\nПолноэкранный режим:\n\nУгол обзора:\n\nОсвещение:\n\nВертикальная синхронизация:\n\nЧастота кадров:\n\nДальность прорисовки:
-		Maintenance:	Обслуживание:
-		[Basics]	[Основы]
-		[Gameplay]	[Игровой процесс]
-		[Land Vehicles]	[Наземная техника]
-		Radio Communication:	Радиосвязь:
-		South Vietnam:	Южный Вьетнам:
-		Tips:	Советы:
-		[Introduction]	[Введение]
-		Victory Points:	Очки победы:
-		Squad Weapons:	Вооружение отделения:
-		[World]	[Мир]
-		Radio:	Радио:
-		Page1:\nMax Units U.S.:\nMax Units V.C./N.V.A.:\nTerrain Craters:\nTree Destruction:\nTree Fire Dmg:\nScorched Ground:\nAnimals:\nAuto Save:\n\nPage2:\nStart Time of Day:\nDay / Night Cycle:\nLand Vehicles:\nRun in Background:\nRegions Unload:	Страница 1:\nЛимит сил США:\nЛимит сил ВК/ВНА:\nВоронки на местности:\nРазрушение деревьев:\nДеревья горят:\nВыжженная земля:\nЖивотные:\nАвтосохранение:\n\nСтраница 2:\nНачальное время суток:\nДлительность суток:\nНаземная техника:\nРабота в фоне:\nВыгрузка регионов:
-		[Munitions]	[Боеприпасы]
-		NPC XP:	Опыт персонажей:
-		[Command]	[Команды]
-		[NPC Chat]	[Разговоры с персонажами]
-		Follow Menu:	Меню следования:
-		Soviet Union:	Советский Союз:
-		Operations:	Операции:
-		[U.S. Soldiers]	[Солдаты США]
-		NPC Chat:	Разговоры с персонажами:
-		F4 Charge, set Waypoints:\nPress F4 multiple times to set waypoints.	F4 — «В атаку».\nНажмите F4 несколько раз, чтобы задать точки маршрута.
-		[NPC Stats]	[Показатели персонажей]
-		[Combat]	[Бой]
-		[Operations]	[Операции]
-		Control Settings:	Настройки управления:
-		[Vegetation]	[Растительность]
-		NPCs:	Персонажи:
-		Corps:	Рода войск:
-		[Performance]	[Производительность]
-		Gun Mods:	Модификации оружия:
-		[Health]	[Здоровье]
-		[United States]	[США]
-		[Page Up]	[Назад]
-		[Base Mgmt.]	[Управление базой]
-		Factions:	Стороны:
-		Press ("Enter") to chat, type the message, press ("Enter").\n\nSome commands may cause NPCs to do various tasks.\nUsually though, they will just reply.\n\nAccording to rumors, a password can be entered that enables various command lines.	Нажмите Enter, чтобы открыть чат, введите сообщение и снова нажмите Enter.\n\nНекоторые команды побуждают персонажей к действию, но обычно они просто отвечают.\n\nПо слухам, есть пароль, который открывает дополнительные команды.
-		Skills:	Навыки:
-		General Info:	Общие сведения:
-		Basics:	Основы:
-		[VictoryPoints]	[Очки победы]
-		Boarding Vehicles:	Посадка в технику:
-		Civilians:	Гражданские:
-		Base Resources (shared)\n\nConstruction Supplies:\nRations:\nMunitions:\nFuel:\nWater:\nBeer:\n\n\nBase stats (per base):\n\nReinforcement Points:\nDefensive Value:\nTraining Buff:\nMorale:\nHygiene:\nElectricity Usage:\nGen. Capacity:	Ресурсы баз (общие)\n\nСтройматериалы:\nПайки:\nБоеприпасы:\nТопливо:\nВода:\nПиво:\n\n\nПоказатели каждой базы:\n\nОчки подкрепления:\nУровень обороны:\nБонус к подготовке:\nБоевой дух:\nГигиена:\nРасход электроэнергии:\nМощность генераторов:
-		[South Vietnam]	[Южный Вьетнам]
-		Thailand:	Таиланд:
-		[Tunnels]	[Тоннели]
-		Gameplay Tips:	Советы по игре:
-		[Skills]	[Навыки]
-		[Thailand]	[Таиланд]
-		[Structures]	[Сооружения]
-		[Vehicles]	[Техника]
-		[Traps]	[Ловушки]
 		[Air Combat]	[Воздушный бой]
-		[Settings]	[Настройки]
-		[Tour of Duty]	[Срок службы]
-		Tour of Duty:	Срок службы:
-		[Missions]	[Задания]
-		[Civilians]	[Гражданские]
-		Graphics Settings:	Настройки графики:
-		[Digging]	[Земляные работы]
-		Rank / XP:	Звание и опыт:
-		Action Menu:	Меню действий:
-		[V.C. Soldiers]	[Бойцы Вьетконга]
-		[Graphics]	[Графика]
-		[Laos]	[Лаос]
-		[Squad Weapons]	[Вооружение отделения]
-		F2 Actions menu:\nPress F2 to open menu, then F1 to F8 for various actions.	F2 — меню действий.\nНажмите F2, чтобы открыть меню, затем выберите действие клавишей F1–F8.
-		Command:	Команды:
-		[Supplies]	[Снабжение]
-		[Draft Dodger]	[Уклонист]
-		[Radio]	[Радио]
-		Special:	Особое:
-		Base Building***:	Строительство базы***:
-		[Boarding]	[Посадка в технику]
-		Charge / Waypoints:	Атака и маршрут:
-		[NPC XP]	[Опыт персонажей]
-		United States of America:	Соединённые Штаты Америки:
-		Audio Settings:	Настройки звука:
-		World:	Мир:
-		Air Combat:	Воздушный бой:
-		[Tips]	[Советы]
-		Tunnels:	Тоннели:
-		[Construct]	[Строительство]
-		North Vietnam:	Северный Вьетнам:
-		Structures:	Сооружения:
-		[Perf. Tips]	[Советы по производительности]
-		[Radio Comm.]	[Радиосвязь]
-		[Soviet Union]	[Советский Союз]
-		[Halt Menu]	[Меню остановки]
+		[Airplanes]	[Самолёты]
+		[Airports]	[Аэропорты]
+		[Audio]	[Звук]
 		[Base Building]	[Строительство базы]
-		F3 Halt menu:\nPress F3 to open menu, then F1 to F7 for various commands.	F3 — меню остановки.\nНажмите F3, чтобы открыть меню, затем выберите команду клавишей F1–F7.
+		[Base Mgmt.]	[Управление базой]
+		[Bases]	[Базы]
+		[Basics]	[Основы]
+		[Boarding]	[Посадка в технику]
+		[Cambodia]	[Камбоджа]
+		[Category]	[Категория]
+		[Charge/Wayp.]	[Атака / маршрут]
+		[Civilians]	[Гражданские]
+		[Clearing Vegetation]:	[Расчистка растительности]:
+		[Combat]	[Бой]
+		[Command]	[Команды]
+		[Concealment]	[Маскировка]
+		[Concepts*]	[Основы*]
+		[Construct]	[Строительство]
+		[Controls]	[Управление]
+		[Corps]	[Роды войск]
+		[Defenses]	[Укрепления]
+		[Digging]	[Земляные работы]
+		[Draft Dodger]	[Уклонист]
+		[Follow Menu]	[Меню следования]
+		[Gameplay]	[Игровой процесс]
+		[General Info]	[Общие сведения]
+		[General]	[Общие]
+		[Going Home]	[Возвращение домой]
+		[Graphics]	[Графика]
+		[Gun Mods]	[Модификации оружия]
+		[H.C.M. Trail]	[Тропа Хо Ши Мина]
+		[Halt Menu]	[Меню остановки]
+		[Hand Weapons]	[Стрелковое оружие]
+		[Health]	[Здоровье]
+		[Heavy Weapons]	[Тяжёлое оружие]
+		[Helicopters]	[Вертолёты]
+		[Hospitalized]	[Госпитализация]
+		[Introduction]	[Введение]
+		[Land Vehicles]	[Наземная техника]
+		[Laos]	[Лаос]
+		[Maintenance]	[Обслуживание]
+		[Map Command]	[Команды на карте]
+		[Missions]	[Задания]
 		[Morale]	[Боевой дух]
-		D.M.Z. Region:\nDanang Basecamp, Quang Nam Province.\nQuang Tri Combat Base, Quang Tri Province.\nKhe Sanh Combat Base, Quang Tri Province.\nCon Thien Combat Base, Quang Tri Province.\nPhu Bai Combat Base, Thua Thien Province.\n\nVarious FSBs, LZs.	Район демилитаризованной зоны:\nбаза Дананг, провинция Куангнам.\nБоевая база Куангчи, провинция Куангчи.\nБоевая база Кхешань, провинция Куангчи.\nБоевая база Контхиен, провинция Куангчи.\nБоевая база Фубай, провинция Тхыатхьен.\n\nТакже доступны базы огневой поддержки и площадки высадки.
-		Mekong Region:\nDong Tam Naval Base, Dinh Tuong Province.\nSolid Anchor Naval Base, An Xuyen Province.\nUSS Benewah APB35, Mekong River, Kien Hoa Province.\n\nSouth East Region:\nVung Tau Naval Base, Vung Tau Province.\n\nCentral Highlands Region:\nCam Ranh Port Facility, Cam Ranh.\n\nVarious minor naval bases.	Дельта Меконга:\nвоенно-морская база Донгтам, провинция Диньтыонг.\nВоенно-морская база «Солид Энкор», провинция Ансюен.\nПлавбаза USS Benewah (APB-35), река Меконг, провинция Киенхоа.\n\nЮго-восток:\nвоенно-морская база Вунгтау, провинция Вунгтау.\n\nЦентральное нагорье:\nпорт Камрань.\n\nТакже доступны небольшие военно-морские базы.
-		Mekong Region, IV Corps:\nDong Tam Basecamp, Dinh Tuong Province.\n\nSouth East Region, III Corps:\nBearcat Basecamp, Bien Hoa Province.\nBlackhorse Basecamp, Phuoc Tuy Province.\nCu Chi Basecamp, Saigon Province.\nTay Ninh Basecamp, Tay Ninh Province.\n\nCentral Highlands Region, II Corps:\nPleiku Basecamp, Pleiku Province\nCam Ranh Basecamp, Khanh Hoa Province\n\nVarious FSBs and LZs.	Дельта Меконга, IV корпус:\nбаза Донгтам, провинция Диньтыонг.\n\nЮго-восток, III корпус:\nбаза Бэркэт, провинция Бьенхоа.\nБаза Блэкхорс, провинция Фыоктуй.\nБаза Кути, провинция Сайгон.\nБаза Тэйнинь, провинция Тэйнинь.\n\nЦентральное нагорье, II корпус:\nбаза Плейку, провинция Плейку.\nБаза Камрань, провинция Кханьхоа.\n\nТакже доступны базы огневой поддержки и площадки высадки.
-		Effective ways of improving performance:\n\nLower U.S. / V.C. unit count % (gen. settings p1)\nDisable all terrain and tree destruction (gen. settings p1)\nLower the Animal setting (gen. settings p1)\nLower the Quality Level (gfx settings)\nLower the View Distance (gfx settings)\nLower the Resolution (gfx settings)\n\nPlaying very long careers may impact performance.\nPlease consider starting a new one if this has become an issue.\n\nAreas with less units and bases will naturally have better performance.	Как повысить производительность:\n\n• Уменьшите лимит сил США и Вьетконга на первой странице общих настроек.\n• Там же отключите разрушение деревьев и поверхности и уменьшите число животных.\n• В настройках графики снизьте качество, дальность прорисовки и разрешение.\n\nПродолжительная карьера может снижать производительность. Если это стало проблемой, попробуйте начать новую.\n\nВ районах с меньшим числом бойцов и баз игра работает быстрее.
-		Grass, plants, trees, smoke and darkness provide concealment. Trees provide additional concealment from aircrafts.\nClothes and camouflage also affects it. Inventory ("i") page 2 has options to change clothing.\n\nThe small white eye icon in top left corner of the screen shows your level of concealment by the transparency of the icon (more transparency = more concealment).\n\nNPC soldiers ability to detect enemies is increased as they gain experience.\nIt is often effective to spot hidden enemies for your squad using "q" key.\n\nClearing vegetation around bases will make it easier for the defenders to spot attackers.	В траве, кустах, среди деревьев, в дыму или темноте вас труднее заметить. Деревья также скрывают вас от авиации.\nОдежда и камуфляж влияют на заметность. Переодеться можно на второй странице инвентаря (I).\n\nЗа заметностью следите по белому значку глаза в левом верхнем углу. Чем прозрачнее значок, тем лучше вы скрыты.\n\nОпытные солдаты быстрее замечают противника. Клавишей Q можно указать отделению на укрытого врага.\n\nЕсли расчистить растительность вокруг базы, защитникам будет проще заметить атакующих.
-		Player normally carries XXX supplies.\nEach of your squad members carries XXX supplies.\n\nCutting down trees and plants gives supplies.\nUse a melee weapon to cut them.\n\nUsing radio, you can request a chinook to drop a large supply crate.\n\nBases you built yourself can generate supplies, depending on structures built.\n\nYou can drop supplies where you stand, to build up supplies***.	Обычно у вас с собой XXX ед. припасов.\nКаждый боец отделения несёт ещё по XXX ед.\n\nРубите деревья и кусты оружием ближнего боя, чтобы добыть припасы.\n\nПо рации можно вызвать «Чинук», который сбросит большой ящик с припасами.\n\nВаши базы могут производить припасы. Это зависит от построенных сооружений.\n\nЧтобы собрать припасы в одном месте, сбросьте их рядом с собой***.
-		Some NPC stats can be accessed by looking at NPC close to you, then press ("LMB"). This wil lopen small panel in top right corner of screen***.\n\nNPCs have various stats like: health, XP, Rank, Morale, perception, aim, reaction time, speed, camouflage, special ammo etc.\n\nMany NPC stats increase as they gain ranks.\nSome types/corps of soldiers have higher base stats:\n\nA.R.V.N. < U.S. Armed Forces < U.S. Special Forces\nV.C. < N.V.A. < N.V.A. Special Forces etc.\n\nOther types like sappers, combat engineers, MPs, Montagnards (U.S. ally), Khmer R. (V.C. ally) have some special abilities/behaviors.	Подойдите к персонажу, посмотрите на него и нажмите ЛКМ, чтобы открыть панель характеристик в правом верхнем углу***.\n\nХарактеристики включают здоровье, опыт, звание, боевой дух, наблюдательность, меткость, реакцию, скорость, маскировку и особые боеприпасы.\n\nМногие показатели улучшаются с повышением в звании. Базовые показатели зависят от рода войск и подразделения:\n\nАРВ < Вооружённые силы США < Спецназ США\nВьетконг < ВНА < Спецназ ВНА\n\nСапёры, военные инженеры, военные полицейские, монтаньяры (союзники США) и красные кхмеры (союзники Вьетконга) обладают особыми навыками и действуют по-своему.
+		[Munitions]	[Боеприпасы]
+		[Naval]	[Флот]
+		[North Vietnam]	[Северный Вьетнам]
+		[NPC Chat]	[Разговоры с персонажами]
+		[NPC Stats]	[Показатели персонажей]
+		[NPC XP]	[Опыт персонажей]
+		[NPCs]	[Персонажи]
+		[Objectives]	[Цели]
+		[Operations]	[Операции]
+		[Page Down]	[Далее]
+		[Page Up]	[Назад]
+		[Perf. Tips]	[Советы по производительности]
+		[Performance]	[Производительность]
+		[POWs]	[Военнопленные]
+		[Projectiles]	[Боеприпасы]
+		[Provinces]	[Провинции]
+		[Radio Comm.]	[Радиосвязь]
+		[Radio]	[Радио]
+		[Rank/XP]	[Звание и опыт]
+		[Ranks]	[Звания]
+		[Repairs]	[Ремонт]
+		[Resources]	[Ресурсы]
+		[Settings]	[Настройки]
+		[Skills]	[Навыки]
+		[Smoke Signals]	[Дымовые сигналы]
+		[South Vietnam]	[Южный Вьетнам]
+		[Soviet Union]	[Советский Союз]
+		[Special]	[Особое]
+		[Squad Command]	[Команды отделению]
+		[Squad Weapons]	[Вооружение отделения]
+		[Squad]	[Отделение]
+		[Stationary]	[Стационарные]
+		[Structures]	[Сооружения]
+		[Supplies]	[Снабжение]
+		[Thailand]	[Таиланд]
+		[Tips]	[Советы]
+		[Tour of Duty]	[Срок службы]
+		[Traps]	[Ловушки]
+		[Tunnels]	[Тоннели]
+		[U.S. Soldiers]	[Солдаты США]
+		[United States]	[США]
+		[V.C. Soldiers]	[Бойцы Вьетконга]
+		[Vegetation]	[Растительность]
+		[Vehicles]	[Техника]
+		[VictoryPoints]	[Очки победы]
+		[Villages]	[Деревни]
+		[Weapons]	[Оружие]
+		[World]	[Мир]
+		Action Menu:	Меню действий:
+		Air Combat:	Воздушный бой:
+		Aircraft:\n\nEnter/Exit:        e\nRadio:             x\nRadio AFVN vol.:   -+\nRadio chat off:    backsp\nView:              v\nSpot Enemy:        q\nMachine Guns:      LMB\nRockets/Grenades:  RMB\nZoom in/out:       MMB\nBombs etc:         space\nFlares:            z\nControls:          w,a,s,d\n\nLand vehicles:\n\nEnter/Exit:        e\nControls:          w,a,s,d\nMain Weapon:       LMB\nAim:               RMB\nCoax MG:           space	Авиация:\n\nСесть / выйти: e\nРадио: x\nГромкость AFVN: -+\nОткл. переговоры: Backspace\nВид: v\nОтметить врага: q\nПулемёты: ЛКМ\nРакеты / гранаты: ПКМ\nМасштаб: СКМ\nСброс бомб: Space\nТепловые ловушки: z\nУправление: w,a,s,d\n\nНаземная техника:\n\nСесть / выйти: e\nУправление: w,a,s,d\nОсновное орудие: ЛКМ\nПрицел: ПКМ\nСпаренный пулемёт: Space
+		Airports offers flights to domestic and international destinations.\n\nDomestic terminals in S. Vietnam has routes to:\nSaigon, Pleiku, Danang.\n\nIn S.E. Asia international routes are available to:\nVientiane (Laos), Pakse (Laos), Phnom Penh (Cambodia), \nUbon (Thailand) as well as destinations in U.S.A.\n\nAirports in America has routes to Saigon and domestic destinations. Bus routes are also available at U.S. airports.	В аэропортах есть внутренние и международные рейсы.\n\nВнутренние рейсы в Южном Вьетнаме связывают Сайгон, Плейку и Дананг.\n\nИз Юго-Восточной Азии можно вылететь во Вьентьян и Паксе (Лаос), Пномпень (Камбоджа), Убон (Таиланд) или в США.\n\nИз американских аэропортов можно улететь в Сайгон или другой город США. В аэропортах США есть также автобусные рейсы.
+		Airports:	Аэропорты:
+		AN/PCR25 squad radios can be accessed by being close to a radioman and pressing "x".\nThis radio can also be equipped as a secondary weapon.\n\nThese have no range or battery limitations but can be affected by bad weather.\n\nAN/PRR9 hand-held radio is unlocked at the first rank promotion.\nThis radio use battery on each use and has lower transmission power and thus must be closer to a friendly base to work. Connection is increased by going to higher elevations.\nBad weather also affects this radio.\nSome bases have an electronics repair workshop that can upgrade the AN/PRR9 hand-held radio, at a cost. You can improve the antenna, install a secondary battery or add high voltage capacitors to it.\nConstructing base antennas can increase radio reception.\n\nBase radios have some special options.	Чтобы воспользоваться рацией отделения AN/PRC-25, подойдите к радисту и нажмите X. Рацию также можно взять в слот дополнительного оружия. Для неё нет ограничений по дальности и заряду батареи, но плохая погода может влиять на связь.\n\nРучная рация AN/PRR-9 открывается при первом повышении. Она расходует заряд при каждом сеансе. Её передатчик слабее, поэтому нужно находиться ближе к своей базе. На возвышенности связь лучше. Плохая погода мешает и этой рации.\n\nВ радиомастерских на некоторых базах можно за плату улучшить антенну, поставить вторую батарею или высоковольтные конденсаторы. Базовые антенны улучшают приём.\n\nУ стационарных раций есть дополнительные функции.
 		As NPC soldiers perform actions and kill enemies they will gain experience.\nOnce enough XP has been gained, they will rise in rank.\n\nEach rank level increases their combat effectiveness in various ways: health regeneration, perception, aim, reaction time, morale (less panic) etc.\n   \nTry to keep your squad members alive long enough to get some experience.\n\nYou can command non squad members under your own rank.	Солдаты получают опыт за действия и победы над противником. Накопив достаточно опыта, они получают следующее звание.\n\nС повышением растёт их боевая эффективность: здоровье восстанавливается быстрее, улучшаются наблюдательность, меткость, реакция и боевой дух. Солдаты реже паникуют.\n\nБерегите бойцов, чтобы они успели набраться опыта.\n\nВы можете командовать солдатами ниже вас по званию, даже если они не входят в отделение.
 		As your squad members perform actions and kill enemies they will gain experience.\nOnce enough XP has been gained, they will rise in rank.\n\nEach rank level increases their combat effectiveness in various ways: health regeneration, perception, aim, reaction time, morale (less panic) etc.\n   \nTry to keep your squad members alive long enough to get some experience.	Бойцы вашего отделения получают опыт за действия и победы над противником. Накопив достаточно опыта, они получают следующее звание.\n\nС повышением улучшаются восстановление здоровья, наблюдательность, меткость, реакция и боевой дух. Бойцы реже паникуют.\n\nБерегите бойцов, чтобы они успели набраться опыта.
+		Audio Settings:	Настройки звука:
 		Audio Volume: Global audio volume\n\nRadio Broadcast: All radio broadcasts on/off (incl AFVN segments)\n\nMusic Broadcast: Does music play on radios.\n\nNon Stop Music: Music plays on radios without breaks.\n\nMusic Volume: Radio music volume\n\nRadio Chat: chatter on radios on/off	Громкость звука — общая громкость игры.\n\nРадиовещание — все радиопередачи, включая передачи AFVN.\n\nМузыка по радио — воспроизведение музыки на радиостанциях.\n\nНепрерывная музыка — музыкальное вещание без пауз.\n\nГромкость музыки — громкость музыки по радио.\n\nРадиопереговоры — разговоры по рации.
-		Once you have built a command structure you can manage the base.\nThe panel in command structures shows various stats, resources and production/resupply of the base.\nResources are shared by all bases you build. Barracks capacity is for each base.\n\nUsing the panel you can request: \n\nTroops (req. barracks capacity + RP).\nLand vehicles (req. Repair Pad + fuel + RP).\nHelicopters (req. helipad + fuel+ RP).\nAirplanes (req. airstrip + fuel+ RP).\n\n*RP = Reinforcement Points\n\nMost structures can be repaired using the entrenchment tool.	Чтобы управлять базой, постройте командный пункт. На его панели отображаются состояние базы, ресурсы, производство и снабжение.\nРесурсы общие для всех ваших баз. Вместимость казарм у каждой базы своя.\n\nЧерез панель можно запросить:\n\nПехоту (места в казармах и ОПк).\nНаземную технику (ремонтная площадка, топливо и ОПк).\nВертолёты (вертолётная площадка, топливо и ОПк).\nСамолёты (взлётная полоса, топливо и ОПк).\n\n*ОПк — очки подкрепления.\n\nБольшинство сооружений можно ремонтировать сапёрной лопатой.
-		To build a base you need XXX supplies (minimum) where you want to build it (supplies near on build options screen).\n\nYou should start with building a command outpost (or other command building).\nCommand structures have the base Flag and a panel for base management (see Base Mgmt.).\n\nYou can check stats of every structure by holding Alt while pressing LMB on the build icons.\n\nStorage building is good choice to build early.\nBuild tents or barracks to increase ability to deploy(spawn) troops.\nField hospital allows respawn at the base.\nSome structures require water and/or electricity to function.	Для строительства базы нужно не менее XXX ед. припасов рядом с выбранным местом. Их количество видно в меню строительства.\n\nНачните с командного поста или другого командного сооружения. Там находится флаг базы и панель управления (см. «Управление базой»).\n\nУдерживайте Alt и щёлкните ЛКМ по значку сооружения, чтобы посмотреть характеристики.\n\nПервым делом стоит построить склад. Палатки и казармы позволяют разместить больше бойцов. Полевой госпиталь позволяет возродиться на базе. Некоторым сооружениям нужна вода, электричество или и то и другое.
-		U.S.:\nBases of various sizes and types can be found in South Vietnam.\nAt larger air bases and base camps land vehicles and aircraft are available.\nSpecial Forces camps are typically located along the borders.\nNaval bases can be found along the coast and in the Mekong Delta.\nFire support bases, although lacking in vehicles, can provide useful artillery support. \n\nV.C./N.V.A.:\nVietcong / N.V.A. bases are hidden until located by U.S. forces.\nSome bases are inside tunnels or caves. \nAs V.C. you can fast travel to bases and villages using the map.\n\nAll types of bases can deploy infantry squads.\nBases are taken over by outnumbering the enemy at the base.\nYou can build new bases using the entrenchment tool ("7").	США\nВ Южном Вьетнаме есть базы разных типов и размеров. На крупных авиабазах и в базовых лагерях доступна наземная и воздушная техника.\nЛагеря спецназа обычно находятся у границ, военно-морские базы — на побережье и в дельте Меконга. На базах огневой поддержки нет техники, зато с них можно запросить артиллерийскую поддержку.\n\nВьетконг и ВНА\nБазы скрыты, пока их не обнаружат силы США. Некоторые находятся в тоннелях или пещерах. За Вьетконг можно быстро перемещаться к базам и деревням через карту.\n\nЛюбая база может выставлять пехотные отделения. Для захвата обеспечьте численное превосходство над противником на базе. Чтобы основать новую базу, используйте сапёрную лопату (7).
-		AN/PCR25 squad radios can be accessed by being close to a radioman and pressing "x".\nThis radio can also be equipped as a secondary weapon.\n\nThese have no range or battery limitations but can be affected by bad weather.\n\nAN/PRR9 hand-held radio is unlocked at the first rank promotion.\nThis radio use battery on each use and has lower transmission power and thus must be closer to a friendly base to work. Connection is increased by going to higher elevations.\nBad weather also affects this radio.\nSome bases have an electronics repair workshop that can upgrade the AN/PRR9 hand-held radio, at a cost. You can improve the antenna, install a secondary battery or add high voltage capacitors to it.\nConstructing base antennas can increase radio reception.\n\nBase radios have some special options.	Чтобы воспользоваться рацией отделения AN/PRC-25, подойдите к радисту и нажмите X. Рацию также можно взять в слот дополнительного оружия. Для неё нет ограничений по дальности и заряду батареи, но плохая погода может влиять на связь.\n\nРучная рация AN/PRR-9 открывается при первом повышении. Она расходует заряд при каждом сеансе. Её передатчик слабее, поэтому нужно находиться ближе к своей базе. На возвышенности связь лучше. Плохая погода мешает и этой рации.\n\nВ радиомастерских на некоторых базах можно за плату улучшить антенну, поставить вторую батарею или высоковольтные конденсаторы. Базовые антенны улучшают приём.\n\nУ стационарных раций есть дополнительные функции.
+		Base Building***:	Строительство базы***:
+		Base Management***:	Управление базой***:
+		Base Resources (shared)\n\nConstruction Supplies:\nRations:\nMunitions:\nFuel:\nWater:\nBeer:\n\n\nBase stats (per base):\n\nReinforcement Points:\nDefensive Value:\nTraining Buff:\nMorale:\nHygiene:\nElectricity Usage:\nGen. Capacity:	Ресурсы баз (общие)\n\nСтройматериалы:\nПайки:\nБоеприпасы:\nТопливо:\nВода:\nПиво:\n\n\nПоказатели каждой базы:\n\nОчки подкрепления:\nУровень обороны:\nБонус к подготовке:\nБоевой дух:\nГигиена:\nРасход электроэнергии:\nМощность генераторов:
+		Bases:	Базы:
+		Basics:	Основы:
+		Boarding Vehicles:	Посадка в технику:
+		Cambodia:	Камбоджа:
+		Charge / Waypoints:	Атака и маршрут:
+		Civilians:	Гражданские:
+		Combat:	Бой:
+		Command:	Команды:
+		Concealment:	Маскировка:
+		Construction, General:	Общие сведения о строительстве:
+		Construction:	Строительство:
+		Control Settings:	Настройки управления:
+		Control Tips:	Советы по управлению:
+		Corps:	Рода войск:
+		D.M.Z. Region:\nDanang Basecamp, Quang Nam Province.\nQuang Tri Combat Base, Quang Tri Province.\nKhe Sanh Combat Base, Quang Tri Province.\nCon Thien Combat Base, Quang Tri Province.\nPhu Bai Combat Base, Thua Thien Province.\n\nVarious FSBs, LZs.	Район демилитаризованной зоны:\nбаза Дананг, провинция Куангнам.\nБоевая база Куангчи, провинция Куангчи.\nБоевая база Кхешань, провинция Куангчи.\nБоевая база Контхиен, провинция Куангчи.\nБоевая база Фубай, провинция Тхыатхьен.\n\nТакже доступны базы огневой поддержки и площадки высадки.
+		Defenses:	Укрепления:
+		Deployment:	Развёртывание:
+		Digging / Bulldozer:	Земляные работы:
+		Draft Dodger:	Уклонист:
+		Effective ways of improving performance:\n\nLower U.S. / V.C. unit count % (gen. settings p1)\nDisable all terrain and tree destruction (gen. settings p1)\nLower the Animal setting (gen. settings p1)\nLower the Quality Level (gfx settings)\nLower the View Distance (gfx settings)\nLower the Resolution (gfx settings)\n\nPlaying very long careers may impact performance.\nPlease consider starting a new one if this has become an issue.\n\nAreas with less units and bases will naturally have better performance.	Как повысить производительность:\n\n• Уменьшите лимит сил США и Вьетконга на первой странице общих настроек.\n• Там же отключите разрушение деревьев и поверхности и уменьшите число животных.\n• В настройках графики снизьте качество, дальность прорисовки и разрешение.\n\nПродолжительная карьера может снижать производительность. Если это стало проблемой, попробуйте начать новую.\n\nВ районах с меньшим числом бойцов и баз игра работает быстрее.
+		F1 Follow menu:\nPress F1 to open menu, then F1 to F5 for various formations.\nSimply press F1 twice for standard follow.	F1 — меню следования.\nНажмите F1, чтобы открыть меню. Клавиши F1–F5 выбирают строй.\nДважды нажмите F1, чтобы отделение следовало за вами обычным строем.
+		F2 Actions menu:\nPress F2 to open menu, then F1 to F8 for various actions.	F2 — меню действий.\nНажмите F2, чтобы открыть меню, затем выберите действие клавишей F1–F8.
+		F3 Halt menu:\nPress F3 to open menu, then F1 to F7 for various commands.	F3 — меню остановки.\nНажмите F3, чтобы открыть меню, затем выберите команду клавишей F1–F7.
+		F4 Charge, set Waypoints:\nPress F4 multiple times to set waypoints.	F4 — «В атаку».\nНажмите F4 несколько раз, чтобы задать точки маршрута.
+		Factions:	Стороны:
+		Follow Menu:	Меню следования:
+		Gameplay Tips:	Советы по игре:
+		General Info:	Общие сведения:
+		General Settings:	Общие настройки:
+		General:	Общие:
+		Going Home:	Возвращение домой:
+		Graphics Settings:	Настройки графики:
+		Grass, plants, trees, smoke and darkness provide concealment. Trees provide additional concealment from aircrafts.\nClothes and camouflage also affects it. Inventory ("i") page 2 has options to change clothing.\n\nThe small white eye icon in top left corner of the screen shows your level of concealment by the transparency of the icon (more transparency = more concealment).\n\nNPC soldiers ability to detect enemies is increased as they gain experience.\nIt is often effective to spot hidden enemies for your squad using "q" key.\n\nClearing vegetation around bases will make it easier for the defenders to spot attackers.	В траве, кустах, среди деревьев, в дыму или темноте вас труднее заметить. Деревья также скрывают вас от авиации.\nОдежда и камуфляж влияют на заметность. Переодеться можно на второй странице инвентаря (I).\n\nЗа заметностью следите по белому значку глаза в левом верхнем углу. Чем прозрачнее значок, тем лучше вы скрыты.\n\nОпытные солдаты быстрее замечают противника. Клавишей Q можно указать отделению на укрытого врага.\n\nЕсли расчистить растительность вокруг базы, защитникам будет проще заметить атакующих.
+		Gun Mods:	Модификации оружия:
+		Halt Menu:	Меню остановки:
+		Hand Weapons:	Стрелковое оружие:
+		Health:	Здоровье:
+		Hospitalization:	Госпитализация:
 		In order to go home to U.S.A., you must complete 1 tour of duty,\nlasting 365 days.\nInventory screen ("i"), shows how many days are left.\n\nOnce tour is completed, you can use a Going Home sign to go to\nSaigon Intl. Airport. Here you can buy ticket to Kansota City and other destinations.\n\nWhen you have bought a ticket, you can go to the plane.	Чтобы вернуться домой в США, отслужите один срок — 365 дней. Сколько осталось, указано в инвентаре (I).\n\nПо окончании срока используйте табличку «Домой», чтобы отправиться в международный аэропорт Сайгона. Там можно купить билет в Кансота-Сити или другой город.\n\nКупив билет, проходите на посадку.
-		Should you get wounded, skilled medical professionals will patch you up at the nearest field hospital. Sometimes the injuries will persist for a bit after discharge.\n\nHospitalization of squad members:\n\nWounded in Action (W.I.A.):\nFallen squad members with orange W.I.A. status in (T) menu:\nThese will usually be brought to a field hospital and return after medical treatment but there is a risk of the death.\nThey can be manually carried (j) to field hospital to increase their survival chances.\n\nKilled in Action (K.I.A.):\nThese boys aren't coming back. R.I.P.\n\nMissing in Action (M.I.A.):\nDon't get your hopes up. \n\nIn the heat of battle you can use Super Glue to treat soldiers before they succomb to their injuries and fall (Medical menu (0), item (5).)	Если вас ранят, врачи окажут вам помощь в ближайшем полевом госпитале. Иногда последствия ранения сохраняются после выписки.\n\nГоспитализация бойцов отделения:\n\nРаненые в бою (W.I.A.) выделены оранжевым в меню отделения (T).\nОбычно их отправляют в полевой госпиталь, откуда они возвращаются после лечения. Некоторые могут умереть от ран.\nЕсли отнести раненого в госпиталь самостоятельно (J), шансов выжить у него будет больше.\n\nПогибшие в бою (K.I.A.) уже не вернутся.\nПусть покоятся с миром.\n\nПропавшие без вести (M.I.A.):\nШансов найти их мало.\n\nВ бою используйте суперклей, чтобы обработать рану, пока боец ещё держится на ногах. Откройте меню медицины клавишей 0 и выберите пункт 5.
-		S.E. Asia:\n\nAll civilians are residents of either a village or a town.\nThe sentiment of civilians is affected by the loyalty of their village/town.\nAny civilian may potentially be a V.C. fighter, so take precautions.\nAs a U.S. soldier, you may stop civilians to check papers, arrest them or ask about V.C. forces in the area.\nTargeting innocent civilians is a war crime, so never tell your squad to "kill civilians". The Military Police however, tend to care more about friendly fire.\nAs a V.C. you can wear civilian outfit to blend in.\n\nU.S.A.:	Юго-Восточная Азия\n\nМирные жители приписаны к деревням или городам. Их отношение к вам зависит от лояльности населённого пункта. Среди местных могут быть бойцы Вьетконга.\nЗа США можно останавливать гражданских для проверки документов, задерживать их или спрашивать, есть ли поблизости силы Вьетконга.\nАтаки на мирных жителей — военное преступление. Не отдавайте отделению соответствующий приказ. При этом военная полиция чаще реагирует на огонь по своим.\nЗа Вьетконг можно переодеться в гражданскую одежду.\n\nСША
-		You are the squad leader of a 10 man squad.\nPress (T) to open Squad UI showing each squad member.\n\nSee the other pages in Squad category for details on various commands and actions.\n\nAll full squads have a dedicated medic and radioman, which can be called using Squad actions submenu (F2).\n\nYour squad members will rise in rank as they gain experience, and thus become more effective if you can keep them alive long enough.\n\nYou can give squad members other weapons by using option that shows when near some weapon crates.\n\nSpotting enemies (q) for your squad members is quite effective, escpecially if the target is far away or well hidden.\n\nPress F5 to get nearby non squad members (below your rank) to follow.	Вы командуете отделением из десяти человек. Нажмите T, чтобы посмотреть список бойцов.\n\nОписание команд и действий есть на других страницах раздела «Отделение».\n\nВ полном отделении есть санитар и радист. Их можно вызвать через меню действий отделения (F2).\n\nС опытом бойцы растут в звании и лучше справляются с боем. Берегите их.\n\nУ некоторых оружейных ящиков появится возможность перевооружить своё отделение.\n\nОтмечайте противника клавишей Q. Это особенно полезно, когда цель далеко или хорошо скрыта.\n\nНажмите F5, чтобы за вами следовали находящиеся рядом солдаты ниже вас по званию, даже если они не входят в ваше отделение.
-		Airports offers flights to domestic and international destinations.\n\nDomestic terminals in S. Vietnam has routes to:\nSaigon, Pleiku, Danang.\n\nIn S.E. Asia international routes are available to:\nVientiane (Laos), Pakse (Laos), Phnom Penh (Cambodia), \nUbon (Thailand) as well as destinations in U.S.A.\n\nAirports in America has routes to Saigon and domestic destinations. Bus routes are also available at U.S. airports.	В аэропортах есть внутренние и международные рейсы.\n\nВнутренние рейсы в Южном Вьетнаме связывают Сайгон, Плейку и Дананг.\n\nИз Юго-Восточной Азии можно вылететь во Вьентьян и Паксе (Лаос), Пномпень (Камбоджа), Убон (Таиланд) или в США.\n\nИз американских аэропортов можно улететь в Сайгон или другой город США. В аэропортах США есть также автобусные рейсы.
-		North VietnamNorth Vietnam is the stronghold of the NVA, their heartland. It is home to many NVA airbases with strong air defenses, which contain the fleet of Migs that the NVA operates.\n\nThe terrain here is rugged and full of hills; with flatter areas to be found near the coasts and up north. Where the major city of Hanoi is located. Hanoi  contains the infamous Hanoi POW camp, where US soldiers captured by the enemy are sometimes detained.\nNorth Vietnam is one of the regions that borders the ever active DMZ; the major frontline of the war, where the fighting is at its most extreme. Armoured vehicles and air support are a common sight here, alongside countless artillery barrages and infantry pushes.\n\n(add stuff about bomb targets)	Северный Вьетнам — оплот Вьетнамской народной армии. На многочисленных авиабазах, прикрытых сильной ПВО, размещены её истребители МиГ.\n\nМестность преимущественно холмистая. Равнины встречаются у побережья и на севере, где находится Ханой. В печально известном ханойском лагере для военнопленных иногда содержатся попавшие в плен солдаты США.\n\nСеверный Вьетнам граничит с демилитаризованной зоной. Это один из главных участков фронта, где идут особенно ожесточённые бои. Здесь регулярно действуют танки, авиация и артиллерия, а пехота часто переходит в наступление.
-		To unlock Draft Dodger mode, you must kill 100 enemies.\n\nOnce that has been accomplished, a new Icon will appear below the Corps icons in the start menu.\n\nAs a draft dodger you will start in America with a wanted level if 1.\n\nTo clear this wanted level you must hide in the mountains of Canada, Mexico or W. Ashington.\nDoing time in any state penitentiary will also clear it.	Чтобы открыть режим «Уклонист», уничтожьте 100 противников. Новый значок появится под списком родов войск в главном меню.\n\nУклонист начинает в Америке с первым уровнем розыска. Чтобы прекратить розыск, укройтесь в горах Канады, Мексики или западной части штата Вашингтон. Розыск также прекратится, если отбыть срок в любой тюрьме штата.
-		Press ("7") to equip entrenchment tool and access build options.\n\nHolding this tool you can dig, level, repair, destroy structure, drop supplies, setup supply point, build tunnel (V.C).\n\n- See 'Base Building' and 'Base Mngt.' for more info.	Нажмите 7, чтобы взять сапёрную лопату и открыть меню строительства.\n\nЛопатой можно копать и выравнивать землю, ремонтировать и сносить сооружения. С ней также доступна выкладка припасов, обустройство пунктов снабжения и строительство тоннелей за Вьетконг.\n\nПодробности в разделах «Строительство базы» и «Управление базой».
-
-		Tips:\n\n* Press F1 two times to\nmake squad follow.\n* Press F4 several times\nto set waypoints.\n* F1 F2 F3 opens submenus\nfor squad command.\n* Use Base Radio to redploy\nto that base.\n* Use Base Radio to call\nsquad to that base.\n* In tunnels press "2"\nto equip flashlight.\n* Interactr with civilians\nusing LMB holding no weap.\n* Use "Q" to spot enemies\nfor squad or doorgunners.\n* Press "X" near radioman\nto use his radio.\n* Recharge Battery of\nradio at generator.	Советы:\n\n* Дважды нажмите F1:\nотделение пойдёт за вами.\n* Нажмите F4 несколько раз,\nчтобы задать маршрут.\n* F1, F2 и F3 открывают\nменю приказов отделению.\n* По рации на базе можно\nпереброситься на неё.\n* По той же рации можно\nвызвать отделение на базу.\n* В тоннеле нажмите 2,\nчтобы взять фонарь.\n* ЛКМ без оружия в руках:\nпоговорить с жителем.\n* Q: указать цель отделению\nили бортстрелкам.\n* X рядом с радистом:\nвоспользоваться рацией.\n* Батарея рации заряжается\nот генератора.
-		* To clean weapon, open\ninventory "I" p2 then "K"\n* In inventory p2 you\ncan equip field manuals\nand special items (3max).\n* Squad radio can request\nChinook to drop vehicles,\ntroops and supplies.\n* Stay near squad and\nfriendly bases to avoid\nbeing captured as POW.\n* Refill water at rivers\nor jerry cans.\n* Eat rations and drink\nwater to maintain energy.\n* Staying near squad\nwill protect you from\ntigers.\n* Press "enter" to chat\nother soldiers. \n* Unit count % can be set\nfrom 10% to 400%.	* Чистка оружия: инвентарь\n(I), стр. 2, затем K.\n* На стр. 2 можно взять\nполевые наставления и\nособые предметы (до 3).\n* По рации отделения:\n«Чинук» с техникой,\nбойцами и припасами.\n* У своей базы и рядом\nс отделением меньше\nриск попасть в плен.\n* Набирайте воду из рек\nили канистр.\n* Вода и пайки помогают\nвосстановить силы.\n* Держитесь рядом\nс отделением, чтобы\nне стать добычей тигра.\n* Нажмите Enter, чтобы\nпоговорить с бойцами.\n* Численность войск:\nот 10% до 400%.
-		Squad:\n\nInfo:              t\nFollow submenu:    F1\nAction submenu:    F2\nHalt submenu:      F3\nCharge forward:    F4\nSet Waypoint Node: F4\nAll follow:        F5\n(or Alt+1 for F1 etc)\nCrouch:            c\nProne:             f\nGive your weapon:  u\n\nOther squads can be\ncommanded on map if high enough rank.\n\nGeneral:\n\nSave: left shift + 0	Отделение:\n\nСведения:             t\nМеню следования:      F1\nМеню действий:        F2\nМеню остановки:       F3\nВ атаку:              F4\nТочка маршрута:       F4\nВсе за мной:          F5\n(или Alt+1 вместо F1 и т. д.)\nПригнуться:           c\nЛечь:                 f\nПередать своё оружие: u\n\nПри высоком звании можно\nкомандовать другими отделениями на карте.\n\nОбщее:\n\nСохранить: левый shift + 0
-		Aircraft:\n\nEnter/Exit:        e\nRadio:             x\nRadio AFVN vol.:   -+\nRadio chat off:    backsp\nView:              v\nSpot Enemy:        q\nMachine Guns:      LMB\nRockets/Grenades:  RMB\nZoom in/out:       MMB\nBombs etc:         space\nFlares:            z\nControls:          w,a,s,d\n\nLand vehicles:\n\nEnter/Exit:        e\nControls:          w,a,s,d\nMain Weapon:       LMB\nAim:               RMB\nCoax MG:           space	Авиация:\n\nСесть / выйти: e\nРадио: x\nГромкость AFVN: -+\nОткл. переговоры: Backspace\nВид: v\nОтметить врага: q\nПулемёты: ЛКМ\nРакеты / гранаты: ПКМ\nМасштаб: СКМ\nСброс бомб: Space\nТепловые ловушки: z\nУправление: w,a,s,d\n\nНаземная техника:\n\nСесть / выйти: e\nУправление: w,a,s,d\nОсновное орудие: ЛКМ\nПрицел: ПКМ\nСпаренный пулемёт: Space
 		Keys,\nControls	Клавиши\nуправления
-		Tunneling\n\nExit : L\nForward : G\nLeft : F\nRight : H\nUp : U\nDown : J\nInters. : Y\nRoom : O	Рытьё тоннеля\n\nВыйти: L\nВперёд: G\nВлево: F\nВправо: H\nВверх: U\nВниз: J\nРазвилка: Y\nПомещение: O
-		To build a new base:\nBuild a base command structure.\nStructures built < 200m from it will\nbecome part of base.	Чтобы основать базу:\nпостройте командный пункт.\nСооружения ближе 200 м\nвойдут в состав базы.
-		Warning: You're too far from a base\nunder your command. Structure will not\nbe part of an existing base!	Вы слишком далеко от своей базы.\nПостройка останется за её\nпределами!
+		Land of the free...	Земля свободных…
+		Laos:	Лаос:
+		Maintenance:	Обслуживание:
+		Map Command:	Команды на карте:
+		Mekong Region, IV Corps:\nDong Tam Basecamp, Dinh Tuong Province.\n\nSouth East Region, III Corps:\nBearcat Basecamp, Bien Hoa Province.\nBlackhorse Basecamp, Phuoc Tuy Province.\nCu Chi Basecamp, Saigon Province.\nTay Ninh Basecamp, Tay Ninh Province.\n\nCentral Highlands Region, II Corps:\nPleiku Basecamp, Pleiku Province\nCam Ranh Basecamp, Khanh Hoa Province\n\nVarious FSBs and LZs.	Дельта Меконга, IV корпус:\nбаза Донгтам, провинция Диньтыонг.\n\nЮго-восток, III корпус:\nбаза Бэркэт, провинция Бьенхоа.\nБаза Блэкхорс, провинция Фыоктуй.\nБаза Кути, провинция Сайгон.\nБаза Тэйнинь, провинция Тэйнинь.\n\nЦентральное нагорье, II корпус:\nбаза Плейку, провинция Плейку.\nБаза Камрань, провинция Кханьхоа.\n\nТакже доступны базы огневой поддержки и площадки высадки.
+		Mekong Region:\nDong Tam Naval Base, Dinh Tuong Province.\nSolid Anchor Naval Base, An Xuyen Province.\nUSS Benewah APB35, Mekong River, Kien Hoa Province.\n\nSouth East Region:\nVung Tau Naval Base, Vung Tau Province.\n\nCentral Highlands Region:\nCam Ranh Port Facility, Cam Ranh.\n\nVarious minor naval bases.	Дельта Меконга:\nвоенно-морская база Донгтам, провинция Диньтыонг.\nВоенно-морская база «Солид Энкор», провинция Ансюен.\nПлавбаза USS Benewah (APB-35), река Меконг, провинция Киенхоа.\n\nЮго-восток:\nвоенно-морская база Вунгтау, провинция Вунгтау.\n\nЦентральное нагорье:\nпорт Камрань.\n\nТакже доступны небольшие военно-морские базы.
+		Missions:	Задания:
+		Morale:	Боевой дух:
 		Munitions Workshop:\n\nFind and defuse un-exploded ordnance\nand bring back materials here to receive\n+3 mags, +3 hand grenades, +3 RPG2 rounds, +3 expl arrows\nat every resupply for 25 minutes\nand supplies added to province.	Мастерская боеприпасов:\n\nНайдите и обезвредьте неразорвавшиеся\nбоеприпасы и принесите материалы сюда.\n+3 магаз., +3 гранаты, +3 выстрела РПГ-2, +3 разрывные стрелы\nпри каждом пополнении в течение 25 минут.\nЗапасы провинции тоже пополнятся.
+		North Vietnam:	Северный Вьетнам:
+		North VietnamNorth Vietnam is the stronghold of the NVA, their heartland. It is home to many NVA airbases with strong air defenses, which contain the fleet of Migs that the NVA operates.\n\nThe terrain here is rugged and full of hills; with flatter areas to be found near the coasts and up north. Where the major city of Hanoi is located. Hanoi  contains the infamous Hanoi POW camp, where US soldiers captured by the enemy are sometimes detained.\nNorth Vietnam is one of the regions that borders the ever active DMZ; the major frontline of the war, where the fighting is at its most extreme. Armoured vehicles and air support are a common sight here, alongside countless artillery barrages and infantry pushes.\n\n(add stuff about bomb targets)	Северный Вьетнам — оплот Вьетнамской народной армии. На многочисленных авиабазах, прикрытых сильной ПВО, размещены её истребители МиГ.\n\nМестность преимущественно холмистая. Равнины встречаются у побережья и на севере, где находится Ханой. В печально известном ханойском лагере для военнопленных иногда содержатся попавшие в плен солдаты США.\n\nСеверный Вьетнам граничит с демилитаризованной зоной. Это один из главных участков фронта, где идут особенно ожесточённые бои. Здесь регулярно действуют танки, авиация и артиллерия, а пехота часто переходит в наступление.
+		NPC Chat:	Разговоры с персонажами:
+		NPC Stats***:	Показатели персонажей***:
+		NPC XP:	Опыт персонажей:
+		NPCs:	Персонажи:
+		Objectives:	Цели:
+		Once you have built a command structure you can manage the base.\nThe panel in command structures shows various stats, resources and production/resupply of the base.\nResources are shared by all bases you build. Barracks capacity is for each base.\n\nUsing the panel you can request: \n\nTroops (req. barracks capacity + RP).\nLand vehicles (req. Repair Pad + fuel + RP).\nHelicopters (req. helipad + fuel+ RP).\nAirplanes (req. airstrip + fuel+ RP).\n\n*RP = Reinforcement Points\n\nMost structures can be repaired using the entrenchment tool.	Чтобы управлять базой, постройте командный пункт. На его панели отображаются состояние базы, ресурсы, производство и снабжение.\nРесурсы общие для всех ваших баз. Вместимость казарм у каждой базы своя.\n\nЧерез панель можно запросить:\n\nПехоту (места в казармах и ОПк).\nНаземную технику (ремонтная площадка, топливо и ОПк).\nВертолёты (вертолётная площадка, топливо и ОПк).\nСамолёты (взлётная полоса, топливо и ОПк).\n\n*ОПк — очки подкрепления.\n\nБольшинство сооружений можно ремонтировать сапёрной лопатой.
+		Operations:	Операции:
+		Page1:\nMax Units U.S.:\nMax Units V.C./N.V.A.:\nTerrain Craters:\nTree Destruction:\nTree Fire Dmg:\nScorched Ground:\nAnimals:\nAuto Save:\n\nPage2:\nStart Time of Day:\nDay / Night Cycle:\nLand Vehicles:\nRun in Background:\nRegions Unload:	Страница 1:\nЛимит сил США:\nЛимит сил ВК/ВНА:\nВоронки на местности:\nРазрушение деревьев:\nДеревья горят:\nВыжженная земля:\nЖивотные:\nАвтосохранение:\n\nСтраница 2:\nНачальное время суток:\nДлительность суток:\nНаземная техника:\nРабота в фоне:\nВыгрузка регионов:
+		Performance Tips:	Советы по производительности:
+		Player normally carries XXX supplies.\nEach of your squad members carries XXX supplies.\n\nCutting down trees and plants gives supplies.\nUse a melee weapon to cut them.\n\nUsing radio, you can request a chinook to drop a large supply crate.\n\nBases you built yourself can generate supplies, depending on structures built.\n\nYou can drop supplies where you stand, to build up supplies***.	Обычно у вас с собой XXX ед. припасов.\nКаждый боец отделения несёт ещё по XXX ед.\n\nРубите деревья и кусты оружием ближнего боя, чтобы добыть припасы.\n\nПо рации можно вызвать «Чинук», который сбросит большой ящик с припасами.\n\nВаши базы могут производить припасы. Это зависит от построенных сооружений.\n\nЧтобы собрать припасы в одном месте, сбросьте их рядом с собой***.
+		Press ("7") to equip entrenchment tool and access build options.\n\nHolding this tool you can dig, level, repair, destroy structure, drop supplies, setup supply point, build tunnel (V.C).\n\n- See 'Base Building' and 'Base Mngt.' for more info.	Нажмите 7, чтобы взять сапёрную лопату и открыть меню строительства.\n\nЛопатой можно копать и выравнивать землю, ремонтировать и сносить сооружения. С ней также доступна выкладка припасов, обустройство пунктов снабжения и строительство тоннелей за Вьетконг.\n\nПодробности в разделах «Строительство базы» и «Управление базой».
+		Press ("Enter") to chat, type the message, press ("Enter").\n\nSome commands may cause NPCs to do various tasks.\nUsually though, they will just reply.\n\nAccording to rumors, a password can be entered that enables various command lines.	Нажмите Enter, чтобы открыть чат, введите сообщение и снова нажмите Enter.\n\nНекоторые команды побуждают персонажей к действию, но обычно они просто отвечают.\n\nПо слухам, есть пароль, который открывает дополнительные команды.
+		Projectiles:	Боеприпасы:
+		Provinces:	Провинции:
+		Quality Level:\n\nResolution:\n\nFull Screen:\n\nFOV:\n\nLighting:\n\nVSync:\n\nFrame Rate:\n\nView Distance:	Качество графики:\n\nРазрешение:\n\nПолноэкранный режим:\n\nУгол обзора:\n\nОсвещение:\n\nВертикальная синхронизация:\n\nЧастота кадров:\n\nДальность прорисовки:
+		Radio Communication:	Радиосвязь:
+		Radio:	Радио:
+		Rank / XP:	Звание и опыт:
+		Ranks:	Звания:
+		Resources:	Ресурсы:
+		S.E. Asia:\n\nAll civilians are residents of either a village or a town.\nThe sentiment of civilians is affected by the loyalty of their village/town.\nAny civilian may potentially be a V.C. fighter, so take precautions.\nAs a U.S. soldier, you may stop civilians to check papers, arrest them or ask about V.C. forces in the area.\nTargeting innocent civilians is a war crime, so never tell your squad to "kill civilians". The Military Police however, tend to care more about friendly fire.\nAs a V.C. you can wear civilian outfit to blend in.\n\nU.S.A.:	Юго-Восточная Азия\n\nМирные жители приписаны к деревням или городам. Их отношение к вам зависит от лояльности населённого пункта. Среди местных могут быть бойцы Вьетконга.\nЗа США можно останавливать гражданских для проверки документов, задерживать их или спрашивать, есть ли поблизости силы Вьетконга.\nАтаки на мирных жителей — военное преступление. Не отдавайте отделению соответствующий приказ. При этом военная полиция чаще реагирует на огонь по своим.\nЗа Вьетконг можно переодеться в гражданскую одежду.\n\nСША
+		Sensitivity:\n\nSens. Flying:\n\nInv Air Y Axis:\n\nRoll Yaw Switch:\n\nInv Inf Y Axis:	Чувствительность:\n\nЧувств. в полёте:\n\nИнверсия оси Y (авиация):\n\nКрен и рыскание местами:\n\nИнверсия оси Y (пехота):
+		Settings:	Настройки:
+		Should you get wounded, skilled medical professionals will patch you up at the nearest field hospital. Sometimes the injuries will persist for a bit after discharge.\n\nHospitalization of squad members:\n\nWounded in Action (W.I.A.):\nFallen squad members with orange W.I.A. status in (T) menu:\nThese will usually be brought to a field hospital and return after medical treatment but there is a risk of the death.\nThey can be manually carried (j) to field hospital to increase their survival chances.\n\nKilled in Action (K.I.A.):\nThese boys aren't coming back. R.I.P.\n\nMissing in Action (M.I.A.):\nDon't get your hopes up. \n\nIn the heat of battle you can use Super Glue to treat soldiers before they succomb to their injuries and fall (Medical menu (0), item (5).)	Если вас ранят, врачи окажут вам помощь в ближайшем полевом госпитале. Иногда последствия ранения сохраняются после выписки.\n\nГоспитализация бойцов отделения:\n\nРаненые в бою (статус «Ранен») выделены оранжевым в меню отделения (T).\nОбычно их отправляют в полевой госпиталь, откуда они возвращаются после лечения. Некоторые могут умереть от ран.\nЕсли отнести раненого в госпиталь самостоятельно (J), шансов выжить у него будет больше.\n\nПогибшие в бою (статус «Погиб») уже не вернутся.\nПусть покоятся с миром.\n\nПропавшие без вести (статус «ПБВ»):\nШансов найти их мало.\n\nВ бою используйте суперклей, чтобы обработать рану, пока боец ещё держится на ногах. Откройте меню медицины клавишей 0 и выберите пункт 5.
+		Skills:	Навыки:
+		Smoke Signals:	Дымовые сигналы:
+		Some NPC stats can be accessed by looking at NPC close to you, then press ("LMB"). This wil lopen small panel in top right corner of screen***.\n\nNPCs have various stats like: health, XP, Rank, Morale, perception, aim, reaction time, speed, camouflage, special ammo etc.\n\nMany NPC stats increase as they gain ranks.\nSome types/corps of soldiers have higher base stats:\n\nA.R.V.N. < U.S. Armed Forces < U.S. Special Forces\nV.C. < N.V.A. < N.V.A. Special Forces etc.\n\nOther types like sappers, combat engineers, MPs, Montagnards (U.S. ally), Khmer R. (V.C. ally) have some special abilities/behaviors.	Подойдите к персонажу, посмотрите на него и нажмите ЛКМ, чтобы открыть панель характеристик в правом верхнем углу***.\n\nХарактеристики включают здоровье, опыт, звание, боевой дух, наблюдательность, меткость, реакцию, скорость, маскировку и особые боеприпасы.\n\nМногие показатели улучшаются с повышением в звании. Базовые показатели зависят от рода войск и подразделения:\n\nАРВ < Вооружённые силы США < Спецназ США\nВьетконг < ВНА < Спецназ ВНА\n\nСапёры, военные инженеры, военные полицейские, монтаньяры (союзники США) и красные кхмеры (союзники Вьетконга) обладают особыми навыками и действуют по-своему.
+		South Vietnam:	Южный Вьетнам:
+		Soviet Union:	Советский Союз:
+		Special:	Особое:
+		Squad Command:	Команды отделению:
+		Squad Weapons:	Вооружение отделения:
+		Squad:	Отделение:
+		Squad:\n\nInfo:              t\nFollow submenu:    F1\nAction submenu:    F2\nHalt submenu:      F3\nCharge forward:    F4\nSet Waypoint Node: F4\nAll follow:        F5\n(or Alt+1 for F1 etc)\nCrouch:            c\nProne:             f\nGive your weapon:  u\n\nOther squads can be\ncommanded on map if high enough rank.\n\nGeneral:\n\nSave: left shift + 0	Отделение:\n\nСведения:             t\nМеню следования:      F1\nМеню действий:        F2\nМеню остановки:       F3\nВ атаку:              F4\nТочка маршрута:       F4\nВсе за мной:          F5\n(или Alt+1 вместо F1 и т. д.)\nПригнуться:           c\nЛечь:                 f\nПередать своё оружие: u\n\nПри высоком звании можно\nкомандовать другими отделениями на карте.\n\nОбщее:\n\nСохранить: левый shift + 0
+		Stationary:	Стационарные:
+		Structures:	Сооружения:
+		Supplies***:	Снабжение***:
+		Thailand:	Таиланд:
+		Tips:	Советы:
+		Tips:\n\n* Press F1 two times to\nmake squad follow.\n* Press F4 several times\nto set waypoints.\n* F1 F2 F3 opens submenus\nfor squad command.\n* Use Base Radio to redploy\nto that base.\n* Use Base Radio to call\nsquad to that base.\n* In tunnels press "2"\nto equip flashlight.\n* Interactr with civilians\nusing LMB holding no weap.\n* Use "Q" to spot enemies\nfor squad or doorgunners.\n* Press "X" near radioman\nto use his radio.\n* Recharge Battery of\nradio at generator.	Советы:\n\n* Дважды нажмите F1:\nотделение пойдёт за вами.\n* Нажмите F4 несколько раз,\nчтобы задать маршрут.\n* F1, F2 и F3 открывают\nменю приказов отделению.\n* По рации на базе можно\nпереброситься на неё.\n* По той же рации можно\nвызвать отделение на базу.\n* В тоннеле нажмите 2,\nчтобы взять фонарь.\n* ЛКМ без оружия в руках:\nпоговорить с жителем.\n* Q: указать цель отделению\nили бортстрелкам.\n* X рядом с радистом:\nвоспользоваться рацией.\n* Батарея рации заряжается\nот генератора.
+		To build a base you need XXX supplies (minimum) where you want to build it (supplies near on build options screen).\n\nYou should start with building a command outpost (or other command building).\nCommand structures have the base Flag and a panel for base management (see Base Mgmt.).\n\nYou can check stats of every structure by holding Alt while pressing LMB on the build icons.\n\nStorage building is good choice to build early.\nBuild tents or barracks to increase ability to deploy(spawn) troops.\nField hospital allows respawn at the base.\nSome structures require water and/or electricity to function.	Для строительства базы нужно не менее XXX ед. припасов рядом с выбранным местом. Их количество видно в меню строительства.\n\nНачните с командного поста или другого командного сооружения. Там находится флаг базы и панель управления (см. «Управление базой»).\n\nУдерживайте Alt и щёлкните ЛКМ по значку сооружения, чтобы посмотреть характеристики.\n\nПервым делом стоит построить склад. Палатки и казармы позволяют разместить больше бойцов. Полевой госпиталь позволяет возродиться на базе. Некоторым сооружениям нужна вода, электричество или и то и другое.
+		To build a new base:\nBuild a base command structure.\nStructures built < 200m from it will\nbecome part of base.	Чтобы основать базу:\nпостройте командный пункт.\nСооружения ближе 200 м\nвойдут в состав базы.
+		To unlock Draft Dodger mode, you must kill 100 enemies.\n\nOnce that has been accomplished, a new Icon will appear below the Corps icons in the start menu.\n\nAs a draft dodger you will start in America with a wanted level if 1.\n\nTo clear this wanted level you must hide in the mountains of Canada, Mexico or W. Ashington.\nDoing time in any state penitentiary will also clear it.	Чтобы открыть режим «Уклонист», уничтожьте 100 противников. Новый значок появится под списком родов войск в главном меню.\n\nУклонист начинает в Америке с первым уровнем розыска. Чтобы прекратить розыск, укройтесь в горах Канады, Мексики или западной части штата Вашингтон. Розыск также прекратится, если отбыть срок в любой тюрьме штата.
+		Tour of Duty:	Срок службы:
+		Tunneling\n\nExit : L\nForward : G\nLeft : F\nRight : H\nUp : U\nDown : J\nInters. : Y\nRoom : O	Рытьё тоннеля\n\nВыйти: L\nВперёд: G\nВлево: F\nВправо: H\nВверх: U\nВниз: J\nРазвилка: Y\nПомещение: O
+		Tunnels:	Тоннели:
+		U.S. Soldiers	Солдаты США
+		U.S.:\nBases of various sizes and types can be found in South Vietnam.\nAt larger air bases and base camps land vehicles and aircraft are available.\nSpecial Forces camps are typically located along the borders.\nNaval bases can be found along the coast and in the Mekong Delta.\nFire support bases, although lacking in vehicles, can provide useful artillery support. \n\nV.C./N.V.A.:\nVietcong / N.V.A. bases are hidden until located by U.S. forces.\nSome bases are inside tunnels or caves. \nAs V.C. you can fast travel to bases and villages using the map.\n\nAll types of bases can deploy infantry squads.\nBases are taken over by outnumbering the enemy at the base.\nYou can build new bases using the entrenchment tool ("7").	США\nВ Южном Вьетнаме есть базы разных типов и размеров. На крупных авиабазах и в базовых лагерях доступна наземная и воздушная техника.\nЛагеря спецназа обычно находятся у границ, военно-морские базы — на побережье и в дельте Меконга. На базах огневой поддержки нет техники, зато с них можно запросить артиллерийскую поддержку.\n\nВьетконг и ВНА\nБазы скрыты, пока их не обнаружат силы США. Некоторые находятся в тоннелях или пещерах. За Вьетконг можно быстро перемещаться к базам и деревням через карту.\n\nЛюбая база может выставлять пехотные отделения. Для захвата обеспечьте численное превосходство над противником на базе. Чтобы основать новую базу, используйте сапёрную лопату (7).
+		United States of America:	Соединённые Штаты Америки:
+		Use your entrenchment tool to dig (LMB) and level (L) the ground.\n\nBulldozers can be used to to dig and make trenches using different plow modes.\nBulldozers can be found at larger bases, or be requested/built in a player built base.	Сапёрной лопатой можно копать (ЛКМ) и выравнивать (L) землю.\n\nБульдозер позволяет рыть рвы и траншеи. Для разных работ предусмотрены разные положения отвала.\nИщите бульдозер на крупной базе либо запросите или постройте его на собственной.
+		V.C. /N.V.A. Soldiers	Бойцы Вьетконга и ВНА
+		Victory Points:	Очки победы:
+		Villages:	Деревни:
+		Warning: You're too far from a base\nunder your command. Structure will not\nbe part of an existing base!	Вы слишком далеко от своей базы.\nПостройка останется за её\nпределами!
+		Weapon, General:	Общие сведения об оружии:
+		Weapons:	Оружие:
+		World:	Мир:
+		You are the squad leader of a 10 man squad.\nPress (T) to open Squad UI showing each squad member.\n\nSee the other pages in Squad category for details on various commands and actions.\n\nAll full squads have a dedicated medic and radioman, which can be called using Squad actions submenu (F2).\n\nYour squad members will rise in rank as they gain experience, and thus become more effective if you can keep them alive long enough.\n\nYou can give squad members other weapons by using option that shows when near some weapon crates.\n\nSpotting enemies (q) for your squad members is quite effective, escpecially if the target is far away or well hidden.\n\nPress F5 to get nearby non squad members (below your rank) to follow.	Вы командуете отделением из десяти человек. Нажмите T, чтобы посмотреть список бойцов.\n\nОписание команд и действий есть на других страницах раздела «Отделение».\n\nВ полном отделении есть санитар и радист. Их можно вызвать через меню действий отделения (F2).\n\nС опытом бойцы растут в звании и лучше справляются с боем. Берегите их.\n\nУ некоторых оружейных ящиков появится возможность перевооружить своё отделение.\n\nОтмечайте противника клавишей Q. Это особенно полезно, когда цель далеко или хорошо скрыта.\n\nНажмите F5, чтобы за вами следовали находящиеся рядом солдаты ниже вас по званию, даже если они не входят в ваше отделение.
 
 # Заглушки в статьях справочника
+StartMenu	Content0Text (1)	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbla\n\n\nhblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbl	Для этой темы пока нет статьи.
+VietnamMain	Content0Text (1)	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbla\n\n\nhblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbl	Для этой темы пока нет статьи.
+StartMenu	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
+VietnamMain	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
+StartMenu	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
+VietnamMain	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
 StartMenu	Content0HeaderText	Header0:	Справка
 VietnamMain	Content0HeaderText	Header0:	Справка
 StartMenu	Content0HeaderText	Header1:	Справка
@@ -249,9 +254,3 @@ StartMenu	Content0HeaderText	Headline8:	Справка
 VietnamMain	Content0HeaderText	Headline8:	Справка
 StartMenu	Content0HeaderText	Headline:	Справка
 VietnamMain	Content0HeaderText	Headline:	Справка
-StartMenu	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
-VietnamMain	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
-StartMenu	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
-VietnamMain	Content0Text	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblah	Для этой темы пока нет статьи.
-StartMenu	Content0Text (1)	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbla\n\n\nhblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbl	Для этой темы пока нет статьи.
-VietnamMain	Content0Text (1)	blahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbla\n\n\nhblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahblahbl	Для этой темы пока нет статьи.
