@@ -1,0 +1,73 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Торговля и банковские операции
+		!\nHeavy Flak Jacket\n500$	!\nТяжёлый бронежилет\n500 $
+		!\nIncendiary Ammo\n25$	!\nЗажигательные патроны\n25 $
+		!\nModified M1 Helmet\n400$	!\nДоработанная каска M1\n400 $
+		!\nT61-5 Flak Jacket\n1000$	!\nБронежилет T61-5\n1000 $
+		!\nVariable Body Armor (VBA)\n2000$	!\nмодульный бронежилет VBA\n2000 $
+		Armorer	Оружейник
+		Armourer	Оружейник
+		Bank	Банк
+		Budget:	Бюджет:
+		Buy	Купить
+		Buy Beer	Купить пиво
+		Buy Chicken	Купить курицу
+		Buy Coffee	Купить кофе
+		Buy Donuts	Купить пончики
+		Buy Hamburger	Купить гамбургер
+		Buy Pizza slice	Купить кусок пиццы
+		Buy Taco	Купить тако
+		Cash	Наличные
+		Cash & Gold	Наличные и золото
+		Cost: None	Бесплатно
+		Deposit	Внести
+		Improved\nJungle Boots\n300$	Улучшенные ботинки\nдля джунглей\n300 $
+		Job applications accepted	Принимаем заявления на работу
+		M1944\nHand Grenade Pouch\n150$	Подсумок M1944\nдля гранат\n150 $
+		M56 Ammo Pouch\n250$	Подсумок M56\n250 $
+		M79 Bandolier\n250$	Патронташ M79\n250 $
+		Magazine\n25$	Магазин\n25 $
+		Patriot Arsenal\nGunshop	Оружейный магазин\n«Патриот»
+		Rice Tax	Налог рисом
+		Sell	Продать
+		Sell All	Продать всё
+		Sell Weed\n(wholesale)	Продать марихуану\n(оптом)
+		Tax\nVillage	Собрать налог\nс деревни
+		Transfer	Перевести
+		Truck Driver\nJob	Работа\nводителем
+		Withdraw	Снять
+
+# Снабжение и меню припасов
+		***  Request  ***\n\nUrgent delivery!	*** Заявка ***\n\nСрочная доставка!
+		+1 Food Ration	+1 паёк
+		Ammo Resupply : F	Пополнить боезапас: F
+	RationsSubMenuMainUI/MeatNameText	Beef	Говядина
+	RationsSubMenuMainUI/MeatNameText	Bird	Птица
+		Cigs.	Сигареты
+		Cook\nMeat	Приготовить\nмясо
+	RationsSubMenuMainUI/MeatNameText	Crane	Журавль
+		Drop\nSup.	Выложить\nприпасы
+	RationsSubMenuMainUI/MeatNameText	Duck	Утка
+	RationsSubMenuMainUI/MeatNameText	Eleph.	Слон
+	RationsSubMenuMainUI/MeatNameText	Fish	Рыба
+		Food:	Продовольствие:
+	RationsSubMenuMainUI/MeatNameText	Frog	Лягушка
+		Fuel	Топливо
+		JankyBar	Джанки
+		Meat	Мясо
+	RationsSubMenuMainUI/MeatNameText	Monkey	Обезьяна
+		Munitions:	Боеприпасы:
+	RationsSubMenuMainUI/MeatNameText	Ox	Бык
+	RationsSubMenuMainUI/MeatNameText	Pork	Свинина
+		Ration	Паёк
+		Rations	Пайки
+		Rations:	Пайки:
+		Raw Meat	Сырое мясо
+		Req. Ammo drop	Запросить сброс боеприпасов
+		Resupply	Снабжение
+		Resupply : F	Снабжение: F
+		Resupply : V	Снабжение: V
+	RationsSubMenuMainUI/MeatNameText	Snake	Змея
+		Supplies	Припасы
+	RationsSubMenuMainUI/MeatNameText	Tapir	Тапир
+	RationsSubMenuMainUI/MeatNameText	Tiger	Тигр

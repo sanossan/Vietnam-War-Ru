@@ -1,0 +1,129 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Названия и классы техники
+		Aircraft	Воздушная техника
+		Aircrafts	Авиация
+		Aircrafts:	Авиация:
+		Biplane\nTrainer	Учебный\nбиплан
+		Bus	Автобус
+		Cars:	Автомобили:
+		Fighter	Истребитель
+		Ground Attack	Штурмовик
+		Gunship	Ударный вертолёт
+		IFV	БМП
+		Light Vehicles	Лёгкая техника
+		Light Vehicles:	Лёгкая техника:
+		MBT	Основной танк
+		Minibus	Микроавтобус
+		Mortar\nBarge	Миномётная\nбаржа
+		Pickup T.	Пикап
+		Propeller\nTrainer	Учебный винтовой\nсамолёт
+		Ship Type	Тип судна
+		Sled	Сани
+		Steamer\nGunboat	Паровая\nканонерка
+		Tank	Танк
+		Tanks	Танки
+		Trainer	Учебный
+		Truck	Грузовик
+		Wheelchair	Кресло-коляска
+
+# Авиация и оснащение
+		Air to Air Missiles:	Ракеты «воздух — воздух»:
+		AN/APQ-120 Radar	РЛС AN/APQ-120
+		Anti Air Missile	Зенитная ракета
+		Change Loadout	Изменить вооружение
+		Electronics:	Электроника:
+		Hydra 70mm Rockets	70-мм ракеты Hydra
+		IR Missile: Locked	ИК-ракета: захват цели
+		IR\nFlare	Тепловая\nловушка
+		K-13 Missile: Locked	Ракета К-13: захват цели
+		Loadout Name	Название комплекта
+		Loadout:	Вооружение:
+		M61 Vulcan 20mm	20-мм пушка M61 Vulcan
+		Machine Gun:	Пулемёт:
+		Rockets / Missiles:	Неуправляемые / управляемые ракеты:
+		SA-2\nRadar	РЛС\nС-75
+		Standard	Стандартный
+		Total Payload:	Общая нагрузка:
+
+# Экипаж, показания и управление
+		Altitude:	Высота:
+		B: Board	B: Сесть
+		B:Board	B: Сесть
+		BE READY TO\nTAKE CONTROL!	ПРИГОТОВЬТЕСЬ\nПРИНЯТЬ УПРАВЛЕНИЕ!
+		Board\nPlane	Посадка\nна самолёт
+		Board\nTroops	Посадить\nвойска
+		Brake	Тормоз
+		C:Freelook	C: свободный обзор
+		Copilot	Второй пилот
+		Depth: XXXXm	Глубина: XXXX м
+		Disembark\nSoldiers	Высадить\nбойцов
+		Driver	Водитель
+		E: Enter	E: войти
+		E: Exit	E: выйти
+		E: Pilot	E: за штурвал
+		E:Exit	E: выйти
+		Engine	Двигатель
+		F: DoorGun	F: бортовой пулемёт
+		F:Pilot	F: за штурвал
+		F:Turret	F: в башню
+		Flaps	Закрылки
+		Front\nView	Вид\nспереди
+		Fuel:	Топливо:
+		Fuel: XXX	Топливо: XXX
+		G:Drop Cargo	G: сбросить груз
+		G:Lift Cargo	G: поднять груз
+		Gunner	Стрелок
+		H: Hatch	H: люк
+		H:Hover	H: зависнуть
+		Hatch	Люк
+		Helis Return : B	Вертолётам вернуться: B
+		J: Carry	J: нести
+		J: Drop	J: бросить
+		J:DoorGun	J: бортовой пулемёт
+		L:Land	L: посадка
+		Landing Gear	Шасси
+		Loader	Заряжающий
+		Mount	Занять место
+		N: Deploy	N: развернуть
+		N:Deploy	N: развернуть
+		Passengers	Пассажиры
+		Pickup\nTroops	Забрать\nбойцов
+		Pilot	Лётчик
+		press "G" to inspect boat	G: досмотреть лодку
+		Rudder	Руль направления
+		Space: Brake	Space: тормоз
+		Speed:	Скорость:
+		Throttle	Тяга
+		Throttle: XXX	Тяга: XXX
+		Tow\nBarge	Буксировать\nбаржу
+		U:Bombsight	U: бомбовый прицел
+		U:Engine	U: двигатель
+		V: View	V: вид
+		V:View	V: вид
+		WASD: Control	WASD: управление
+		X: Interior	X: Салон
+		X: Misc.	X: Прочее
+		X: Radiator	X: Радиатор
+		X: Tires	X: Шины
+
+# Запрос, ремонт и заправка
+		Airlift : H	Перевозка по воздуху: H
+		BTR60 : L	БТР-60: L
+		Gunship : J	Ударный вертолёт: J
+		Gunship support : J	Поддержка вертолётов: J
+		Helis Attack : G	Вертолётам атаковать: G
+		Helis Follow : H	Вертолётам следовать: H
+		International Flights:	Международные рейсы:
+		Medevac : K	Медэвакуация: K
+		Mi8 Air support : J	Авиаподдержка Ми-8: J
+		Mi8 Airlift : H	Переброска на Ми-8: H
+		Rearm	Пополнить боезапас
+		Rearm & refuel	Пополнить боезапас и заправиться
+		Refuel	Заправить
+		Repair	Ремонт
+		Req. EVAC	Запросить эвакуацию
+		Request BTR60 : J	Запросить БТР-60: J
+		Request PT76 : B	Запросить ПТ-76: B
+		Request T55 : O	Запросить Т-55: O
+		Request Truck : H	Запросить грузовик: H
+		Truck : K	Грузовик: K

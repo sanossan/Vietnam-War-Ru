@@ -1,0 +1,134 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Строительство и управление базой
+		Bamboo	Бамбук
+		Bamboo\nHut	Бамбуковая\nхижина
+		Base Management	Управление базой
+		Basename	Название базы
+		Build	Строить
+		Build\nShips	Строить\nкорабли
+		Building Type:	Тип сооружения:
+		Camp	Лагерь
+		Change\nBuild	Сменить\nсооружение
+		Commercial	Торговые
+		Connected	Есть соединение
+		Connection:	Связь:
+		Construction Supplies+	Стройматериалы+
+		Destr	Снести
+		Destroy Building!	Снести здание!
+		Dig	Копать
+		Drop\nConstr.\nSupplies	Выложить\nстройматериалы
+		Electricity	Электричество
+		Electricity:	Электричество:
+		Enter\nTunnel	Войти в\nтоннель
+		Exit\nTunnel	Выйти из\nтоннеля
+		Fortify	Укрепить позицию
+		Fortify\nVillage	Укрепить\nдеревню
+		Housing:	Жильё:
+		Industrial	Промышленные
+		Large\nBuilding	Большое\nздание
+		Level	Выровнять
+		Medium\nHouse	Средний\nдом
+		Not Connected!	Нет связи!
+		Outpost	Пост
+		Place	Разместить
+		Power:	Мощность:
+		Production	Производство
+		Production:	Производство:
+		Retrieve Supply Point	Забрать пункт снабжения
+		Small\nHouse	Малый\nдом
+		Storage	Склад
+		Structure: 100	Прочность: 100
+		Supply\nPoint	Пункт\nснабжения
+		Traditional	Традиционные
+		Tunnel	Тоннель
+
+# Сооружения и укрепления
+		AFVN\nStation	Радиостанция\nAFVN
+		Air\nStrip	Взлётная\nполоса
+		Airforce\nBarracks	Казармы\nВВС
+		Airstrip	Взлётная полоса
+		Antenna	Антенна
+		Armory	Оружейная
+		Army Tent	Армейская палатка
+		Army\nCheck\nPoint	Армейский\nКПП
+		Artillery\nBarracks	Казармы\nартиллеристов
+		Barbed Wire	Колючая проволока
+		Barbed\nWire	Колючая\nпроволока
+		Barbed\nWire X4	Колючая\nпроволока ×4
+		Barbed\nWire\nFence	Забор\nиз колючей\nпроволоки
+		Barracks	Казармы
+		Barracks\nBig	Большие\nказармы
+		Barracks\nMedium	Средние\nказармы
+		Barracks\nSmall	Малые\nказармы
+		Base Command\n(new base)	Командный пункт\n(новая база)
+		Bench	Скамья
+		Big Field\nHospital	Большой полевой\nгоспиталь
+		Big\nTower	Большая\nвышка
+		Bonfire	Костёр
+		Brick\nWall	Кирпичная\nстена
+		Bunker	Бункер
+		Bunker\nBig	Большой\nбункер
+		Bunker\nCommand	Командный\nбункер
+		Bunker\nCovered	Крытый\nбункер
+		Bunker\nMedium	Средний\nбункер
+		Bunker\nSmall	Малый\nбункер
+		Camp\nFire	Костёр
+		Castle\nCommand	Командный пункт\nв крепости
+		Chapel	Часовня
+		Chapel\nTent	Походная\nчасовня
+		Checkpoint	КПП
+		Command Post	Командный пункт
+		Comms\nBunker	Бункер\nсвязи
+		Concrete\nBarrier	Бетонное\nзаграждение
+		Concrete\nBunker	Бетонный\nбункер
+		Conrete\nAT Bunker	Бетонный\nпротивотанковый бункер
+		Control\nTower	Диспетчерская\nвышка
+		Dog\nHouse	Собачья\nбудка
+		Dragon\nTeeth	Противотанковые\nнадолбы
+		Electro.\nRepair	Ремонт\nэлектроники
+		Field Hospital	Полевой госпиталь
+		Field\nHospital	Полевой\nгоспиталь
+		Field\nKitchen	Полевая\nкухня
+		Floating\nDock	Плавучий\nпричал
+		FSB\nCommand	Командный пункт\nбазы огневой поддержки
+		Fuel\nDepot	Склад\nтоплива
+		Guard Tower	Сторожевая вышка
+		Guard\nTower	Сторожевая\nвышка
+		Hedgehog	Противотанковый ёж
+		Helipad	Вертолётная площадка
+		Huge\nAntenna	Большая\nантенна
+		Infantry\nBarracks	Казармы\nпехоты
+		Large\nBarracks	Большие\nказармы
+		Latrine	Уборная
+		Leave\nBunker	Покинуть\nбункер
+		Medium\nTower	Средняя\nвышка
+		Mess\nHall	Полевая\nстоловая
+		MG\nNest	Пулемётное\nгнездо
+		Morgue	Морг
+		Munitions\nStorage	Склад\nбоеприпасов
+		Munitions\nWorkshop	Мастерская\nбоеприпасов
+		Obstacle\nCourse	Полоса\nпрепятствий
+		Outpost\nCommand	Командный пункт\nзаставы
+		Perimeter Defenses	Укрепления периметра
+		Repair Pad	Ремонтная площадка
+		Repair\nPad	Ремонтная\nплощадка
+		Resupply\n&\nRepair	Снабжение\nи\nремонт
+		Sandbag\nBlock	Блок из\nмешков
+		Sandbag\nCastle	Укрепление\nиз мешков
+		Sandbag\nCircle	Кольцо из\nмешков
+		Sandbag\nLine	Вал из\nмешков
+		Sandbags	Мешки с песком
+		Shooting\nRange	Учебное\nстрельбище
+		Shower	Душ
+		Small\nTower	Малая\nвышка
+		Supply Point	Пункт снабжения
+		Supply\nDump	Склад\nприпасов
+		Tank\nBarracks	Казармы\nтанкистов
+		Tent	Палатка
+		Trench	Траншея
+		Trenches	Траншеи
+		Water\nPump	Водяной\nнасос
+		Water\nReservoir	Водохранилище
+		Water\nTank	Бак\nдля воды
+		Water\nTower	Водонапорная\nбашня
+		Water\nWell	Колодец

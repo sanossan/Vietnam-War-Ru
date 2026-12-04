@@ -82,6 +82,18 @@ internal sealed class Catalog
             || lines.TryGetValue(("", "", text), out translation))
             return translation;
 
+        if (objectName is "WeaponToPickupText" or "WeaponToDropText" &&
+            TranslateWeaponSupply(text) is { } weaponSupply)
+            return weaponSupply;
+
+        const string requiredRank = "Req. Rank ";
+        if (objectName == "RequiredRankText" && text.StartsWith(requiredRank, StringComparison.Ordinal) &&
+            lines.TryGetValue(("", objectName, requiredRank.TrimEnd()), out var rankCaption))
+        {
+            string rank = text[requiredRank.Length..];
+            return string.Format(rankCaption, lines.GetValueOrDefault(("", "CommanderNameText", rank), rank));
+        }
+
         const string tipPrefix = "Tip: ";
         if (text.StartsWith(tipPrefix, StringComparison.Ordinal) &&
             lines.TryGetValue(("", "", text[tipPrefix.Length..]), out translation))
@@ -110,6 +122,8 @@ internal sealed class Catalog
     }
 
     private static readonly Regex InventoryValue = new(@"^(\s*)(.*?)(\s+[\d.,]+ lb)$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+    private static readonly Regex WeaponPrice = new(@"^(.+?)\s*for\s+(\d+)\$$",
         RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
     private static readonly Regex EquipmentWeight = new(@"^(.*?)(,\s+[\d.,]+)Lb$",
         RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
@@ -141,6 +155,33 @@ internal sealed class Catalog
     private bool TryEquipmentName(string item, out string? translation) =>
         lines.TryGetValue(("", CharacterEquipment, item), out translation) ||
         lines.TryGetValue(("", "", item), out translation);
+
+    private string? TranslateWeaponSupply(string text)
+    {
+        int separator = text.IndexOf(' ');
+        if (separator <= 0)
+            return null;
+
+        string verb = text[..separator].ToLowerInvariant();
+        if (!lines.TryGetValue(("", "WeaponSupplyUI/Action", verb), out var action))
+            return null;
+
+        string item = text[(separator + 1)..].Trim();
+        if (verb is "buy" or "sell")
+        {
+            // The game can concatenate the model and "for" without a space.
+            var price = WeaponPrice.Match(item);
+            if (!price.Success)
+                return null;
+
+            item = price.Groups[1].Value;
+            TryEquipmentName(item, out var itemName);
+            return string.Format(action, itemName ?? item, price.Groups[2].Value);
+        }
+
+        TryEquipmentName(item, out var name);
+        return string.Format(action, name ?? item);
+    }
 
     private string? TranslateFields(string source, string objectName)
     {

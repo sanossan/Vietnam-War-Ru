@@ -1,0 +1,205 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Стороны, рода войск и части
+		Air America\nPilot	Лётчик\nAir America
+		Air Force	ВВС
+		Air Force\nPilot	Лётчик\nВВС
+		Airforce	ВВС
+		Armored\nCavalry	Бронекавалерия
+		Army	Сухопутные войска
+	GeneralInfo/MainText	Army Pilot	Армейская авиация
+		Army:	Армия:
+		Army\nGunship Pilot	Лётчик ударного\nвертолёта армии
+		MACV-SOG:\n(confidential)\n\n5th Special Forces Group:\n(confidential)\n\nNavy Seal Team 2:\n(confidential)	MACV-SOG:\n(секретно)\n\n5-я группа спецназа:\n(секретно)\n\n2-й отряд SEAL:\n(секретно)
+		Marine Corps	Морская пехота
+	GeneralInfo/MainText	Marine Corps Pilot	Авиация морской пехоты
+		Marine Corps\nGunship Pilot	Лётчик ударного\nвертолёта морпехов
+		Marines	Морпехи
+		Military	Военные
+	GeneralInfo/MainText	Mobile Rivirine Force	Речная флотилия
+StartMenu		N.V.A.	ВНА
+StartMenu		N.V.A.F.	ВВС ДРВ
+		Naval	Морские
+		Navy	ВМС
+	GeneralInfo/MainText	Navy Pilot	Авиация ВМС
+		Navy\nPilot	Лётчик\nВМС
+		NVA	ВНА
+	GeneralInfo/MainText	NVAF	ВВС Северного Вьетнама
+		Pathet Lao	Патет Лао
+		Riverine\nForce	Речная\nфлотилия
+		Special Forces	Спецназ
+		Squad	Отделение
+		US	США
+		USA	США
+		USA:	США:
+		VC	ВК
+		VC/NVA	ВК/ВНА
+		Viet Cong	Вьетконг
+		Vietcong	Вьетконг
+
+# Звания и должности
+		Brigadier General,	Бригадный генерал,
+		Captain	Капитан
+		Cmdr.	Командир
+		Colonel	Полковник
+		Combat Engineer	Военный инженер
+		Corporal	Капрал
+	CommanderNameText	Corporal	Капрал
+	CommanderNameText	First Sergeant	Первый сержант
+		General Officer	Генерал
+		General,	Генерал,
+		Grenadier	Гранатомётчик
+		Lieutenant	Лейтенант
+		Machine Gunner	Пулемётчик
+		Major	Майор
+	CommanderNameText	Master Sergeant	Мастер-сержант
+		Medic	Санитар
+		Military Advisor	Военный советник
+		Military Police	Военная полиция
+		Private	Рядовой
+	CommanderNameText	Private	Рядовой
+		Private First Class	Рядовой первого класса
+	CommanderNameText	Private First Class	Рядовой первого класса
+		Radioman	Радист
+		Rifleman	Стрелок
+		Sapper	Сапёр
+		Sergeant	Сержант
+	CommanderNameText	Sergeant	Сержант
+	CommanderNameText	Sergeant First Class	Сержант первого класса
+	CommanderNameText	Sergeant Major	Сержант-майор
+		Specialist	Специалист
+	CommanderNameText	Specialist	Специалист
+		Squad Leader	Командир отделения
+	CommanderNameText	Staff Sergeant	Штаб-сержант
+
+# Базы и места службы
+	GeneralInfo/MainText	A Shau SF	Ашау (спецназ)
+		Air Base	Авиабаза
+	GeneralInfo/MainText	Air Base	Авиабаза
+		Army Base	Военная база
+		ARVN Base	База АРВ
+	GeneralInfo/MainText	BA701 Firebase E	БОП BA701 (восток)
+	GeneralInfo/MainText	BA701 Firebase S	БОП BA701 (юг)
+	GeneralInfo/MainText	BA709 Firebase	БОП BA709
+		Base Camp	Базовый лагерь
+	GeneralInfo/MainText	Base Camp	База
+	GeneralInfo/MainText	Bearcat Base Camp	База Бэркэт
+	GeneralInfo/MainText	BearCat Basecamp	База Бэркэт
+		Blackhorse Base Camp	База Блэкхорс
+	GeneralInfo/MainText	Blackhorse Base Camp	База Блэкхорс
+	GeneralInfo/MainText	Cam Ranh Base Camp	База Камрань
+	GeneralInfo/MainText	Cam Ranh Port Facility	Порт Камрань
+	GeneralInfo/MainText	Chu Lai Base Camp	База Чулай
+		Command Outpost	Командный пост
+	GeneralInfo/MainText	Con Thien Combat Base	Боевая база Контхиен
+	GeneralInfo/MainText	Con Tien Combat Base A4	Боевая база Контхиен A4
+	GeneralInfo/MainText	Cu Chi Base Camp	База Кути
+	GeneralInfo/MainText	Danang Base Camp	База Дананг
+	GeneralInfo/MainText	Danang Basecamp	База Дананг
+	GeneralInfo/MainText	Dong Hoi Air Base	Авиабаза Донгхой
+	GeneralInfo/MainText	Dong Tam Base Camp	База Донгтам
+	GeneralInfo/MainText	Dong Tam Naval Base	Военно-морская база Донгтам
+	GeneralInfo/MainText	Fire Base	База огневой поддержки
+		Fire Support Base	База огневой поддержки
+	GeneralInfo/MainText	Firebase A2	БОП A2
+		FOB	Передовая база
+		FSB	База огневой поддержки
+	GeneralInfo/MainText	FSB A6	БОП A6
+	GeneralInfo/MainText	FSB Alpine	БОП Алпайн
+	GeneralInfo/MainText	FSB Andrea	БОП Андреа
+	GeneralInfo/MainText	FSB Anette	БОП Анетт
+	GeneralInfo/MainText	FSB Arrow	БОП Эрроу
+	GeneralInfo/MainText	FSB Arsenal	БОП Арсенал
+	GeneralInfo/MainText	FSB Bastogne	БОП Бастонь
+	GeneralInfo/MainText	FSB Carolyn	БОП Кэролин
+	GeneralInfo/MainText	FSB Coral	БОП Корал
+	GeneralInfo/MainText	FSB Danger	БОП Дейнджер
+	GeneralInfo/MainText	FSB Dragon	БОП Дрэгон
+	GeneralInfo/MainText	FSB Eagles Nest	БОП Иглс-Нест
+	GeneralInfo/MainText	FSB EaglesNest	БОП Иглс-Нест
+	GeneralInfo/MainText	FSB Falcon	БОП Фэлкон
+	GeneralInfo/MainText	FSB First	БОП Фёрст
+	GeneralInfo/MainText	FSB Gladiator	БОП Гладиатор
+	GeneralInfo/MainText	FSB Gypsy	БОП Джипси
+	GeneralInfo/MainText	FSB Hai Van	БОП Хайван
+	GeneralInfo/MainText	FSB Holloway	БОП Холлоуэй
+	GeneralInfo/MainText	FSB Horsehoe Bend	БОП Хорсшу-Бенд
+	GeneralInfo/MainText	FSB Kazie	БОП Кейзи
+	GeneralInfo/MainText	FSB Langley	БОП Лэнгли
+	GeneralInfo/MainText	FSB Mary Ann	БОП Мэри-Энн
+	GeneralInfo/MainText	FSB Muir	БОП Мьюир
+	GeneralInfo/MainText	FSB Pershing	БОП Першинг
+	GeneralInfo/MainText	FSB Polei Krong	БОП Полейкронг
+	GeneralInfo/MainText	FSB Ripcord	БОП Рипкорд
+	GeneralInfo/MainText	FSB Sarge	БОП Сардж
+	GeneralInfo/MainText	FSB Song Ong Doc	БОП Шонгонгдок
+	GeneralInfo/MainText	FSB Spear	БОП Спир
+	GeneralInfo/MainText	FSB Tango	БОП Танго
+	GeneralInfo/MainText	FSB The Rockpile	БОП Рокпайл
+	GeneralInfo/MainText	FSB Thor	БОП Тор
+	GeneralInfo/MainText	FSB Thunder III	БОП Тандер III
+	GeneralInfo/MainText	FSB Wood	БОП Вуд
+	GeneralInfo/MainText	Ganh Hao Naval Base	Военно-морская база Ганьхао
+	GeneralInfo/MainText	Haiphong Air Base	Авиабаза Хайфон
+		II Corps H.Q.:	Штаб II корпуса:
+	GeneralInfo/MainText	Khe Sanh Combat Base	Боевая база Кхешань
+		Naval Base	Военно-морская база
+	GeneralInfo/MainText	Naval Base	Военно-морская база
+	GeneralInfo/MainText	Nha Trang Base Camp	База Нячанг
+	GeneralInfo/MainText	Phan Rang Base Camp	База Фанранг
+	GeneralInfo/MainText	Phong Luc Combat Base	Боевая база Фонглук
+	GeneralInfo/MainText	Phu Bai Combat Base	Боевая база Фубай
+	GeneralInfo/MainText	Phu Cat Base Camp	База Фукат
+	GeneralInfo/MainText	Phu Loc Combat Base	Боевая база Фулок
+	GeneralInfo/MainText	Phú Bài Combat Base	Боевая база Фубай
+	GeneralInfo/MainText	Pleiku Base Camp	База Плейку
+	GeneralInfo/MainText	Port Facility Cam Ranh	Порт Камрань
+	GeneralInfo/MainText	Quang Tri Combat Base	Боевая база Куангчи
+	GeneralInfo/MainText	Rach Soi Naval Base	Военно-морская база Ратьшой
+		SF Camp	Лагерь спецназа
+	GeneralInfo/MainText	Solid Anchor Naval Base	Военно-морская база «Солид Энкор»
+	GeneralInfo/MainText	Solid Anker Naval Base	Военно-морская база «Солид Энкор»
+	GeneralInfo/MainText	Tan My Naval Base	Военно-морская база Танми
+	GeneralInfo/MainText	Tan Son Nhut Basecamp	База Таншоннят
+	GeneralInfo/MainText	Tay Ninh Combat Base	Боевая база Тэйнинь
+	GeneralInfo/MainText	Tho Xuan Air Base	Авиабаза Тхосуан
+	GeneralInfo/MainText	Tien Sha Naval Base	Военно-морская база Тьенша
+	GeneralInfo/MainText	Tuy Hoa Base Camp	База Туихоа
+	GeneralInfo/MainText	Vinh Air Base	Авиабаза Винь
+	GeneralInfo/MainText	Vinh Long Naval Base	Военно-морская база Виньлонг
+	GeneralInfo/MainText	Vung Tau Naval Base	Военно-морская база Вунгтау
+
+# Выбор базы
+StartMenu	DeploymentBaseDisplayText	A Shau SF	Ашау (спецназ)
+StartMenu	DeploymentBaseDisplayText	Bearcat	Бэркэт
+StartMenu	DeploymentBaseDisplayText	BinhThuy	Биньтхюи
+StartMenu	DeploymentBaseDisplayText	Blackhorse	Блэкхорс
+StartMenu	DeploymentBaseDisplayText	Cam Ranh	Камрань
+StartMenu	DeploymentBaseDisplayText	Chu Lai	Чулай
+StartMenu	DeploymentBaseDisplayText	Con Tien	Контхьен
+StartMenu	DeploymentBaseDisplayText	Cu Chi	Кути
+StartMenu	DeploymentBaseDisplayText	Danang	Дананг
+StartMenu	DeploymentBaseDisplayText	Dong Tam	Донгтам
+StartMenu	DeploymentBaseDisplayText	Firebase A2	База A2
+StartMenu	DeploymentBaseDisplayText	FSB Bastogne	Бастонь
+StartMenu	DeploymentBaseDisplayText	FSB EaglesNest	Иглс-Нест
+StartMenu	DeploymentBaseDisplayText	FSB Gladiator	Гладиатор
+StartMenu	DeploymentBaseDisplayText	FSB Ripcord	Рипкорд
+StartMenu	DeploymentBaseDisplayText	FSB Thor	Тор
+StartMenu	DeploymentBaseDisplayText	Khe Sanh	Кхешань
+StartMenu	DeploymentBaseDisplayText	Nha Trang	Нячанг
+StartMenu	DeploymentBaseDisplayText	Phan Rang	Фанранг
+StartMenu	DeploymentBaseDisplayText	Phu Bai	Фубай
+StartMenu	DeploymentBaseDisplayText	Phu Cat	Фукат
+StartMenu	DeploymentBaseDisplayText	Pleiku	Плейку
+StartMenu	DeploymentBaseDisplayText	Quang Ngai	Куангнгай
+StartMenu	DeploymentBaseDisplayText	Quang Tri	Куангчи
+StartMenu	DeploymentBaseDisplayText	Saigon	Сайгон
+StartMenu	DeploymentBaseDisplayText	Tay Ninh	Тэйнинь
+
+# Описания дислокации частей
+		Mobile Riverine Force, deployment, South Vietnam:	Речная флотилия в Южном Вьетнаме:
+		South East Region, 11th Armored Cav. Reg. III Corps:\nBlackhorse Basecamp, Phuoc Tuy Province.\nCentral Highlands Region, II Corps:\nPleiku Basecamp, Pleiku Province.\nD.M.Z. Region, I Corps:	Юго-восток, 11-й бронекавалерийский полк, III корпус:\nбаза Блэкхорс, провинция Фыоктуй.\nЦентральное нагорье, II корпус:\nбаза Плейку, провинция Плейку.\nРайон демилитаризованной зоны, I корпус:
+		Special Forces deployment, South Vietnam, Laos.:	Подразделения спецназа в Южном Вьетнаме и Лаосе:
+		U.S. Army, Armored Cav. M113ACAV deployment, South Vietnam:	Армия США. Бронекавалерийские части на M113 ACAV в Южном Вьетнаме:
+		U.S. Army, Infantry deployment, South Vietnam:	Армия США. Пехотные части в Южном Вьетнаме:
+		U.S. Marine Corps, deployment, South Vietnam:	Корпус морской пехоты США в Южном Вьетнаме:

@@ -1,85 +1,30 @@
 ﻿# Сцена	Объект	Оригинал	Перевод
 # Меню целей и сводки по провинции (Tab).
-	CommanderText	Commander:	Командир:
-	CommanderNameText	unknown	Неизвестно
 	CommanderNameText	(you)	(вы)
-	CommanderNameText	Private	Рядовой
-	CommanderNameText	Private First Class	Рядовой первого класса
-	CommanderNameText	Specialist	Специалист
-	CommanderNameText	Corporal	Капрал
-	CommanderNameText	Sergeant	Сержант
-	CommanderNameText	Staff Sergeant	Штаб-сержант
-	CommanderNameText	Sergeant First Class	Сержант первого класса
-	CommanderNameText	Master Sergeant	Мастер-сержант
-	CommanderNameText	First Sergeant	Первый сержант
-	CommanderNameText	Sergeant Major	Сержант-майор
-	StatsHeaderText	Confirmed kills:	Подтверждённые потери:
-	VCKilledText	VC:	Вьетконг:
-	NVAKilledText	NVA:	ВНА:
-	VehiclesText	Vehicles:	Техника:
+	EnemyStrengthControlledText	Average	Средние
 	CiviliansKilledText	Civilians:	Мирные жители:
-	USSoldiersKIAText	US Soldiers K.I.A.:	Погибшие бойцы США:
-	USSoldiersMIAText	US Soldiers M.I.A.:	Бойцы США, пропавшие без вести:
+	CommanderText	Commander:	Командир:
+	StatsHeaderText	Confirmed kills:	Подтверждённые потери:
+	EnemyStrengthControlledText	Massive	Мощные
+	GlobalSuppliesUSText	Nationwide Supplies U.S.:	Припасы США по стране:
+	GlobalEnemySuppliesText	Nationwide Supplies V.C.:	Припасы ВК по стране:
+		Not in S. Vietnam	Вы вне Южного Вьетнама
+	NVAKilledText	NVA:	ВНА:
+		Province Objectives Completed!	Цели в провинции выполнены!
+	LocalSuppliesUSText	Province Supplies U.S.:	Припасы США в провинции:
+	EstEnemySuppliesText	Province Supplies V.C.:	Припасы ВК в провинции:
+	Reinforcements	Reinforcements:	Подкрепление:
+	EnemyStrengthControlledText	Strong	Сильные
+	CommanderNameText	unknown	Неизвестно
 	USPilotsKIAText	US Airmen K.I.A.:	Погибшие лётчики США:
 	USPilotsMIAText	US Airmen M.I.A.:	Лётчики США, пропавшие без вести:
-	Reinforcements	Reinforcements:	Подкрепление:
 	USBasesInProvinceText	US Bases:	Базы США:
-	VillagesControlledText	Villages Controlled:	Деревни под контролем:
+	USSoldiersKIAText	US Soldiers K.I.A.:	Погибшие бойцы США:
+	USSoldiersMIAText	US Soldiers M.I.A.:	Бойцы США, пропавшие без вести:
 	EstEnemyStrengthText	V.C./N.V.A. strength:	Силы ВК и ВНА:
-	EnemyStrengthControlledText	Very Weak	Очень слабые
-	EnemyStrengthControlledText	Weak	Слабые
-	EnemyStrengthControlledText	Average	Средние
-	EnemyStrengthControlledText	Strong	Сильные
+	VCKilledText	VC:	Вьетконг:
+	VehiclesText	Vehicles:	Техника:
 	EnemyStrengthControlledText	Very Strong	Очень сильные
-	EnemyStrengthControlledText	Massive	Мощные
-	EstEnemySuppliesText	Province Supplies V.C.:	Припасы ВК в провинции:
-	GlobalEnemySuppliesText	Nationwide Supplies V.C.:	Припасы ВК по стране:
-	LocalSuppliesUSText	Province Supplies U.S.:	Припасы США в провинции:
-	GlobalSuppliesUSText	Nationwide Supplies U.S.:	Припасы США по стране:
-		Not in S. Vietnam	Вы вне Южного Вьетнама
-		Province Objectives Completed!	Цели в провинции выполнены!
-# Названия из списка провинций игры.
-	ProvinceNameHeaderText	Quang Tri Province	Провинция Куангчи
-	ProvinceNameHeaderText	Thua Thien Province	Провинция Тхыатхьен
-	ProvinceNameHeaderText	Quang Nam Province	Провинция Куангнам
-	ProvinceNameHeaderText	Quang Tin Province	Провинция Куангтин
-	ProvinceNameHeaderText	Quang Ngai Province	Провинция Куангнгай
-	ProvinceNameHeaderText	Kontum Province	Провинция Контум
-	ProvinceNameHeaderText	Binh Dinh Province	Провинция Биньдинь
-	ProvinceNameHeaderText	Pleiku Province	Провинция Плейку
-	ProvinceNameHeaderText	Phu Bon Province	Провинция Фубон
-	ProvinceNameHeaderText	Phu Yen Province	Провинция Фуйен
-	ProvinceNameHeaderText	Darlac Province	Провинция Дарлак
-	ProvinceNameHeaderText	Khanh Hoa Province	Провинция Кханьхоа
-	ProvinceNameHeaderText	Quang Duc Province	Провинция Куангдык
-	ProvinceNameHeaderText	Tuyen Duc Province	Провинция Туендык
-	ProvinceNameHeaderText	Phuoc Long Province	Провинция Фыоклонг
-	ProvinceNameHeaderText	Ninh Thuan Province	Провинция Ниньтхуан
-	ProvinceNameHeaderText	Binh Long Province	Провинция Биньлонг
-	ProvinceNameHeaderText	Lam Dong Province	Провинция Ламдонг
-	ProvinceNameHeaderText	Tay Ninh Province	Провинция Тэйнинь
-	ProvinceNameHeaderText	Long Khanh Province	Провинция Лонгкхань
-	ProvinceNameHeaderText	Binh Thuan Province	Провинция Биньтхуан
-	ProvinceNameHeaderText	Binh Duong Province	Провинция Биньзыонг
-	ProvinceNameHeaderText	Binh Tuy Province	Провинция Биньтуй
-	ProvinceNameHeaderText	Bien Hoa Province	Провинция Бьенхоа
-	ProvinceNameHeaderText	Hau Nghia Province	Провинция Хаунгиа
-	ProvinceNameHeaderText	Kien Tuong Province	Провинция Киентыонг
-	ProvinceNameHeaderText	Kien Phong Province	Провинция Киенфонг
-	ProvinceNameHeaderText	Chau Doc Province	Провинция Тяудок
-	ProvinceNameHeaderText	Gia Dinh Province	Провинция Зядинь
-	ProvinceNameHeaderText	Long An Province	Провинция Лонган
-	ProvinceNameHeaderText	Phuoc Tuy Province	Провинция Фыоктуй
-	ProvinceNameHeaderText	Dinh Tuong Province	Провинция Диньтыонг
-	ProvinceNameHeaderText	An Giang Province	Провинция Анзянг
-	ProvinceNameHeaderText	Kien Giang Province	Провинция Киензянг
-	ProvinceNameHeaderText	Go Cong Province	Провинция Гоконг
-	ProvinceNameHeaderText	Sa Dec Province	Провинция Шадек
-	ProvinceNameHeaderText	Kien Hoa Province	Провинция Киенхоа
-	ProvinceNameHeaderText	Vinh Long Province	Провинция Виньлонг
-	ProvinceNameHeaderText	Phong Dinh Province	Провинция Фонгдинь
-	ProvinceNameHeaderText	Vinh Binh Province	Провинция Виньбинь
-	ProvinceNameHeaderText	Chuong Thien Province	Провинция Тьыонгтхьен
-	ProvinceNameHeaderText	Ba Xuyen Province	Провинция Басюен
-	ProvinceNameHeaderText	Bac Lieu Province	Провинция Бакльеу
-	ProvinceNameHeaderText	An Xuyen Province	Провинция Ансюен
+	EnemyStrengthControlledText	Very Weak	Очень слабые
+	VillagesControlledText	Villages Controlled:	Деревни под контролем:
+	EnemyStrengthControlledText	Weak	Слабые

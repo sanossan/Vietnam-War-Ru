@@ -1,322 +1,254 @@
 ﻿# Сцена	Объект	Оригинал	Перевод
 # Перенос строки обозначается \n.
-		Sandbox	Песочница
-		Economy:	Экономика:
-		MACV-SOG:\n(confidential)\n\n5th Special Forces Group:\n(confidential)\n\nNavy Seal Team 2:\n(confidential)	MACV-SOG:\n(секретно)\n\n5-я группа спецназа:\n(секретно)\n\n2-й отряд SEAL:\n(секретно)
-		General	Общие
-		Flight Sensitivity:	Чувствительность в полёте:
-		Normal	Обычные
-		Stats	Статистика
-		Graphics	Графика
-		Tree Fire Dmg :	Деревья горят:
-		Region Name	Название региона
-		Load Game	Загрузить игру
-		New Game	Новая игра
-		Continue	Продолжить
-		Main Menu	Главное меню
-		Back to Main Menu	В главное меню
-		Back to Game	Вернуться в игру
-		Resume	Продолжить
-		Options	Настройки
-		Draft Dodger	Уклонист
-		Loading...	Загрузка…
-		Air Force\nPilot	Лётчик\nВВС
-		400% max	до 400%
-		Full Screen:	Полноэкранный режим:
-		Air Force	ВВС
-		Airforce	ВВС
-		Corps	Род войск
-		Air America\nPilot	Лётчик\nAir America
-		Coming Soon...	Скоро…
-		Empty Save Slot	Пустая ячейка
-		Info	Сведения
-		Time played: XXX:XX:XX	Время в игре: XXX:XX:XX
-		Marine Corps	Морская пехота
-		Special Forces	Спецназ
-		Day / Night cycle:	Длительность суток:
-		Beta	Бета
-		Navy	ВМС
-		Warning: High Unit count may cause lag or crash!	Внимание! Большое число бойцов может вызвать зависания и сбои.
-		Civilian	Гражданский
-		Confirm	Подтвердить
-		Soldiers:	Солдаты:
-		U.S. Army, Armored Cav. M113ACAV deployment, South Vietnam:	Армия США. Бронекавалерийские части на M113 ACAV в Южном Вьетнаме:
-		Quit	Выйти
-		Exit	Выход
-		Army	Сухопутные войска
-		Go to the front	На фронт
-		Friendly Kills:  XXXX	Убито своих: XXXX
-		Bright	Светло
-		Dark	Темно
-		South East Region, 11th Armored Cav. Reg. III Corps:\nBlackhorse Basecamp, Phuoc Tuy Province.\nCentral Highlands Region, II Corps:\nPleiku Basecamp, Pleiku Province.\nD.M.Z. Region, I Corps:	Юго-восток, 11-й бронекавалерийский полк, III корпус:\nбаза Блэкхорс, провинция Фыоктуй.\nЦентральное нагорье, II корпус:\nбаза Плейку, провинция Плейку.\nРайон демилитаризованной зоны, I корпус:
-		Yes	Да
-		No	Нет
-		Special Forces deployment, South Vietnam, Laos.:	Подразделения спецназа в Южном Вьетнаме и Лаосе:
-		On	Вкл.
-		Off	Выкл.
-		off	Выкл.
-		Army\nGunship Pilot	Лётчик ударного\nвертолёта армии
-		Frame Rate:	Частота кадров:
-		Riverine\nForce	Речная\nфлотилия
-		CRATERS, FIRE & SCORCH SETTINGS ARE CURRENTLY EXPERIMENTAL !\nMAY CAUSE LAG SPIKES & CRASHES!!	Воронки, пожары и выжженная земля — тестовые эффекты.\nВозможны зависания и сбои.
-		Shooting\nRange\nNVA	Стрельбище\nВНА
-		Terrain Craters:	Воронки на местности:
-		Airplanes:	Самолёты:
-		Marines	Морпехи
-		Max Units US:	Лимит сил США:
-		< Back	< Назад
-		Back	Назад
-		Start Career	Начать карьеру
-		Rice Farmer	Рисовод
-		Artillery:	Артиллерия:
-		Morning	Утро
-		Day	День
-		Evening	Вечер
-		Night	Ночь
-		View Distance:	Дальность прорисовки:
-		Run in background	Работа в фоне:
-		Animals :	Животные:
-		Requires MIN 32GB RAM!!!	От 32 ГБ ОЗУ!
-		U.S. Army, Infantry deployment, South Vietnam:	Армия США. Пехотные части в Южном Вьетнаме:
-		Tanks:	Танки:
-		Trees:	Деревья:
-		Mode:	Режим:
-		Resolution:	Разрешение:
-		Water:	Вода:
-		Lighting:	Освещение:
-		Delete All\nSave Games!	Удалить все\nсохранения!
-		Thank you for playing my game. I'm a solo developer from Denmark.\n\nFeedback and support is greatly appreciated.	Спасибо, что играете! Я разработчик из Дании и делаю эту игру в одиночку.\n\nБуду рад вашим отзывам и поддержке.
-		Finland	Финляндия
-		Vietnam, 1966.	Вьетнам, 1966 год.
-		Vehicles:	Техника:
-		Note: Higher FOV decreases performance	Широкий угол обзора снижает производительность.
-		Start Sector:	Начальный сектор:
-		Kills:  XXXX	Убито: XXXX
-		Water	Вода
-		Apply	Применить
-		Year:	Год:
-		Hospital admissions:  XXXX	Попаданий в госпиталь: XXXX
-		FOV:	Угол обзора:
-		Military:	Вооружённые силы:
-		HARDCORE MODE (BETA):\nINSTEAD OF GOING TO FIELD HOSPITAL,\nIT IS GAME OVER AND BACK TO START MENU!! NO SAVE LOAD	ХАРДКОРНЫЙ РЕЖИМ (БЕТА)\nПри гибели игра заканчивается и открывается главное меню.\nЗагрузить сохранение нельзя.
-		Scorched Ground :	Выжженная земля:
-		[BETA TEST INFO]	[О БЕТА-ТЕСТЕ]
-StartMenu	BetaPasswordText	Password: fixitnowthor	Пароль: fixitnowthor
-		Tip:	Совет:
-		Gun Range	Стрельбище
-		Few	Мало
-		Many	Много
-		None	Нет
-		No animals	Без животных
-		Settings	Настройки
-		Faction	Сторона
-		by Thorium Game Lab	Игра Thorium Game Lab
-		US Saved Game	Сохранение США
-		Rank: 0 Xp: 0 VP: 0	Звание: 0  Опыт: 0  ОП: 0
-		Game Mode:	Режим игры:
-		Armored\nCavalry	Бронекавалерия
-		Non stop music:	Непрерывная музыка:
-		Academy	Академия
-		Sens. Flying:	Чувств. в полёте:
-		Radio Chat:	Радиопереговоры:
-		Existing USA saved game will be lost!\n\nProceed?	Существующее сохранение за США будет потеряно.\n\nПродолжить?
-		Game Guide:	Справочник:
-		12 minutes	12 мин.
-		Vietcong	Вьетконг
-		Viet Cong	Вьетконг
-		Start time of day:	Начальное время суток:
-		Sector 3	Сектор 3
-		Pathet Lao	Патет Лао
-		Month:	Месяц:
-		VC Saved Game	Сохранение Вьетконга
-		Quality Level:	Качество графики:
-		Pre-Load Regions:	Предзагрузка регионов:
-		Auto-Save :	Автосохранение:
-		Monitor:	Монитор:
-		Inv Inf Y Axis:	Инверсия оси Y (пехота):
-		Special\nForces	Спецназ
-		Existing VC saved game will be lost!\n\nProceed?	Существующее сохранение за Вьетконг будет потеряно.\n\nПродолжить?
-		Audio	Звук
-		Start Base:	Начальная база:
-		Music Broadcast:	Музыка по радио:
-		Farming:	Земледелие:
-		Navy\nPilot	Лётчик\nВМС
-		Music Volume:	Громкость музыки:
-		Mission marker:	Метка задания:
-		Overwrites FPS limiter	Имеет приоритет над ограничением кадров
-		Difficulty:	Сложность:
-		Guidebook	Справочник
-		Random	Случайно
-		Land Vehicles:	Наземная техника:
-		Population:	Население:
-		Select Branch	Выберите род войск
-		Max Units VC/NVA:	Лимит сил ВК/ВНА:
-		Existing USA Career will be lost!\n\nProceed?	Текущая карьера за США будет потеряна.\n\nПродолжить?
+# Главное меню и общие подписи
 		( work in progress )	(в разработке)
 		(Work in progress)	(в разработке)
-		Map only	Только на карте
-		Private	Рядовой
-		Graphics:	Графика:
-		Marine Corps\nGunship Pilot	Лётчик ударного\nвертолёта морпехов
-		Rank(Debug):	Звание (отладка):
+StartMenu	DayNightCycleDisplayText	1 hour	1 ч.
+StartMenu	DayNightCycleDisplayText	12 hours	12 ч.
+		12 minutes	12 мин.
+StartMenu	DayNightCycleDisplayText	24 hours	24 ч.
+StartMenu	DayNightCycleDisplayText	4 hours	4 ч.
+		400% max	до 400%
+		< Back	< Назад
+		[BETA TEST INFO]	[О БЕТА-ТЕСТЕ]
+		Academy	Академия
+		Airplanes:	Самолёты:
+StartMenu	PreLoadRegionsDisplayText	All	Все
+		Animals :	Животные:
+		Apply	Применить
+		Apr	апр.
+		Artillery:	Артиллерия:
+		Audio	Звук
 		Audio Volume:	Громкость звука:
-		Terrain:	Местность:
-		Radio Broadcast:	Радиовещание:
-		Rebels:	Повстанцы:
-		Sensitivity:	Чувствительность:
+		Aug	авг.
+		Auto-Save :	Автосохранение:
+		Back	Назад
+		Back to Game	Вернуться в игру
+		Back to Main Menu	В главное меню
+		Beta	Бета
 		BETA TEST INFO:	О БЕТА-ТЕСТЕ:
-		Page	Страница
-		New Career	Новая карьера
-		Regions Unload	Выгрузка регионов
-		Help	Справка
-		Democratic Republic of Vietnam	Демократическая Республика Вьетнам
-		VSync:	Вертикальная синхронизация:
-		Plains	Равнины
-		Go to the front!	На фронт!
-		Soviet Union	Советский Союз
-		Controls:	Управление:
-		Highest Rank: XXXXXXXX	Высшее звание: XXXXXXXX
-		Loyalty:	Лояльность:
-		Language:	Язык:
-		Inv Air Y Axis:	Инверсия оси Y (авиация):
-		Rank Name, XP, Sector, SaveTime	Звание, опыт, сектор, время сохранения
-		Tree Destruction:	Разрушение деревьев:
-		Existing VC/NVA Career will be lost!\n\nProceed?	Текущая карьера за ВК/ВНА будет потеряна.\n\nПродолжить?
-		Roll Yaw switch:	Крен и рыскание местами:
-		Mobile Riverine Force, deployment, South Vietnam:	Речная флотилия в Южном Вьетнаме:
-		Sector Selection	Выбор сектора
-		Starting Year:	Начальный год:
-		Epic	Эпические
-		U.S. Marine Corps, deployment, South Vietnam:	Корпус морской пехоты США в Южном Вьетнаме:
-		English	Английский
-		Russian	Русский
-		Controls	Управление
-		Hills	Холмы
-		Kill streak:  XXX	Серия убийств: XXX
-		Flight Controls:	Управление авиацией:
-		Normal speed	Обычная скорость
 		Borderless	Без рамки
-		Yes(Borders)	Да (с рамкой)
-		Inverted	Инверсия
-		Quality	Качество
-		Very Low	Очень низкое
-		Low	Низкое
-StartMenu	QualityLevel/DifficultyDisplayText	Normal	Обычное
-		Medium	Среднее
-		High	Высокое
-		Very High	Очень высокое
-		Ultra	Ультра
+		Bright	Светло
+		by Thorium Game Lab	Игра Thorium Game Lab
+		Cancel	Отмена
+		Civilian	Гражданский
+		Close	Закрыть
+		Coming Soon...	Скоро…
+		Confirm	Подтвердить
+		Continue	Продолжить
+		Controls	Управление
+		Controls:	Управление:
+		Corps	Род войск
+		CRATERS, FIRE & SCORCH SETTINGS ARE CURRENTLY EXPERIMENTAL !\nMAY CAUSE LAG SPIKES & CRASHES!!	Воронки, пожары и выжженная земля — тестовые эффекты.\nВозможны зависания и сбои.
+		Dark	Темно
+		Day	День
+		Day / Night cycle:	Длительность суток:
+		Dec	дек.
+		Delete All\nSave Games!	Удалить все\nсохранения
+		Difficulty:	Сложность:
+		Disabled	Выключено
+		Draft Dodger	Уклонист
 		Easy	Лёгкая
+		Economy:	Экономика:
+		Empty Save Slot	Нет сохранения
+		Enabled	Включено
+		English	Английский
+		Epic	Эпические
+		Evening	Вечер
+		Existing USA Career will be lost!\n\nProceed?	Текущая карьера за США будет потеряна.\n\nПродолжить?
+		Existing USA saved game will be lost!\n\nProceed?	Сохранение за США будет перезаписано.\n\nПродолжить?
+		Existing VC saved game will be lost!\n\nProceed?	Сохранение за Вьетконг будет перезаписано.\n\nПродолжить?
+		Existing VC/NVA Career will be lost!\n\nProceed?	Текущая карьера за ВК/ВНА будет потеряна.\n\nПродолжить?
+		Exit	Выход
+		Faction	Сторона
+		Farming:	Земледелие:
+		Feb	февр.
+		Few	Мало
+		Flight Controls:	Управление авиацией:
+		Flight Sensitivity:	Чувствительность в полёте:
+		FOV:	Угол обзора:
+		Frame Rate:	Частота кадров:
+		Friendly Kills:  XXXX	Убито своих: XXXX
+		Full Screen:	Полноэкранный режим:
+		Game Guide:	Справочник:
+		Game Mode:	Режим игры:
+		General	Общие
+		Go to the front	На фронт
+		Go to the front!	На фронт!
+		Graphics	Графика
+		Graphics:	Графика:
+		Guidebook	Справочник
+		Gun Range	Стрельбище
 		Hard	Сложная
 		Hardcore	Хардкор
-		Save Game	Сохранить игру
-		Return	Вернуться
-		Cancel	Отмена
-		Close	Закрыть
-		Next	Далее
-		Previous	Назад
-		OK	ОК
-		Enabled	Включено
-		Disabled	Выключено
-		Open	Открыть
-		Quit Game	Выйти из игры
-		US	США
-		USA	США
-		NVA	ВНА
-		VC	ВК
-		VC/NVA	ВК/ВНА
-		South Vietnam	Южный Вьетнам
-		North Vietnam	Северный Вьетнам
-		United States	США
-		Laos	Лаос
-		Thailand	Таиланд
-		Cambodia	Камбоджа
-		Hawaii	Гавайи
-		Siberia	Сибирь
+		HARDCORE MODE (BETA):\nINSTEAD OF GOING TO FIELD HOSPITAL,\nIT IS GAME OVER AND BACK TO START MENU!! NO SAVE LOAD	ХАРДКОРНЫЙ РЕЖИМ (БЕТА)\nПри гибели игра заканчивается и открывается главное меню.\nЗагрузить сохранение нельзя.
+		Help	Справка
+		High	Высокое
+		Highest Rank: XXXXXXXX	Высшее звание: XXXXXXXX
+		Hills	Холмы
+		Hospital admissions:  XXXX	Попаданий в госпиталь: XXXX
+		Info	Сведения
+		Inv Air Y Axis:	Инверсия оси Y (авиация):
+		Inv Inf Y Axis:	Инверсия оси Y (пехота):
+		Inverted	Инверсия
 		Jan	янв.
-		Feb	февр.
-		Mar	март
-		Apr	апр.
-		May	май
-		Jun	июнь
 		Jul	июль
-		Aug	авг.
-		Sep	сент.
-		Oct	окт.
-		Nov	нояб.
-		Dec	дек.
+		Jun	июнь
+		Kill streak:  XXX	Серия убийств: XXX
+		Kills:  XXXX	Убито: XXXX
+		Land Vehicles:	Наземная техника:
+		Language:	Язык:
+		Lighting:	Освещение:
+StartMenu	HeaderText	Load Game	Загрузка
+		Load Game	Загрузить игру
+		Loading...	Загрузка…
+		Low	Низкое
+		Loyalty:	Лояльность:
+		Main Menu	Главное меню
+		Many	Много
 		Map + 3D	Карта и мир
+		Map only	Только на карте
+		Mar	март
+		Max Units US:	Лимит сил США:
+		Max Units VC/NVA:	Лимит сил ВК/ВНА:
+		May	май
+		Medium	Среднее
+		Military:	Вооружённые силы:
+		Mission marker:	Метка задания:
+		Mode:	Режим:
+		Monitor:	Монитор:
+		Month:	Месяц:
+		Morning	Утро
+		Music Broadcast:	Музыка по радио:
+		Music Volume:	Громкость музыки:
+		New Career	Новая карьера
+		New Game	Новая игра
+		Next	Далее
+		Night	Ночь
+		No	Нет
+		No animals	Без животных
+		Non stop music:	Непрерывная музыка:
+		None	Нет
+		Normal	Обычные
 StartMenu	FlightControlInvertedStateText	Normal	Выкл.
 StartMenu	InfantryControlInvertedStateText	Normal	Выкл.
-StartMenu	ModeDifficultyDisplayText	Normal	Обычный
-StartMenu	DayNightCycleDisplayText	1 hour	1 ч.
-StartMenu	DayNightCycleDisplayText	4 hours	4 ч.
-StartMenu	DayNightCycleDisplayText	12 hours	12 ч.
-StartMenu	DayNightCycleDisplayText	24 hours	24 ч.
-StartMenu	LessArtilleryTextDisplay	Normal	Обычный
-StartMenu	LessArtilleryTextDisplay	Reduced	Сниженный
-StartMenu	PreLoadRegionsDisplayText	S. Vietnam	Южный Вьетнам
-StartMenu	PreLoadRegionsDisplayText	All	Все
 StartMenu	InvertedFlightControlsDisplayText	Normal	Выкл.
 StartMenu	InvertedInfantryControlsDisplayText	Normal	Выкл.
-		Mannerheim Line	Линия Маннергейма
-		Summa	Сумма
+StartMenu	LessArtilleryTextDisplay	Normal	Обычный
+StartMenu	ModeDifficultyDisplayText	Normal	Обычный
+StartMenu	QualityLevel/DifficultyDisplayText	Normal	Обычное
+		Normal speed	Обычная скорость
+		Note: Higher FOV decreases performance	Широкий угол обзора снижает производительность.
+		Nov	нояб.
+		Oct	окт.
+		Off	Выкл.
+		off	Выкл.
+		OK	ОК
+		On	Вкл.
+		Open	Открыть
+		Options	Настройки
+		Overwrites FPS limiter	Имеет приоритет над ограничением кадров
+		Page	Страница
+StartMenu	BetaPasswordText	Password: fixitnowthor	Пароль: fixitnowthor
+		Plains	Равнины
+		Population:	Население:
+		Pre-Load Regions:	Предзагрузка регионов:
+		Previous	Назад
+		Quality	Качество
+		Quality Level:	Качество графики:
+		Quit	Выйти
+		Quit Game	Выйти из игры
+		Radio Broadcast:	Радиовещание:
+		Radio Chat:	Радиопереговоры:
+		Random	Случайно
+		Rank Name, XP, Sector, SaveTime	Звание, опыт, сектор, время сохранения
+		Rank(Debug):	Звание (отладка):
+		Rank: 0 Xp: 0 VP: 0	Звание: 0  Опыт: 0  ОП: 0
+		Rebels:	Повстанцы:
+StartMenu	LessArtilleryTextDisplay	Reduced	Сниженный
+		Region Name	Название региона
+		Regions Unload	Выгрузка регионов
+		Requires MIN 32GB RAM!!!	От 32 ГБ ОЗУ!
+		Resolution:	Разрешение:
+		Resume	Продолжить
+		Return	Вернуться
+		Rice Farmer	Рисовод
+		Roll Yaw switch:	Крен и рыскание местами:
+		Run in background	Работа в фоне:
+		Russian	Русский
+StartMenu	PreLoadRegionsDisplayText	S. Vietnam	Южный Вьетнам
+		Sandbox	Песочница
+		Save Game	Сохранить игру
+		Scorched Ground :	Выжженная земля:
+		Sector 3	Сектор 3
+		Sector Selection	Выбор сектора
+		Select Branch	Выберите род войск
+		Sens. Flying:	Чувств. в полёте:
+		Sensitivity:	Чувствительность:
+		Sep	сент.
+		Settings	Настройки
+		Shooting\nRange\nNVA	Стрельбище\nВНА
+		Soldiers:	Солдаты:
+		Special\nForces	Спецназ
+		Start Base:	Начальная база:
+		Start Career	Начать карьеру
+		Start Sector:	Начальный сектор:
+		Start time of day:	Начальное время суток:
+		Starting Year:	Начальный год:
+		Stats	Статистика
+		Tanks:	Танки:
+		Terrain Craters:	Воронки на местности:
+		Terrain:	Местность:
+		Thank you for playing my game. I'm a solo developer from Denmark.\n\nFeedback and support is greatly appreciated.	Спасибо, что играете! Я разработчик из Дании и делаю эту игру в одиночку.\n\nБуду рад вашим отзывам и поддержке.
+		Time played: XXX:XX:XX	Время в игре: XXX:XX:XX
+		Tip:	Совет:
+		Tree Destruction:	Разрушение деревьев:
+		Tree Fire Dmg :	Деревья горят:
+		Trees:	Деревья:
+		Ultra	Ультра
 StartMenu	Content0Text	Updated: November 10, 2026.\n\n[COMBAT AI UPGRADE]:\n* NPC combat AI upgraded (detection & targets analysis frequency, reaction/AI-update speed)\n* NPCs will now sometimes panic when getting shot if it causes health to get under 33HP. This doesn't apply to special forces.\n\n[SQUAD COMMAND]:\n* Squad Flak vest command. Toggles flak vests on/off. These gives increased protection against direct and indirect explosive damage.\nAfter some time under the hot sun, they will take them off again. There is cooldown timer limiting how fast they can be equipped again.\nSome soldiers (grenadiers, artillerists etc) always have flak jackets on and thus also explosive damage protection.\nIf player is U.S. special forces or V.C./N.V.A. flak vest command is unavailable.\n\n[IMPROVEMENTS]:\n* Player squad members and allied soldiers will now stop hating player due to being near player regarded as a traitor. However, it takes a lot longer for non squad members.\n* NPC aim animation state update improved.\n* NPC animation transitions to walking states improved.\n\n[NEW STUFF]:\n* Asian Black Bears can now be found in desolate hilly or mountainous forests and jungles.\n\n[BUGFIXES]:\n* Issue with soldiers sometimes having a sideways rotation while aiming should be fixed.\n* Crocodile gravity increased.\n	Обновление от 10 ноября 2026 г.\n\n[БОЕВОЙ ИИ]\n* Бойцы под управлением ИИ чаще проверяют обстановку и оценивают цели, а также быстрее реагируют.\n* Если попадание снижает здоровье бойца ниже 33 ед., он может запаниковать. Бойцы спецназа сохраняют самообладание.\n\n[КОМАНДА ОТДЕЛЕНИЮ]\n* Отделению можно приказать надеть или снять бронежилеты. Они уменьшают урон от прямых попаданий взрывных боеприпасов и от взрывов поблизости.\nНа жаре бойцы со временем снимают бронежилеты. Надеть их снова можно после паузы.\nНекоторые бойцы, например гранатомётчики и артиллеристы, носят бронежилеты постоянно.\nКоманда недоступна спецназу США и всем бойцам Вьетконга и ВНА.\n\n[УЛУЧШЕНИЯ]\n* Если игрока сочли предателем, бойцы его отделения и союзники со временем перестают относиться к нему враждебно. У бойцов вне отделения это занимает гораздо больше времени.\n* Улучшено обновление анимации прицеливания у бойцов под управлением ИИ.\n* Улучшены переходы к анимации ходьбы.\n\n[НОВОЕ]\n* В глухих лесах и джунглях на холмах и в горах теперь встречаются гималайские медведи.\n\n[ИСПРАВЛЕНИЯ]\n* Исправлен ошибочный поворот бойцов боком при прицеливании.\n* Увеличена сила тяжести, действующая на крокодилов.\n
+		US Saved Game	Сохранение за США
+		VC Saved Game	Сохранение за Вьетконг
+		Vehicles:	Техника:
+		Very High	Очень высокое
+		Very Low	Очень низкое
+		Vietnam, 1966.	Вьетнам, 1966 год.
+		View Distance:	Дальность прорисовки:
+		VSync:	Вертикальная синхронизация:
+		Warning: High Unit count may cause lag or crash!	Внимание! Большое число бойцов может вызвать зависания и сбои.
+		Water	Вода
+		Water:	Вода:
+		Year:	Год:
+		Yes	Да
+		Yes(Borders)	Да (с рамкой)
+
 # Меню паузы
-		Save	Сохранить
-		Respawn	Возродиться
-		Change Corps	Род войск
 		!Beta!	Бета
-		Guide\nBook	Справочник\nигрока
-		Game\nGuide\nBook	Руководство\nпо\nигре
-		UI / Screen Adjust:	Настройка интерфейса:
-		Resources	Ресурсы
 	IngameMenuDisclaimer	(Some options are only available in startmenu settings)	(Часть настроек доступна только в главном меню)
+	SettingsGeneralSettings/BackButton/Text	< Back	<
 		Can't respawn in Hardcore mode!	В хардкорном режиме возрождение недоступно!
+		Change Corps	Род войск
+		Game\nGuide\nBook	Руководство\nпо\nигре
+		Guide\nBook	Справочник\nигрока
+		Resources	Ресурсы
+		Respawn	Возродиться
 		Restart needed for full effect	Нужен перезапуск игры
 		Restart needed to take effect	Нужен перезапуск
-	SettingsGeneralSettings/BackButton/Text	< Back	<
+		Save	Сохранить
+		UI / Screen Adjust:	Настройка интерфейса:
 
 # Карьера и выбор рода войск
-StartMenu	LoyaltyText	Loyalty:	Выберите сторону
-StartMenu	CorpsSelect/ConfirmButton/Text	Confirm	Выбрать
-StartMenu		N.V.A.	ВНА
-StartMenu		N.V.A.F.	ВВС ДРВ
-StartMenu	CareerModeDisplayText	Normal	Обычный
 StartMenu	CareerModeDisplayText	Career	Карьера
-StartMenu	DeploymentBaseDisplayText	Bearcat	Бэркэт
-StartMenu	DeploymentBaseDisplayText	Pleiku	Плейку
-StartMenu	DeploymentBaseDisplayText	Nha Trang	Нячанг
-StartMenu	DeploymentBaseDisplayText	Saigon	Сайгон
-StartMenu	DeploymentBaseDisplayText	Blackhorse	Блэкхорс
-StartMenu	DeploymentBaseDisplayText	Tay Ninh	Тэйнинь
-StartMenu	DeploymentBaseDisplayText	Dong Tam	Донгтам
-StartMenu	DeploymentBaseDisplayText	BinhThuy	Биньтхюи
-StartMenu	DeploymentBaseDisplayText	Phan Rang	Фанранг
-StartMenu	DeploymentBaseDisplayText	Cam Ranh	Камрань
-StartMenu	DeploymentBaseDisplayText	Phu Cat	Фукат
-StartMenu	DeploymentBaseDisplayText	Quang Ngai	Куангнгай
-StartMenu	DeploymentBaseDisplayText	Cu Chi	Кути
-StartMenu	DeploymentBaseDisplayText	Chu Lai	Чулай
-StartMenu	DeploymentBaseDisplayText	Danang	Дананг
-StartMenu	DeploymentBaseDisplayText	Khe Sanh	Кхешань
-StartMenu	DeploymentBaseDisplayText	Phu Bai	Фубай
-StartMenu	DeploymentBaseDisplayText	Quang Tri	Куангчи
-StartMenu	DeploymentBaseDisplayText	Con Tien	Контхьен
-StartMenu	DeploymentBaseDisplayText	FSB Bastogne	Бастонь
-StartMenu	DeploymentBaseDisplayText	Firebase A2	База A2
-StartMenu	DeploymentBaseDisplayText	FSB Ripcord	Рипкорд
-StartMenu	DeploymentBaseDisplayText	FSB EaglesNest	Иглс-Нест
-StartMenu	DeploymentBaseDisplayText	FSB Thor	Тор
-StartMenu	DeploymentBaseDisplayText	A Shau SF	Ашау (спецназ)
-StartMenu	DeploymentBaseDisplayText	FSB Gladiator	Гладиатор
+StartMenu	CorpsSelect/ConfirmButton/Text	Confirm	Выбрать
+StartMenu	LoyaltyText	Loyalty:	Выберите сторону
+StartMenu	CareerModeDisplayText	Normal	Обычный
 
 # Настройки главного меню
-StartMenu	HeaderText	Controls:	Управление
 StartMenu	LessArtilleryText	Artillery:	Темп огня артиллерии:
-StartMenu	LessAnimalsDisplayText	Normal	Умеренно
-StartMenu	LessAnimalsDisplayText	No animals	Нет
+StartMenu	HeaderText	Controls:	Управление
 StartMenu	FlightControlInvertedStateText	Inverted	Вкл.
 StartMenu	InfantryControlInvertedStateText	Inverted	Вкл.
 StartMenu	InvertedFlightControlsDisplayText	Inverted	Вкл.
 StartMenu	InvertedInfantryControlsDisplayText	Inverted	Вкл.
+StartMenu	LessAnimalsDisplayText	No animals	Нет
+StartMenu	LessAnimalsDisplayText	Normal	Умеренно

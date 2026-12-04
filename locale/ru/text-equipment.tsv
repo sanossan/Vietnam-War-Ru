@@ -1,0 +1,403 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Карточка персонажа. Снаряжение и свойства
+	CharacterInfoUI/Equipment	+Camo	+Маскировка
+	CharacterInfoUI/Equipment	+Camouflage	+Маскировка
+	CharacterInfoUI/Equipment	+Mosquito Dmg	+Урон от комаров
+	CharacterInfoUI/Equipment	+Night Camo	+Ночная маскировка
+	CharacterInfoUI/Equipment	+Snake, Mosquito Dmg	+Урон от змей и комаров
+	CharacterInfoUI/Equipment	-Bullet&Expl Dmg	−Урон пуль и взрывов
+	CharacterInfoUI/Equipment	-Explosive Dmg	−Урон от взрывов
+	CharacterInfoUI/Equipment	-Explosive Dmg +Camo	−Урон взрывов, +маск.
+	CharacterInfoUI/Equipment	-Explosive Dmg -Camo	−Урон взрывов и маск.
+	CharacterInfoUI/Equipment	-Explosive. Dmg	−Урон от взрывов
+	CharacterInfoUI/Equipment	-Rain Effect	−Влияние дождя
+	CharacterInfoUI/Equipment	Ammo Box	Ящик с боеприпасами
+	CharacterInfoUI/Equipment	AN/PRC-90 Radio	Радиостанция AN/PRC-90
+	CharacterInfoUI/Equipment	ANPPS4 Ground Radar	Наземный радар ANPPS4
+	CharacterInfoUI/Equipment	Army Jacket	Армейская куртка
+	CharacterInfoUI/Equipment	Army Pants	Армейские брюки
+	CharacterInfoUI/Equipment	AT Mine TM46	Противотанковая мина TM46
+	CharacterInfoUI/Equipment	Bamboo Spear	Бамбуковое копьё
+	CharacterInfoUI/Equipment	Bamboo Stick	Бамбуковая палка
+	CharacterInfoUI/Equipment	Barbell	Штанга
+	CharacterInfoUI/Equipment	Baton	Дубинка
+	CharacterInfoUI/Equipment	Bible	Библия
+	EquipmentBody	Body:	Торс:
+	CharacterInfoUI/Equipment	Bonnie Hat	Панама
+	CharacterInfoUI/Equipment	Boonie Hat	Панама
+	CharacterInfoUI/Equipment	Bow	Лук
+	CharacterInfoUI/Equipment	C4 Explosives	Взрывчатка C4
+	CharacterInfoUI/Equipment	Camera	Фотоаппарат
+	CharacterInfoUI/Equipment	Camo Pants	Камуфляжные брюки
+	CharacterInfoUI/Equipment	Camo Vest	Камуфляжный жилет
+	CharacterInfoUI/Equipment	Claymore M18	Мина M18 «Клеймор»
+	CharacterInfoUI/Equipment	Crossbow	Арбалет
+	CharacterInfoUI/Equipment	First Aid Kit	Аптечка
+	CharacterInfoUI/Equipment	Fuel can	Канистра
+	CleaningKitText	Gun\nCleaning\nKit	Набор\nдля чистки\nоружия
+	CharacterInfoUI/Equipment	Hammer	Молоток
+	EquipmentHead	Head:	Голова:
+	CharacterInfoUI/Equipment	Heavy Flak Jacket	Тяжёлый бронежилет
+	CharacterInfoUI/Equipment	Hoe	Мотыга
+	CharacterInfoUI/Equipment	K50M 71mag	K50M (71 патрон)
+	CharacterInfoUI/Equipment	KaBar	Нож Ka-Bar
+	EquipmentLegs	Legs:	Ноги:
+	CharacterInfoUI/Equipment	M1 Carbine	Карабин M1
+	CharacterInfoUI/Equipment	M1 Garand	Винтовка Гаранда M1
+	CharacterInfoUI/Equipment	M1 Helmet Camo	Каска M1 (камуфляж)
+	CharacterInfoUI/Equipment	M134 Minigun	Пулемёт M134
+	CharacterInfoUI/Equipment	M14 Rifle	Винтовка M14
+	CharacterInfoUI/Equipment	M16A1 30mag	M16A1 (30 патронов)
+	CharacterInfoUI/Equipment	M16A1*	M16A1 (камуфляж)
+	CharacterInfoUI/Equipment	M18 Claymore Mine	Мина M18 «Клеймор»
+	CharacterInfoUI/Equipment	M1895 Sup.	M1895 с глушителем
+	CharacterInfoUI/Equipment	M1895 Suppressed	M1895 с глушителем
+	CharacterInfoUI/Equipment	M2 Mortar	Миномёт M2
+	CharacterInfoUI/Equipment	M2A1-7 Flamethrower	Огнемёт M2A1-7
+	CharacterInfoUI/Equipment	M37 Ithaca	Итака M37
+	CharacterInfoUI/Equipment	M37 Ithaca Riot	Итака M37 Riot
+	CharacterInfoUI/Equipment	M37 Riot	M37 Riot
+	CharacterInfoUI/Equipment	M3A1 Grease Gun	ПП M3A1
+	CharacterInfoUI/Equipment	M55 Flak Jacket	Бронежилет M55
+	CharacterInfoUI/Equipment	M63 Carbine	Карабин M63
+	CharacterInfoUI/Equipment	M63 LMG	Пулемёт M63
+	CharacterInfoUI/Equipment	M67 Recoilless Rifle	Безоткатное орудие M67
+	CharacterInfoUI/Equipment	M79 China Lake	M79 China Lake
+	CharacterInfoUI/Equipment	M79 Grenade Launcher	Гранатомёт M79
+	CharacterInfoUI/Equipment	M79ChinaLake	M79 China Lake
+	CharacterInfoUI/Equipment	Machete	Мачете
+	CharacterInfoUI/Equipment	Machete M1942	Мачете M1942
+	CharacterInfoUI/Equipment	Mauser C96	Маузер C96
+	CharacterInfoUI/Equipment	Mine M16 AP	Противопехотная мина M16
+	CharacterInfoUI/Equipment	Mod M1 Helmet	Доработанная каска M1
+	CharacterInfoUI/Equipment	Mortar 82mm	82-мм миномёт
+	CharacterInfoUI/Equipment	Mosin Nagant	Винтовка Мосина
+	CharacterInfoUI/Equipment	Nagant M1895	Наган M1895
+	CharacterInfoUI/Equipment	No Effect	Без эффекта
+	CharacterInfoUI/Equipment	Owen Gun	ПП Оуэна
+	CharacterInfoUI/Equipment	Owens Gun	ПП Оуэна
+	CharacterInfoUI/Equipment	Paddy Knife	Нож для жатвы
+	CharacterInfoUI/Equipment	PCR25 Radio	Радиостанция AN/PRC-25
+	CharacterInfoUI/Equipment	Pickaxe	Кирка
+	CharacterInfoUI/Equipment	Pilot Helmet	Лётный шлем
+	CharacterInfoUI/Equipment	Pith Helmet	Пробковый шлем
+	CharacterInfoUI/Equipment	Rain Poncho	Плащ-пончо
+	CharacterInfoUI/Equipment	RPD Mod	РПД (доработанный)
+	CharacterInfoUI/Equipment	RPDmodMACVSOG	РПД (MACV-SOG)
+	CharacterInfoUI/Equipment	SA-7 SAM	ПЗРК SA-7
+	CharacterInfoUI/Equipment	Saber 1860	Сабля 1860
+	CharacterInfoUI/Equipment	Sapper Charge	Подрывной заряд
+	CharacterInfoUI/Equipment	Sensor	Сейсмодатчик
+	CharacterInfoUI/Equipment	Shorts	Шорты
+	CharacterInfoUI/Equipment	SKS Carbine	Карабин СКС
+	CharacterInfoUI/Equipment	SPH-4 Heli Helmet	Шлем SPH-4
+	CharacterInfoUI/Equipment	Starlight Scope PVS2	Ночной прицел PVS2
+	CharacterInfoUI/Equipment	SVD Dragunov	СВД
+	CharacterInfoUI/Equipment	Sword	Меч
+	CharacterInfoUI/Equipment	T61-5 Flak Jacket	Бронежилет T61-5
+	CharacterInfoUI/Equipment	Tanker Helmet	Шлем танкиста
+	CharacterInfoUI/Equipment	VBA	Бронежилет VBA
+	CharacterInfoUI/Equipment	Welding Torch	Сварочная горелка
+	CharacterInfoUI/Equipment	Wrench	Гаечный ключ
+	CharacterInfoUI/Equipment	XM2 People Sniffer	Детектор XM2
+
+# Карточка персонажа. Особые предметы и их эффекты
+	CharacterInfoUI/SpecialItem	Ammo Pouch\n+2 main weap mag.	Подсумок\n+2 магазина (осн.)
+	CharacterInfoUI/SpecialItem	Amulet of the Clouds\n+Flying	Амулет облаков\n+Пилотирование
+	CharacterInfoUI/SpecialItem	Amulet of the Moon\n+Guerilla Warfare	Амулет луны\n+Партизанская война
+	CharacterInfoUI/SpecialItem	Amulet of the Sky\n+Tactics	Амулет неба\n+Тактика
+	CharacterInfoUI/SpecialItem	Amulet of the Sun\n+Leadership	Амулет солнца\n+Лидерство
+	CharacterInfoUI/SpecialItem	Amulet of the Tiger\n-Tiger Attacks	Амулет тигра\n−Нападения тигров
+	CharacterInfoUI/SpecialItem	Buddha Statue\n+Aim	Статуэтка Будды\n+Прицеливание
+	CharacterInfoUI/SpecialItem	Champa Ruin Fragment\n+Faith +Luck	Обломок из руин Тямпы\n+Вера и удача
+	CharacterInfoUI/SpecialItem	Coloradaho Postcard\n+Mental Health	Открытка из Колорадахо\n+Психическое здоровье
+	CharacterInfoUI/SpecialItem	Cross Silver\n+Courage	Серебряный крест\n+Храбрость
+	CharacterInfoUI/SpecialItem	Cross Wood\n+Courage	Деревянный крест\n+Храбрость
+	CharacterInfoUI/SpecialItem	Dextroamp Pills\n+2 Pills	Декстроамфетамин\n+2 таблетки
+	CharacterInfoUI/SpecialItem	Face Paint Stick\n+Camo	Грим\n+Маскировка
+	CharacterInfoUI/SpecialItem	Field Manual 10-412\n+2 Rations	Наставление 10-412\n+2 пайка
+	CharacterInfoUI/SpecialItem	FIeld Manual 11-22\n+Smoke grenade	Наставление 11-22\n+Дымовая граната
+	CharacterInfoUI/SpecialItem	FIeld Manual 21-150\n+Melee dmg	Наставление 21-150\n+Урон в ближнем бою
+	CharacterInfoUI/SpecialItem	FIeld Manual 21-75\n+M21, M40 mag.	Наставление 21-75\n+Магазины M21 и M40
+	CharacterInfoUI/SpecialItem	FIeld Manual 21-76\n+low health regen	Наставление 21-76\n+Слабая регенерация
+	CharacterInfoUI/SpecialItem	FIeld Manual 22-10\n+Leadership	Наставление 22-10\n+Лидерство
+	CharacterInfoUI/SpecialItem	FIeld Manual 23-30\n+2 Hand grenades	Наставление 23-30\n+2 ручные гранаты
+	CharacterInfoUI/SpecialItem	FIeld Manual 23-31\n+1 M79 ammo	Наставление 23-31\n+1 выстрел для M79
+	CharacterInfoUI/SpecialItem	FIeld Manual 23-35\n+1 pistol mag.	Наставление 23-35\n+1 магазин к пистолету
+	CharacterInfoUI/SpecialItem	FIeld Manual 23-85\n+4 mortar ammo	Наставление 23-85\n+4 миномётные мины
+	CharacterInfoUI/SpecialItem	Field Manual 23-9\n+Aim	Наставление 23-9\n+Прицеливание
+	CharacterInfoUI/SpecialItem	FIeld Manual 24-18\n+50% Battery	Наставление 24-18\n+50% заряда батареи
+	CharacterInfoUI/SpecialItem	FIeld Manual 31-16\n+civilian interaction	Наставление 31-16\n+Общение с местными
+	CharacterInfoUI/SpecialItem	Field Manual 31-21\n+Guerilla Warfare	Наставление 31-21\n+Партизанская война
+	CharacterInfoUI/SpecialItem	FIeld Manual 4-25\n+Healing, +1 bandage	Наставление 4-25\n+Лечение, +1 бинт
+	CharacterInfoUI/SpecialItem	FIeld Manual 5-15\n+Construction supplies	Наставление 5-15\n+Стройматериалы
+	CharacterInfoUI/SpecialItem	FIeld Manual 5-25\n+C4 explosives	Наставление 5-25\n+Взрывчатка C4
+	CharacterInfoUI/SpecialItem	Field Manual 7-15\n+100% squad XP	Наставление 7-15\n+100% опыта отделения
+	CharacterInfoUI/SpecialItem	Field Manual 9-6\n+1 main weap mag.	Наставление 9-6\n+1 магазин (осн.)
+	CharacterInfoUI/SpecialItem	Field Manual AH1G\n+AH1G Cobra spawn	Наставление AH1G\n+Вертолёт AH1G Cobra
+	CharacterInfoUI/SpecialItem	Field Manual H13\n+OH6 Little Bird spawn	Наставление H13\n+OH6 Little Bird
+	CharacterInfoUI/SpecialItem	Field Manual OH6\n+H13 Sioux spawn	Наставление OH6\n+Вертолёт H13 Sioux
+	CharacterInfoUI/SpecialItem	French Cookbook\nFrog Leg Bonus	Французская кухня\nБонус за лягушачьи лапки
+	CharacterInfoUI/SpecialItem	Game Manual\n(n.a.)	Руководство по игре\n(без эффекта)
+	CharacterInfoUI/SpecialItem	Hand Grenade Pouch\n+3 hand grenades	Подсумок для гранат\n+3 ручные гранаты
+	CharacterInfoUI/SpecialItem	Hawaii Postcard\n+Mental Health	Открытка с Гавайев\n+Психическое здоровье
+	CharacterInfoUI/SpecialItem	Imp. Jungle Boots\n+10% run speed	Улучшенные ботинки\n+10% скорости бега
+	CharacterInfoUI/SpecialItem	Kansota Postcard\n+Mental Health	Открытка из Кансоты\n+Психическое здоровье
+	CharacterInfoUI/SpecialItem	Khmer Artifact\n+Archaeology	Кхмерский артефакт\n+Археология
+	CharacterInfoUI/SpecialItem	M79 Ammo Pouch\n+3 M79 ammo.	Подсумок для M79\n+3 выстрела для M79
+	CharacterInfoUI/SpecialItem	Mosquito Spray\nNo Damage	Спрей от комаров\nУрон исключён
+	CharacterInfoUI/SpecialItem	New Texico Postcard\n+Mental Health	Откр. Нью-Тексико\n+Психическое здоровье
+	CharacterInfoUI/SpecialItem	NVA Propaganda Book\n+Patriotism	Агитброшюра ВНА\n+Патриотизм
+	CharacterInfoUI/SpecialItem	NVA Training Manual\n+Leadership	Учебник ВНА\n+Лидерство
+	CharacterInfoUI/SpecialItem	Ohiowa Postcard\n+Mental Health	Открытка из Огайовы\n+Психическое здоровье
+	CharacterInfoUI/SpecialItem	Painkillers\n+Health Regen	Обезболивающее\n+Регенерация
+	CharacterInfoUI/SpecialItem	Playboob Magazine\n+Mental H., -Faith	Журнал Playboob\n+Психика, −вера
+	CharacterInfoUI/SpecialItem	Rabbits Foot\n+Faith +Luck	Кроличья лапка\n+Вера и удача
+	CharacterInfoUI/SpecialItem	Running Shoes\n+Stamina	Беговые кроссовки\n+Выносливость
+	CharacterInfoUI/SpecialItem	Sharpening Stone\n+Melee Dmg	Точильный камень\n+Урон в ближнем бою
+	CharacterInfoUI/SpecialItem	Shiva Statue\n+Guerilla Warfare	Статуэтка Шивы\n+Партизанская война
+	CharacterInfoUI/SpecialItem	Snake Bite Kit\nNo Damage	Набор от укусов змей\nУрон исключён
+	SpecialItemHeader	Special Items:	Особые предметы:
+	CharacterInfoUI/SpecialItem	Super Glue Spray\nWound Recovery	Клей-спрей\nЗаживление ран
+	CharacterInfoUI/SpecialItem	Thors Hammer chain\n+Strength +Thunder	Подвеска «Молот Тора»\n+Сила, +гром
+	CharacterInfoUI/SpecialItem	Toolbox\n+Construction supplies	Ящик с инструментами\n+Стройматериалы
+	CharacterInfoUI/SpecialItem	Tourniquet\n-40% bleeding dmg.	Жгут\nКровопотеря: −40%
+	CharacterInfoUI/SpecialItem	Viet. Phrase Book\n+Social	Вьетнамский разговорник\n+Общение
+	CharacterInfoUI/SpecialItem	Vitamin Pills\n+Stamina	Витамины\n+Выносливость
+
+# Игровой интерфейс. Оружие и боеприпасы
+		+2 mags	+2 магазина
+		+3 Hand Grenades	+3 ручные гранаты
+		+3 M79 Ammo	+3 выстрела для M79
+		105mm\nHowitzer	105-мм\nгаубица
+		122mm\nHowitzer	122-мм\nгаубица
+		203mm\nHowitzer	203-мм\nгаубица
+		76mm \nHowitzer	76-мм\nгаубица
+		AA Gun	Зенитное орудие
+		AA\nGun	Зенитное\nорудие
+		Ammo	Боеприпасы
+		Ammo Box	Ящик боеприпасов
+		Ammo: 0.5	Боезапас: 0,5
+		Ammo: 10	Боезапас: 10
+		anti pers	противопехотный
+		Anti Tank	Противотанковое
+		anti tank	противотанковый
+		AP\nMine	Противопехотная\nмина
+		Artillery	Артиллерия
+		Assault Rifle	Автомат
+		AT Rifle	Противотанковое ружьё
+		AT\nMine	Противотанковая\nмина
+		AT\nRifle	Противотанковое\nружьё
+		Auto Cannon	Автоматическая пушка
+		Bayonet	Штык
+		Binoculars	Бинокль
+		Bow	Лук
+		Cannon	Пушка
+		Change Projectile	Сменить боеприпас
+		Change\nWeapon	Сменить\nоружие
+		Claymore Mine	Мина «Клеймор»
+		Claymore Mines	Мины «Клеймор»
+		Combat Knife	Боевой нож
+		Concussion	Ударная волна
+		Crossbow	Арбалет
+		Demolition	Подрывной
+		Drop M37 Ithaca	Бросить: Итака M37
+		Drop Weapon	Бросить оружие
+		Dynamite	Динамит
+		Entrenchment Tool	Сапёрная лопата
+		Exit\nArtillery	Отойти от\nорудия
+		Exit\nMortar	Отойти от\nминомёта
+		Flamethrower	Огнемёт
+		Fragmentation	Осколочный
+		Fuse Timer: 0.5	Взрыватель: 0,5 с
+		G: Bipod	G: сошки
+		General Purpose	Общего назначения
+		Give to Squad Member	Передать бойцу отделения
+		Gren.	Граната
+		Hand Grenade	Ручная граната
+		Heavy\nArtillery	Тяжёлая\nартиллерия
+		Hold down\nto aim!	Удерживайте\nдля прицела
+		Hold Fire button\ndown to set fuse!	Удерживайте огонь,\nчтобы задать задержку
+		Howitzer	Гаубица
+		Incendiary	Зажигательный
+		Knife	Нож
+		Light Fuse	Зажечь фитиль
+		LMB or RMB to Detonate!	ЛКМ или ПКМ для подрыва!
+		LMB: place, RMB: detonate	ЛКМ: установить, ПКМ: подорвать
+		M79 Grenade Launcher	Гранатомёт M79
+		Machete	Мачете
+		Machine Gun	Пулемёт
+		Melee Weap Dmg+	Урон в ближнем бою+
+		Mine M16	Мина M16
+		Molotov	Коктейль Молотова
+		Mortar	Миномёт
+		Munitions	Боеприпасы
+		Musket	Мушкет
+		Operate\nArtillery	Сесть за\nорудие
+		Operate\nMortar	Сесть за\nминомёт
+		Optics Type	Тип прицела
+		Paddy\nKnife	Нож для\nрисовых полей
+		pickup M16A1	Подобрать: M16A1
+		Pin	Чека
+		Plant C4 Explosive	Заложить заряд C4
+		Projectile:	Боеприпас:
+		Pull Pin	Выдернуть чеку
+		Reload	Перезарядить
+		Repeating Rifle	Магазинная винтовка
+		Retrieve Weapons (G)	Забрать оружие (G)
+		Revolver	Револьвер
+		Rifle	Винтовка
+		Rocket Artillery	Реактивная артиллерия
+		Rockets	Ракеты
+		Saber	Сабля
+		Sapper Charge	Сапёрный заряд
+		Sapper\ncharge	Сапёрный\nзаряд
+		Shell (Expl.)	Фугасный снаряд
+		Single	Одиночный
+		SMG	Пистолет-пулемёт
+		Smoke	Дым
+		Smoke Grenade	Дымовая граната
+		Smoke Grenade, Green	Зелёная дымовая граната
+		Smoke Grenade, Red	Красная дымовая граната
+		Smoke Grenade, White	Белая дымовая граната
+		Smoke Grenade, Yellow	Жёлтая дымовая граната
+		Sniper Rifle	Снайперская винтовка
+		Throw	Бросить
+		Use Gun	Встать к орудию
+		V: Ammo Type	V: Тип боеприпаса
+		V: Arrow Type	V: Тип стрелы
+		V: Scope	V: оптика
+		White Phosphorus	Белый фосфор
+
+# Игровой интерфейс. Одежда и броня
+		+10% Run speed	Скорость бега +10%
+		+Mental Health\n-Faith	Психическое здоровье +\nВера −
+		-Expl. Damage x1.25, -25% Head Bullet Dmg\nweight: 7 lb	Защита от взрывов x1,25. Урон от пуль в голову −25%.\nВес: 7 фнт.
+		-Explosive Dmg x2\nWeight: 22 lb	Защита от взрывов x2\nВес: 22 фнт.
+		Bl. Pajamas Pants	Чёрные штаны
+		Bl. Pajamas Pants\n+Night Camo	Чёрные штаны\nНочная маскировка
+		Bl. Pajamas Shirt	Чёрная рубаха
+		Bl. Pajamas Shirt\n+Night Camo	Чёрная рубаха\nНочная маскировка
+		Flak\nVest	Бронежилет
+		Jacket	Куртка
+		Jacket\nNo Effect	Куртка\nБез эффекта
+		M1 Helmet	Каска M1
+		M1 Helmet\n-Explosive. Dmg	Каска M1\nСнижает урон от взрывов
+		Straw Hat	Соломенная шляпа
+		Straw Hat\n+Camo	Соломенная шляпа\nМаскировка
+		Trousers	Брюки
+		Trousers\nNo Effect	Брюки\nБез эффекта
+
+# Игровой интерфейс. Инструменты и расходники
+		+1 Bandage	+1 бинт
+		+1 Magazine	+1 магазин
+		+1 Sec. Ammo	+1 боезапас дополнительного оружия
+		+100% Range	Дальность +100%
+		+2 Handgrenades	+2 ручные гранаты
+		+50% Battery	Заряд +50%
+		+Mag. capacity\nLow Reliability	Ёмкость магазина +\nНизкая надёжность
+		+Reliability	Надёжность +
+		AN/PRR9 Radio: Improved antenna	Рация AN/PRR-9: улучшенная антенна
+		AN/PRR9:	AN/PRR-9:
+		AN/PRR9: High volt. electret capacitor	AN/PRR-9: высоковольтный конденсатор
+		AN/PRR9: New battery	AN/PRR-9: новая батарея
+		Armourer mods.:	Доработки у оружейника:
+		Bandage	Бинт
+		Binoc.	Бинокль
+		Camera	Фотоаппарат
+		Cleaning and lubrication:	Чистка и смазка:
+		Come back when you have unlocked AN/PRR9 Radio	Возвращайтесь, когда откроете рацию AN/PRR-9
+		Device	Устройство
+		Electronics repairs and modifications:	Ремонт и доработка электроники:
+		Equip	Взять
+		Equipment:	Снаряжение:
+		First Aid	Первая помощь
+		First Aid Kit	Аптечка
+		Fuel Can	Канистра
+		Gas port enlargement:	Расширение газоотвода:
+		Ground\nRadar	Наземная\nРЛС
+		Heavy buffer spring:	Усиленная возвратная пружина:
+		Lighter	Зажигалка
+		M79 Flachettes	Стреловидные боеприпасы M79
+		Medicine	Медицина
+		Meds	Медицина
+		Morphine	Морфин
+		Muzzle brake (improvised):	Самодельный дульный тормоз:
+		Pills	Таблетки
+		Press E to equip	Нажмите E, чтобы взять
+		Press E to unequip	Нажмите E, чтобы убрать
+		Repair\nTool	Ремонтный\nинструмент
+		Sensor	Датчик
+		Super Glue	Суперклей
+		Trickle charge\n100% per 24h	Подзарядка\n100% за сутки
+		Unequip	Убрать
+		Welding Torch	Сварочная горелка
+		Welding\nTorch	Сварочная\nгорелка
+		Wrench	Гаечный ключ
+
+# Оружейник. Характеристики доработок
+	TimeToCompleteText	Time: 0.5h	0,5 ч
+	TimeToCompleteText	Time: 6h	6 ч
+	TimeToCompleteText	Time: 8h	8 ч
+	TimeToCompleteText	Time: 12h	12 ч
+	TimeToCompleteText	Time: 24h	24 ч
+	ModNameText	1 Extended Mag. (improvised):	Увеличенный магазин (самодельный):
+	ModInfoText	Rate of fire: +10%\nMuzzle Velocity -4%	Темп стрельбы: +10%\nНачальная скорость: −4%
+	ModInfoText	Rate of fire: +5%\n+0.3 lbs	Темп стрельбы: +5%\nВес: +0,3 фнт.
+	ModInfoText	Recoil: -15%\nLow Reliability	Отдача: −15%\nНизкая надёжность
+
+# Ящики с оружием и оружейный магазин
+	WeaponSupplyUI/Action	buy	Купить: {0} за {1} $
+	WeaponToPickupText	Buy Ammo for 40$	Купить патроны за 40 $
+	WeaponSupplyUI/Action	drop	Бросить: {0}
+	WeaponToDropText	drop	Бросить оружие
+	WeaponSupplyUI/Action	pickup	Подобрать: {0}
+	WeaponToPickupText	pickup	Подобрать оружие
+	RequiredRankText	Req. Rank	Требуемое звание: {0}
+	WeaponToPickupText	search	Обыскать
+	WeaponSupplyUI/Action	sell	Продать: {0} за {1} $
+
+# Оружие. Модели, прицелы и боеприпасы
+		4 x HE Grenades	4 фугасные гранаты
+		Anti Tank Rifle	Противотанковое ружьё
+	SwordNameText	Baton	Дубинка
+	SwordNameText	Bible	Библия
+		Cannon Shells (Expl.)	Фугасные снаряды
+		Colt C.	Кольт «Коммандер»
+		Colt Python	Кольт «Питон»
+	AmmoChangeHint	CTRL\nHE / Frag	CTRL\nФугас. / оскол.
+		Dragunov	СВД
+	SwordNameText	Hammer	Молоток
+		Henry M1860	Винтовка Генри M1860
+		L39 Lahti	Лахти L39
+		M16A1 XM148	M16A1 с XM148
+	CharacterInfoUI/Equipment	M16PVS2	M16 с прицелом PVS2
+	CharacterInfoUI/Equipment	M18 Green	Зелёная дымовая граната M18
+	CharacterInfoUI/Equipment	M18 Red	Красная дымовая граната M18
+	CharacterInfoUI/Equipment	M18 White	Белая дымовая граната M18
+	CharacterInfoUI/Equipment	M18 Yellow	Жёлтая дымовая граната M18
+		M1895 Sup.	M1895 с глушителем
+		M1911CC	M1911 «Коммандер»
+	CharacterInfoUI/Equipment	M2 60mm	60-мм миномёт M2
+		M2 Browning	Браунинг M2
+	WeaponNameText	M2 Mortar	Миномёт M2
+	CharacterInfoUI/Equipment	M26A1	Граната M26A1
+	CharacterInfoUI/Equipment	M34 WP	Граната M34 (белый фосфор)
+		Mauser C96	Маузер C96
+	CharacterInfoUI/Equipment	Mine AP	Противопехотная мина
+	CharacterInfoUI/Equipment	Mine AT	Противотанковая мина
+	CharacterInfoUI/Equipment	Mk3 HE	Граната Mk3
+		Mosin Nagant	Винтовка Мосина
+		Mosin Nagant\nPU3.5X Scope	Винтовка Мосина\nПрицел ПУ 3,5×
+		Nagant M1895	Наган M1895
+		Recoilless Rifle	Безоткатное орудие
+	CharacterInfoUI/Equipment	Sidearm only	Только личное оружие
+	SwordNameText	Spear	Копьё
+		Spencer M1860	Винтовка Спенсера M1860
+		Starlight Scope PVS2	Ночной прицел PVS2
+	SwordNameText	Stick	Палка
+	SwordNameText	Sword	Меч
+	CharacterInfoUI/Equipment	TT33	ТТ-33
+		Win. M70	Винчестер M70
+	CharacterInfoUI/Equipment	XM202 FLASH	Реактивный огнемёт XM202 FLASH
+	CharacterInfoUI/Equipment	XM41E2 Redeye	ПЗРК XM41E2 Redeye

@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.4.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.5.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -117,6 +117,9 @@ public sealed class Plugin : BasePlugin
             return ChargeCaption;
         if (name == "WaypointText" && source.Trim() == "Waypoint" && label.transform.parent?.name == ChargeButton)
             return WaypointCaption;
+        if (name == "NameText" && source.Trim() == "Radio" && label.transform.parent?.name == "Button2" &&
+            label.transform.parent.parent?.name == "SubmenuF2")
+            return "SubmenuF2/Button2/NameText";
         if (name == "DifficultyDisplayText" && label.transform.parent?.name == "QualityLevel")
             return "QualityLevel/DifficultyDisplayText";
         if (name == "Text" && source.Trim() == "Confirm" && label.transform.parent?.name == "ConfirmButton" &&
@@ -169,9 +172,25 @@ public sealed class Plugin : BasePlugin
             FitTextWidth(label, translated, label.rectTransform.rect.width - 8, 32);
             return;
         }
+        if (name is "WeaponToPickupText" or "WeaponToDropText" or "RequiredRankText" &&
+            label.transform.parent?.name == "WeaponSupplyDisplyUI")
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 8, 40);
+            return;
+        }
         if (name is "SubTextUS" or "SubTextVCNVA" && label.transform.parent?.name == "PlayContinueButton")
         {
             FitContinueSummary(label, translated);
+            return;
+        }
+        if (name is "SavedGameInfoCSAText" or "SavedGameInfoVCText" &&
+            label.GetComponentInParent<Canvas>()?.rootCanvas.transform.TryCast<RectTransform>() is { } canvas)
+        {
+            // The save detail rectangles extend beyond the right edge of the menu.
+            var rect = label.rectTransform;
+            var rightEdge = canvas.TransformPoint(new Vector3(canvas.rect.xMax, 0, 0));
+            float visibleWidth = rect.InverseTransformPoint(rightEdge).x - rect.rect.xMin;
+            FitTextWidth(label, translated, Math.Min(rect.rect.width, visibleWidth) - 24, 60);
             return;
         }
         if (name is "TerrainCratersText" or "TreeDestructionText" or "DayNightText" or "PreLoadRegions"
