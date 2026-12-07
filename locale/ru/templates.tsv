@@ -60,7 +60,8 @@
 ^Waypoint (\d+)$	Точка маршрута $1
 ^(.+) taken by enemy!$	Противник захватил «$1»!
 
-^Enemy bases neutralized:\s*(\d+)$	Нейтрализовано баз противника: $1
+^Enemy bases neutralized:\s*(\d+)$	Баз противника захвачено: $1
+^#:\s*(\d+)$	Активные персонажи: $1
 ^Player:\n\nObjectives:     tab\nRadio \(near\):   x \nSpot Enemy:     q\nCrouch:         ctrl\nProne:          z\nRun:\t        shift\nJump:           space\nReload:         r\nFire Mode:      v\nInventory:      i\nMap: \t        m\nCompass:        k\nWatch:          o\nBinoculars:     b\nHealth Stats:   h\nMission:        F8\nZoom in/out:    MMB\nChat:           enter\nRaise Weapon:   MB4/Alt\+X$	Игрок:\n\nЦели:             tab\nРация рядом:      x\nОтметить врага:   q\nПрисесть:         ctrl\nЛечь:             z\nБег:              shift\nПрыжок:           space\nПерезарядка:      r\nРежим огня:       v\nИнвентарь:        i\nКарта:            m\nКомпас:           k\nЧасы:             o\nБинокль:          b\nЗдоровье:         h\nЗадание:          F8\nМасштаб:          СКМ\nЧат:              enter\nПоднять оружие:   MB4/Alt+X
 ^(\d+) enemy squads spotted nearby \(see Map\)\.$	Замечены отряды противника: $1 (см. карту).
 ^Enemy Aircraft Destroyed (\d+)XP$	Самолёт противника уничтожен. Опыт +$1
@@ -87,3 +88,47 @@
 # Оружие. Уведомления оружейника и магазина
 ^Armourer mod\. \+(\d+)XP$	Доработка оружия: +$1 опыта
 ^Weapon purchased\s*-(\d+)\$$	Оружие куплено: −$1 $
+
+# Строительство и снабжение баз
+^Supplies near:\s*(\d+)\s*lbs?$	Припасы рядом: $1 фнт.
+^(\d+) lb$	$1 фнт.
+^Construction Supplies:[ \t]*\n(\d+)\s*lb$	Стройматериалы:\n$1 фнт.
+^Construction mats\.:\s*(\d+)$	Стройматериалы: $1
+^Supplies:\n(\d+)$	Припасы:\n$1
+^Usage:\s*(\d+)\s*kW$	Расход: $1 кВт
+^Gen capacity:\s*(\d+)\s*kW$	Мощность: $1 кВт
+^(\d+) [Rr]ations needed$	Нужно пайков: $1
+^(\d+) points$	Очки: $1
+^(\d+) fuel$	Топливо: $1
+^(\d+) [Ss]oldiers reporting for duty$	Бойцов прибыло: $1
+^Reinforcement Points:\s*-(\d+)$	Очки подкрепления: −$1
+^Constr\. supplies:?[ \t]*\+[ \t]*(\d+)$	Стройматериалы: +$1
+^Porters reached base: Supplies\s*\+\s*(\d+(?:[.,]\d+)?%?)$	Носильщики прибыли на базу. Припасы: +$1
+^New base assigned:\s*(.+)$	Назначена новая база: $1
+^Structure:\s*(\d+)$	Прочность: $1
+
+# Техника. Показания и уведомления
+^Fuel\s*:\s*([\d.,]+%?)$	Топливо: $1
+^(?:Airspeed|Speed):\s*([\d.,]+)$	Скорость: $1
+^Altitude:\s*(-?[\d.,]+)$	Высота: $1
+^Altitude:\s*(-?[\d.,]+)\s*m$	Высота: $1 м
+^Depth:\s*([\d.,]+)\s*m$	Глубина: $1 м
+^Course:\s*([\d.,]+)°?$	Курс: $1°
+^Throttle:\s*([\d.,]+)%?$	Тяга: $1 %
+^(?:Vehicle )?HP\s*:\s*([\d.,]+)$	Прочность: $1
+^([\d.,]+) HP$	Прочность: $1
+^(\d+) Crew$	Экипаж: $1
+^Total Payload \(([\d.,]+)lb\):$	Нагрузка (до $1 фнт.):
+^([\d.,]+) gal$	$1 гал.
+^Vehicle Repaired:\s*-(\d+)\$$	Ремонт техники: −$1 $
+^Vehicle Refueled:\s*-(\d+)\$$	Заправка техники: −$1 $
+^Aircraft [Dd]estroyed\s*\+?(\d+)XP$	Самолёт уничтожен. Опыт +$1
+^Aircraft [Hh]it\s*\+?(\d+)XP$	Попадание по самолёту. Опыт +$1
+^Boat [Dd]estroyed\s*\+?(\d+)XP$	Катер уничтожен. Опыт +$1
+^Boat [Hh]it\s*\+?(\d+)XP$	Попадание по катеру. Опыт +$1
+^Boat Inspected\s*\+?(\d+)XP$	Катер досмотрен. Опыт +$1
+^Vehicle [Dd]estroyed\s*\+?(\d+)XP$	Техника уничтожена. Опыт +$1
+^Vehicle [Hh]it\s*\+?(\d+)XP$	Попадание по технике. Опыт +$1
+^Tank Destroyed\s*\+?(\d+)XP$	Танк уничтожен. Опыт +$1
+^Ship Destroyed\s*\+?(\d+)XP$	Судно потоплено. Опыт +$1
+^Ship Hit\s*\+?(\d+)XP$	Попадание по судну. Опыт +$1

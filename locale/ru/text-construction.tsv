@@ -54,7 +54,7 @@
 		Artillery\nBarracks	Казармы\nартиллеристов
 		Barbed Wire	Колючая проволока
 		Barbed\nWire	Колючая\nпроволока
-		Barbed\nWire X4	Колючая\nпроволока ×4
+		Barbed\nWire X4	Колючая ×4\nпроволока
 		Barbed\nWire\nFence	Забор\nиз колючей\nпроволоки
 		Barracks	Казармы
 		Barracks\nBig	Большие\nказармы
@@ -62,7 +62,7 @@
 		Barracks\nSmall	Малые\nказармы
 		Base Command\n(new base)	Командный пункт\n(новая база)
 		Bench	Скамья
-		Big Field\nHospital	Большой полевой\nгоспиталь
+		Big Field\nHospital	Большой\nгоспиталь
 		Big\nTower	Большая\nвышка
 		Bonfire	Костёр
 		Brick\nWall	Кирпичная\nстена
@@ -73,7 +73,7 @@
 		Bunker\nMedium	Средний\nбункер
 		Bunker\nSmall	Малый\nбункер
 		Camp\nFire	Костёр
-		Castle\nCommand	Командный пункт\nв крепости
+		Castle\nCommand	Ком. пункт\nв крепости
 		Chapel	Часовня
 		Chapel\nTent	Походная\nчасовня
 		Checkpoint	КПП
@@ -90,7 +90,7 @@
 		Field\nHospital	Полевой\nгоспиталь
 		Field\nKitchen	Полевая\nкухня
 		Floating\nDock	Плавучий\nпричал
-		FSB\nCommand	Командный пункт\nбазы огневой поддержки
+		FSB\nCommand	Ком. пункт\nБОП
 		Fuel\nDepot	Склад\nтоплива
 		Guard Tower	Сторожевая вышка
 		Guard\nTower	Сторожевая\nвышка
@@ -108,7 +108,7 @@
 		Munitions\nStorage	Склад\nбоеприпасов
 		Munitions\nWorkshop	Мастерская\nбоеприпасов
 		Obstacle\nCourse	Полоса\nпрепятствий
-		Outpost\nCommand	Командный пункт\nзаставы
+		Outpost\nCommand	Ком. пункт\nзаставы
 		Perimeter Defenses	Укрепления периметра
 		Repair Pad	Ремонтная площадка
 		Repair\nPad	Ремонтная\nплощадка
@@ -132,3 +132,171 @@
 		Water\nTank	Бак\nдля воды
 		Water\nTower	Водонапорная\nбашня
 		Water\nWell	Колодец
+
+# Меню строительства США и Вьетконга
+	BuildHintDisplayAltLMB	Alt+LMB: Info	Alt+ЛКМ: справка
+	SuppliesText	Supplies near: XXXXX lbs	Припасы рядом: XXXXX фнт.
+	Text (1)	Page	Страница
+	Text	Tuareg Tent	Шатёр туарегов
+	Text	Tent\nSandbags	Палатка\nс мешками
+	Text	M40\nRecoil.	Орудие\nM40
+	Text	POW Camp	Лагерь\nпленных
+	Text	Medium Tower	Средняя\nвышка
+	Text	Small Tower	Малая\nвышка
+	Text	MK18\nGrenade	Гранатомёт\nMk 18
+	Text	PBR\nBoat	Катер\nPBR
+	Text	Jeep	Джип
+	Text	Generator	Генератор
+	Text	Shit\nBurner	Печь для\nотходов
+	Text	Workshop	Мастерская
+	Text	Bar	Бар
+	Text	Lamp\nPost	Уличный\nфонарь
+	Text	Hawk\nLauncher	Пусковая\nHawk
+	Text	Hawk\nRadar	РЛС\nHawk
+	Text	Quad\n.50cal	4 ×\n.50
+	Text	Bulldozer	Бульдозер
+	Text	M102\nHowitzer	Гаубица\nM102
+	Text	Stage	Сцена
+	Text	BBQ	Гриль
+	Text	Radar	Радар
+	Text	Prototype\nTest Area	Испыт.\nполигон
+	Text	Enemy\nLure	Ложная\nцель
+	Text	Ground\nRadar	Наземная\nРЛС
+	Text	POW\nHut	Хижина\nдля пленных
+	Text	Mace\nTrap	Ловушка\nс булавой
+	Text	Punji\nTrap	Яма\nс кольями
+	Text	Punji\nDefense	Частокол
+	Text	Docks	Причал
+	Text	Grenade\nTrap	Граната-\nрастяжка
+	Text	Whip\nTrap	Ловушка\nс хлыстом
+	Text	Torch	Факел
+	Text	SA-2\nRadar	РЛС\nSA-2
+	Text	SA-2\nLauncher	Пусковая\nSA-2
+	Text	Manure\nPile	Куча\nнавоза
+	Text	Rice\nPaddy	Рисовое\nполе
+	Text	Elephant\nCamp	Загон\nдля слонов
+	Text	B.Bunker\nCommand	Большой\nком. бункер
+	Text	Helipad	Вертолётная\nплощадка
+	Text	Airstrip	Взлётная\nполоса
+	Text	Field Hospital	Полевой\nгоспиталь
+
+# Характеристики и описания сооружений
+	BuildHintInformation	Barracks	Мест в казармах
+	BuildHintInformation	Def	Оборона
+	BuildHintInformation	Reinf.P.	ОПк
+	BuildHintInformation	Training	Подготовка
+	BuildHintInformation	Morale	Боевой дух
+	BuildHintInformation	Hygiene	Гигиена
+	BuildHintInformation	Elec. Prod.	Выработка
+	BuildHintInformation	Elec. Use.	Потребление
+	BuildHintInformation	Munitions	Боеприпасы
+	BuildHintInformation	Rations	Пайки
+	BuildHintInformation	Constr. Supply	Стройматериалы
+	BuildHintInformation	Fuel	Топливо
+	BuildHintInformation	Water	Вода
+	BuildHintInformation	Water use	Расход воды
+	BuildHintInformation	Beer	Пиво
+	BuildHintInformation	No info.	Нет сведений.
+	BuildHintInformation	Helipad provides repairs, ammunition and fuel for helicopters. May spawn helicopters.	Площадка для ремонта, заправки и пополнения боекомплекта. На ней могут появляться вертолёты.
+	BuildHintInformation	Field hospital is a respawn point. Allows drop off of wounded soldiers.	В госпитале можно возродиться и оставить раненых.
+	BuildHintInformation	Main command building with base flag and management panel. It is required to receive resupplies and buffs from other buildings.	Командный пункт с флагом и панелью. Нужен для снабжения и бонусов от построек.
+	BuildHintInformation	Bulldozer. Use the plow to make defensive dirt walls and trenches.	Отвалом бульдозера можно насыпать земляные валы и рыть траншеи.
+	BuildHintInformation	Fake crash site with soldier dummies and taped radio broadcast to lure in enemies.	Ложное место крушения. Манекены и запись радиопереговоров привлекают противника.
+	BuildHintInformation	Decreases Reinforcement Points cost per soldier by 50% to 1 per soldier.	Стоимость подкрепления вдвое ниже — 1 очко за бойца.
+	BuildHintInformation	Allows storage of 72 Fuel, 4000 Construction supplies, 180 Rations, 800 water.	Вмещает 72 ед. топлива, 4000 ед. стройматериалов, 180 пайков и 800 ед. воды.
+	BuildHintInformation	Allows storage of 18 Munitions crates.	Вмещает 18 ящиков боеприпасов.
+	BuildHintInformation	Generator provides base buildings with power. Connecting more loads may cause low voltage.	Питает сооружения базы. При перегрузке падает напряжение.
+	BuildHintInformation	Extended range for handheld radio.	Увеличивает дальность портативной рации.
+	BuildHintInformation	Latrine required.	Нужна уборная.
+	BuildHintInformation	Allows player to take showers.	Здесь можно принять душ.
+	BuildHintInformation	Water tower stores up to 5000 water.	Вмещает до 5000 ед. воды.
+	BuildHintInformation	Armory provides a vast range of weapons and munitions.	В оружейной большой выбор оружия и боеприпасов.
+	BuildHintInformation	Large extended range for handheld radio.	Значительно увеличивает дальность портативной рации.
+	BuildHintInformation	Testing area for Rocket Strap	Площадка для испытаний ракетного ранца.
+	BuildHintInformation	Allows storage of 72 Fuel.	Вмещает 72 ед. топлива.
+	BuildHintInformation	Dock for PBR mkII	Причал для катера PBR Mk II.
+	BuildHintInformation	Ground surveillance	Обнаруживает наземные цели.
+	BuildHintInformation	Provides manure for rice paddies (+25 for each)	Удобряет рисовые поля (+25 пайков с каждого).
+	BuildHintInformation	Manure pile: +25 rations, Elephant Camp: +25 rations	Куча навоза и загон для слонов дают по 25 дополнительных пайков.
+
+# Панель командного пункта
+	BarracksDetails	Used     Capacity	Занято    Всего
+	GarrisonReinforcementsPoints	Reinforcement\nPoints:	Очки\nподкрепления:
+	WaterUsage	Water Usage:	Расход воды:
+	Heliport	Heli-port:	Вертолёты:
+	Constr	Constr.:	Строймат.:
+	Barracks	Barracks,\nused capacity:	Казармы,\nзанято мест:
+	GarrisonAvailable	Reinforcements\navailable:	Доступно\nбойцов:
+	LandVehicles	Inbound vehicle:	Техника в пути:
+	DenfensiveStrength	Base defensive value\n (estimated):	Оборона базы\n(оценка):
+	FuelUse	Fuel Usage:	Расход топлива:
+	RationsUsage	Rations Usage:	Расход пайков:
+	LandVehiclesCrew	No\nCrew	Без\nэкипажа
+	LandVehiclesCrew	Crew	Экипаж
+	LandVehiclesCrew	No Crew	Без экипажа
+	ProductionResupply	Prod. & Resupply:	Произв. и снабж.:
+	Beer	Beer:	Пиво:
+	Hygiene	Hygiene:	Гигиена:
+	HygieneInfo	Bad	Плохо
+	HygieneInfo	O.K.	Нормально
+	HygieneInfo	Good	Хорошо
+	HygieneInfo	Great	Очень хорошо
+	HygieneInfo	Super	Отлично
+	HygieneInfo	Amazing	Превосходно
+	LandVehiclesRequestChangeVehicle	Request\nVehicle\nChange	Выбрать\nдругую\nмашину
+	Morale	Morale\nBuff:	Бонус\nк духу:
+	ElectricityLowVoltageWarning	Warning:\nLow Voltage!	Внимание:\nнизкое напряжение!
+	BarracksUnderCapacityMoraleEffect	Under capacity\nMorale effect:	Переполнение\nШтраф к духу:
+	Storage	Supplies:	Припасы:
+	HeliportArrivals	- Arrivals -	— Прибытие —
+	HeliportRequestChangeVehicle	Request\nHeli\nChange	Выбрать\nдругой\nвертолёт
+	Training	Training\nBuff:	Бонус\nк подготовке:
+	Text	Reinforce-\nments	Подкреп-\nления
+	RequestDeploymentText	Rally all squads to base	Собрать все отделения на базе
+	RequestDeploymentText	Claymore Mines	Мины «Клеймор»
+
+# Строительство, ремонт и доставка припасов
+	HPText	HP: 100	Прочность: 100
+	WaitingForFoodAndWater	Waiting for food and water...	Ожидание еды и воды…
+		Building is too far from base	Сооружение слишком далеко от базы
+		Too close to existing base	Слишком близко к существующей базе
+		Too close to base!	Слишком близко к базе!
+		Can only build in water	Строить можно только в воде
+		Can't build here	Здесь нельзя строить
+		Use squad to carry supplies	Поручите отделению перенести припасы
+		Drop more supplies in area	Выгрузите здесь ещё припасы
+		No supplies to drop	Нет припасов для выгрузки
+		Need more supplies	Нужно больше припасов
+		Need more supplies!	Нужно больше припасов!
+		Allready built	Уже построено
+		Destroying structure...	Снос сооружения…
+		Can't repair that	Это сооружение нельзя отремонтировать
+		Nothing to repair	Нечего ремонтировать
+		Can't repair yet	Ремонт пока недоступен
+		Retrieve existing Supply Point or wait	Заберите прежний пункт снабжения или подождите
+		Supply Point has been filled	Пункт снабжения пополнен
+		Construction supplies refilled	Запас стройматериалов пополнен
+		No reinforcements available	Нет доступных подкреплений
+		Not enough rations for more troops!	Не хватает пайков для новых бойцов!
+		Reinforcements are not ready yet	Подкрепление ещё не готово
+		Vehicle is inbound...	Техника в пути…
+		Other vehicle is blocking area!	Площадку заняла другая машина!
+		Not enough fuel	Не хватает топлива
+		Repair Pad needed	Нужна ремонтная площадка
+		Repair pad needed	Нужна ремонтная площадка
+		Requested vehicle has arrived	Запрошенная техника прибыла
+		Helicopter inbound...	Вертолёт в пути…
+		Helipad is blocked!	Вертолётная площадка занята!
+		Helipad needed	Нужна вертолётная площадка
+		Requested helicopter has arrived	Запрошенный вертолёт прибыл
+		Base Destroyed	База уничтожена
+		Digging Tunnel...	Прокладка тоннеля…
+		Tunnel Entrance built	Вход в тоннель готов
+		Tunnel Exit built	Выход из тоннеля готов
+		Tunnel section built	Участок тоннеля готов
+		Tunnel entrance destroyed	Вход в тоннель разрушен
+		Fortify Village	Укрепить деревню
+		Fortifying village...	Укрепление деревни…
+		Too low to level	Участок слишком низкий для выравнивания
+		Refueling completed	Заправка завершена
+		No more Claymores	Мины «Клеймор» закончились
