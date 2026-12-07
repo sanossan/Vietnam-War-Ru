@@ -5,11 +5,14 @@
 	CiviliansKilledText	Civilians:	Мирные жители:
 	CommanderText	Commander:	Командир:
 	StatsHeaderText	Confirmed kills:	Подтверждённые потери:
-	EnemyStrengthControlledText	Massive	Мощные
+	LoyaltyText 	Loyalty:	Поддержка населения:
+	EnemyStrengthControlledText	Massive	Подавляющие
 	GlobalSuppliesUSText	Nationwide Supplies U.S.:	Припасы США по стране:
 	GlobalEnemySuppliesText	Nationwide Supplies V.C.:	Припасы ВК по стране:
+	CareerModeObjectiveMainText	Neutralize enemy bases and control all villages in the province.	Захватите вражеские базы и возьмите под контроль все деревни провинции.
 		Not in S. Vietnam	Вы вне Южного Вьетнама
 	NVAKilledText	NVA:	ВНА:
+		Objective completed +500XP	Цель выполнена. Опыт +500
 		Province Objectives Completed!	Цели в провинции выполнены!
 	LocalSuppliesUSText	Province Supplies U.S.:	Припасы США в провинции:
 	EstEnemySuppliesText	Province Supplies V.C.:	Припасы ВК в провинции:

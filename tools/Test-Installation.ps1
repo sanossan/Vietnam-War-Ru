@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$Archive = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.5.0.zip'),
+    [string]$Archive = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.6.0.zip'),
     [string[]]$PreviousArchive = @(),
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\VietnamWar',
     [string]$ManualArchive

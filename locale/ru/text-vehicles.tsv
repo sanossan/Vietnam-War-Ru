@@ -12,7 +12,7 @@
 		IFV	БМП
 		Light Vehicles	Лёгкая техника
 		Light Vehicles:	Лёгкая техника:
-		MBT	Основной танк
+		MBT	ОБТ
 		Minibus	Микроавтобус
 		Mortar\nBarge	Миномётная\nбаржа
 		Pickup T.	Пикап
@@ -40,7 +40,7 @@
 		Loadout:	Вооружение:
 		M61 Vulcan 20mm	20-мм пушка M61 Vulcan
 		Machine Gun:	Пулемёт:
-		Rockets / Missiles:	Неуправляемые / управляемые ракеты:
+		Rockets / Missiles:	Ракеты (НАР / УР):
 		SA-2\nRadar	РЛС\nС-75
 		Standard	Стандартный
 		Total Payload:	Общая нагрузка:
@@ -118,8 +118,8 @@
 		Mi8 Air support : J	Авиаподдержка Ми-8: J
 		Mi8 Airlift : H	Переброска на Ми-8: H
 		Rearm	Пополнить боезапас
-		Rearm & refuel	Пополнить боезапас и заправиться
-		Refuel	Заправить
+		Rearm & refuel	Пополнить боезапас и топливо
+		Refuel	Заправиться
 		Repair	Ремонт
 		Req. EVAC	Запросить эвакуацию
 		Request BTR60 : J	Запросить БТР-60: J
@@ -127,3 +127,262 @@
 		Request T55 : O	Запросить Т-55: O
 		Request Truck : H	Запросить грузовик: H
 		Truck : K	Грузовик: K
+
+# Классы, десант и экипаж
+		AA Tank	Зенитный танк
+		Aerosani Snowmobile	Аэросани
+		Amphibious APC	Плавающий БТР
+		Amphibious Light Tank	Лёгкий плавающий танк
+		Armored Car	Бронеавтомобиль
+		Armored Troop Carrier	Десантный катер
+		Assault Gun	Штурмовое орудие
+		Biplane Fighter	Истребитель-биплан
+		Board\nShip	Сесть\nна судно
+		Board\nTrain	Сесть\nв поезд
+		Boat	Катер
+		Bomber	Бомбардировщик
+		Cargo Carrier	Грузовой транспортёр
+		Coast Guard	Береговая охрана
+		Coastal Patrol Boat	Прибрежный патрульный катер
+		Command & Communication	Командование и связь
+		Crew	Экипаж
+		Crew on / off	Экипаж вкл./выкл.
+		Detach\nBarge	Отцепить\nбаржу
+		Dock\nShip	Швартовать\nсудно
+		Door Gunner:	Бортовой стрелок:
+		Fighter Bomber	Истребитель-бомбардировщик
+		Gunship Transport	Транспортно-боевой вертолёт
+		Halftrack APC	Полугусеничный БТР
+		Heavy Tank	Тяжёлый танк
+		Jeep	Джип
+		Land Vehicles: Crew	Наземная техника: с экипажем
+		Land Vehicles: No Crew	Наземная техника: без экипажа
+		Light Attack	Лёгкий штурмовик
+		Light Car	Легковой автомобиль
+		Light Fighter	Лёгкий истребитель
+		Light Support Craft	Лёгкий катер поддержки
+		Main Battle Tank	Основной боевой танк
+		Medium Tank	Средний танк
+		MG Truck	Грузовик с пулемётом
+		No Crew	Без экипажа
+		Oil Tanker	Автоцистерна
+		Operate\nShip	Управлять\nсудном
+		Patrol Boat	Патрульный катер
+		Pickup Truck	Пикап
+		Police Cruiser	Полицейский автомобиль
+		Police Pickup	Полицейский пикап
+		Private Vehicles:	Личный транспорт:
+		Recon Drone	Разведывательный БПЛА
+		School Bus	Школьный автобус
+		Self-Propelled Gun	САУ
+		Ship	Судно
+		Ship Name	Название судна
+		Steam Locomotive	Паровоз
+		Torpedoboat P4	Торпедный катер P4
+		Truck Driver	Водитель грузовика
+		Turret	Башня
+		Van (No Reg.)	Фургон (без номера)
+
+# Бортовые приборы и управление
+		AH56 Heli Mode	AH56: режим вертолёта
+		AH56 Plane Mode	AH56: режим самолёта
+		Airspeed: XXX	Скорость: XXX
+		Bombs:	Бомбы:
+		Change Heli	Сменить вертолёт
+		Change Vehicle	Сменить машину
+		Check Engine	Проверить двигатель
+		Course:	Курс:
+		Dashboard Light	Подсветка приборов
+		Driving Light	Фара
+		Driving Lights	Фары
+		Engine Access Panel Lock/Unlock	Замок моторного люка
+		Engine On	Двигатель включён
+		Engine: Off	Двигатель выключен
+		Engine: On	Двигатель включён
+		Fording Handle	Рычаг режима брода
+		Fuel :	Топливо:
+		Fuel: X.X	Топливо: X.X
+		GROUND RADAR LOCK!!	ЗАХВАТ РЛС!
+		I: Tires	I: шины
+		IR Seeker: Off	ИК ГСН выкл.
+		IR Seeker: On	ИК ГСН вкл.
+	LMB_WeaponName	Main	Орудие
+		Main Gun Power	Питание орудия
+		Master Switch	Главный выключатель
+	Space_WeaponName	MG	Пулемёт
+		MG Power	Питание пулемёта
+		N: Engine	N: двигатель
+		O: Radiator	O: радиатор
+		Radiator	Радиатор
+		Radio Power Switch	Питание рации
+		Request Heli	Запросить вертолёт
+		Request Vehicle	Запросить машину
+		Reset Ballistic Computer	Сброс вычислителя
+	MainArmamentNameText	Rice	Рис
+		Rocket Altitude:	Высота ракеты:
+		Rocket Fuel:	Топливо ракеты:
+		Searchlight Main Power	Питание прожектора
+		Searchlight Mode	Режим прожектора
+		Searchlight Overdrive	Усиленный свет
+		Start Button	Кнопка пуска
+		Start Engine	Запустить двигатель
+		Throttle:	Тяга:
+		Tires	Шины
+		Turret Power	Питание башни
+		Use Hatch	Открыть люк
+		Use Telescope	Смотреть в прицел
+		Vehicle HP:	Прочность:
+
+# Комплекты вооружения
+		(1) Standard Loadout:	(1) Штатный:
+		(2) Dual Grenade Launchers:	(2) 2 гранатомёта:
+		(2) Grenade Launcher:	(2) Гранатомёт:
+		(3) Dual Heavy MG:	(3) 2 тяж. пулемёта:
+		(3) Rocket Artillery:	(3) Ракетный:
+		(4) Heavy Turret MG:	(4) Тяж. пулемёт в турели:
+		(4) Rocket Artillery:	(4) Ракетный:
+		(5) Dart rockets:	(5) Ракеты со стрелами:
+		(5) Heavy MG side mount:	(5) Борт. тяж. пулемёт:
+		(6) Dart rockets:	(6) Ракеты со стрелами:
+		(RMB) to fire Missile	ПКМ: пуск ракеты
+		.50 cal	12,7 мм
+		106mm M40	106-мм M40
+		122mm Grad	122-мм «Град»
+		14.5mm KPVT	14,5-мм КПВТ
+	LoadoutInfoText	15% HE, 30% Frag, 40% BEE, 5% APDS, 10% HEAT	15% Ф, 30% Оск., 40% Стр., 5% БПС, 10% Кум.
+		18x Mk82 GP 500lb	18 × Mk82 (500 фнт.)
+	LoadoutInfoText	20% HE, 10% Frag, 10% BEE, 30% APDS, 30% HEAT	20% Ф, 10% Оск., 10% Стр., 30% БПС, 30% Кум.
+	LoadoutInfoText	20% HE, 45% Frag, 20% BEE, 5% APDS, 10% HEAT	20% Ф, 45% Оск., 20% Стр., 5% БПС, 10% Кум.
+	MGArmamentNameText	20mm	20 мм
+		20mm +28 rockets	20 мм + 28 ракет
+		20mm HEI	20-мм ОЗ
+	LoadoutInfoText	25% HE, 20% Frag, 20% BEE, 15% APDS, 20% HEAT	25% Ф, 20% Оск., 20% Стр., 15% БПС, 20% Кум.
+		2x 20mm MG	2 пулемёта (20 мм)
+		2x 40mm +20mm side mount	2 × 40 мм + борт. 20 мм
+		2x 40mm +38 rockets	2 × 40 мм + 38 ракет
+		2x 7.62mm +76 rockets	2 × 7,62 мм + 76 ракет
+		2x 7.62mm MG +14 Flech. rockets	2 × 7,62 мм + 14 ракет со стрелами
+		2x 7.62mm MG +14 rockets	2 × 7,62 мм + 14 ракет
+		2x 7.62mm MG +40mm Grenades	2 × 7,62 мм + 40-мм гранаты
+		38 rockets	38 ракет
+		7.62 mm	7,62 мм
+		7.62mm	7,62 мм
+		7.62mm +40mm +50 rockets	7,62 мм + 40 мм + 50 ракет
+		7.62mm +40mm +52 Flech. rockets	7,62 мм + 40 мм + 52 ракеты со стрелами
+		7.62mm +40mm +52 rockets	7,62 мм + 40 мм + 52 ракеты
+		7.62mm SGMT	7,62-мм СГМТ
+		AGM-45 Shrike (anti Radar)	AGM-45 Shrike (против РЛС)
+		AGM-62 Walleye 1100lb	AGM-62 Walleye (1100 фнт.)
+		Anti Infantry	Против пехоты
+	AmmoNameDownTextL	APDS	БПС
+	AmmoNameUpTextR	APDS	БПС
+	AmmoNameDownTextL	BEE	Стр.
+	AmmoNameUpTextR	BEE	Стр.
+		Beehive	Стреловидные снаряды
+		BLU-1B Napalm 750lb	BLU-1B (напалм, 750 фнт.)
+		CBU-24 CEM 800lb	CBU-24 CEM (800 фнт.)
+		Flame Gun	Огнемёт
+	AmmoNameDownTextL	Frag	Оск.
+	AmmoNameUpTextR	Frag	Оск.
+		Fuel Tank 600gal	Топливный бак (600 гал.)
+	AmmoNameDownTextL	HE	Ф
+	AmmoNameUpTextR	HE	Ф
+	AmmoNameDownTextL	HEAT	Кум.
+	AmmoNameUpTextR	HEAT	Кум.
+		Hydra 70 WP	Hydra 70 (белый фосфор)
+		Hydra WP	Hydra (белый фосфор)
+		M197 20mm	20-мм M197
+		M3 20mm HEI	20-мм M3 (ОЗ)
+		M5 40mm	40-мм M5
+		M61 20mm	20-мм M61
+		Mk81 GP 250lb	Mk81 (250 фнт.)
+		Mk82 GP 500lb	Mk82 (500 фнт.)
+		Mk82 GP 500lb Snakeye	Mk82 Snakeye (500 фнт.)
+		Mk84 GP 2000lb	Mk84 (2000 фнт.)
+		Not available	Недоступно
+		Paveway Mk84 2000lb	Paveway Mk84 (2000 фнт.)
+		Press left CTRL for I.R. Seeker!	Левый CTRL: включить ИК ГСН
+		Rice bags 150lb	Мешки риса (150 фнт.)
+	Text	space	Пробел
+	KeyhintText	space	Пробел
+	AmmoNameDownTextL	WP	БФ
+	AmmoNameUpTextR	WP	БФ
+		Zuni 127mm	127-мм Zuni
+
+# Обслуживание и уведомления
+		Air to air missile fired	Ракета «воздух — воздух» запущена
+		Aircraft destroyed	Самолёт уничтожен
+		Aircraft not ready	Самолёт не готов
+		Boat allready inspected	Катер уже досмотрен
+		Boat too far away	Катер слишком далеко
+		Can't enter moving vehicle	Нельзя сесть на ходу
+		Can't enter police vehicle	Нельзя сесть в полицейскую машину
+		Can't enter while reloading	Нельзя сесть во время перезарядки
+		Can't in this helicopter	В этом вертолёте это недоступно
+		Can't lift that	Этот груз не поднять
+		Car Modified	Машина доработана
+		Car sent to nearest service station!	Машина отправлена в ближайшую мастерскую
+		Civilian Vehicle Destroyed!	Гражданская машина уничтожена!
+		Civilian Vehicle Hit	Попадание по гражданской машине
+		Civilian Vehicle Hit!	Попадание по гражданской машине!
+		Engine Access Panel Closed	Моторный люк закрыт
+		Engine Access Panel Open	Моторный люк открыт
+		Engine cooling down	Двигатель остывает
+		Engine Failure!	Отказ двигателя!
+		Engine Oil refilled	Масло долито
+		Engine Overheated!	Двигатель перегрелся!
+		Engine Repaired	Двигатель отремонтирован
+		Engine seems fine	Двигатель исправен
+		Flares not ready...	Ловушки ещё не готовы…
+		Fording Mode On: Engine is choking!	Режим брода включён. Двигатель захлёбывается!
+		Frag shell loading...	Заряжается осколочный…
+		Friendly Aircraft Destroyed!	Союзный самолёт уничтожен!
+		Friendly Aircraft hit!	Попадание по союзному самолёту!
+		Friendly Vehicle Destroyed!	Союзная машина уничтожена!
+		Friendly Vehicle Hit	Попадание по союзной машине
+		Friendly Vehicle Hit!	Попадание по союзной машине!
+		Fuel can refilled	Канистра заправлена
+		Fuel refilled	Топливо пополнено
+		Go to Airplane to board	Подойдите к самолёту для посадки
+		HE shell loading...	Заряжается фугасный…
+		Hydraulics Failure!	Отказ гидравлики!
+		Inspecting boat...	Досмотр катера…
+		Loading APDS Ammo...	Заряжается бронебойный подкалиберный…
+		Loading Beehive Ammo...	Заряжается стреловидный…
+		Loading Frag Ammo...	Заряжается осколочный…
+		Loading HE Ammo...	Заряжается фугасный…
+		Loading HEAT Ammo...	Заряжается кумулятивный…
+		Loading WP Ammo...	Заряжается фосфорный…
+		Low Oil Pressure: Engine Failure	Низкое давление масла. Отказ двигателя!
+		Negative! Exit vehicle first!	Сначала покиньте машину!
+		Negative: Refueling	Нельзя во время заправки
+		No fuel in can	Канистра пуста
+		No Fuel left!	Топливо закончилось!
+		No IR missiles left	Ракеты с ИК ГСН закончились
+		No IR Seeker in aircraft	На борту нет ИК ГСН
+		No Missile lock	Цель не захвачена
+		Not possible on this boat	На этом катере это недоступно
+		Out of Fuel	Топливо закончилось
+		Out of fuel	Топливо закончилось
+		Out of Sec. Ammo	Дополнительный боезапас исчерпан
+		Rearmed, Refueled & Repaired	Ремонт, заправка и БК: готово
+		Rearming...	Пополнение боезапаса…
+		Refilling Ammo...	Пополнение боезапаса…
+		Refueling.	Заправка.
+		Refueling..	Заправка..
+		Refueling...	Заправка…
+		Repairing Vehicle...	Ремонт техники…
+		Repairing: Turret Front	Ремонт передней части башни
+		Repairs Completed	Ремонт завершён
+		Turret Front Repaired	Передняя часть башни отремонтирована
+		Use Master Switch to turn engine off!	Заглушите двигатель главным выключателем!
+		Vehicle Destroyed	Техника уничтожена
+		Vehicle Hit	Попадание по технике
+		Vehicle Hit!	Попадание по технике!
+		Vehicle is fully repaired	Техника полностью отремонтирована
+		Warning: No open flame near fuel spills!	Внимание! Не разводите огонь рядом с разлитым топливом!
+		X: Imp. Radiator	X: улучш. радиатор
+		X: Racing Tires	X: гоночные шины
+		X: Std. Summer Tires	X: летние шины
+		X: Std. Winter Tires	X: зимние шины
+		X: Tune Engine	X: форсировать мотор

@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.5.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.6.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -161,6 +161,38 @@ public sealed class Plugin : BasePlugin
     {
         if (Cyrillic && !HasCyrillic(label.font, translated))
             label.font = Cyrillic;
+        if (name == "LoadoutNameText" && label.transform.parent is { } loadoutRow &&
+            loadoutRow.parent?.name == "HeliLoadoutMenu")
+        {
+            for (int i = 0; i < loadoutRow.childCount; i++)
+            {
+                var sibling = loadoutRow.GetChild(i);
+                if (sibling.name != "LoadoutInfoText")
+                    continue;
+
+                // The two labels share a line and their text rectangles can overlap.
+                var info = sibling.GetComponent<Text>();
+                if (!info)
+                    break;
+                var infoRect = info.rectTransform;
+                var title = label.rectTransform;
+                var infoLeftEdge = infoRect.TransformPoint(new Vector3(infoRect.rect.xMin, 0, 0));
+                float width = title.InverseTransformPoint(infoLeftEdge).x - title.rect.xMin - 8;
+                if (width > 0)
+                {
+                    FitTextWidth(label, translated, Math.Min(title.rect.width, width), info.fontSize);
+                    return;
+                }
+                break;
+            }
+        }
+        if (name == "Text" && label.transform.parent is { } buildButton &&
+            buildButton.name.StartsWith("BuildButton", StringComparison.Ordinal) &&
+            buildButton.parent?.parent?.name is "BuildUI_USA" or "BuildUI_VC")
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 2, label.fontSize);
+            return;
+        }
         if (name is "NameText" or RationsMeatCaption && label.transform.parent?.parent?.name == RationsMenu)
         {
             // Reserve room on both sides for the outlined caption.

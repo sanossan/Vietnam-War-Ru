@@ -8,6 +8,7 @@ internal sealed class Catalog
     internal const string CharacterSkills = "CharacterInfoUI/Skills";
     internal const string CharacterEquipment = "CharacterInfoUI/Equipment";
     internal const string CharacterSpecialItem = "CharacterInfoUI/SpecialItem";
+    internal const string BuildInfo = "BuildHintInformation";
 
     private readonly Dictionary<(string Scene, string Object, string Text), string> lines = new();
     private readonly List<(Regex Pattern, string Translation)> templates = new();
@@ -86,6 +87,9 @@ internal sealed class Catalog
             TranslateWeaponSupply(text) is { } weaponSupply)
             return weaponSupply;
 
+        if (objectName == BuildInfo && TranslateBuildInfo(text) is { } buildInfo)
+            return buildInfo;
+
         const string requiredRank = "Req. Rank ";
         if (objectName == "RequiredRankText" && text.StartsWith(requiredRank, StringComparison.Ordinal) &&
             lines.TryGetValue(("", objectName, requiredRank.TrimEnd()), out var rankCaption))
@@ -129,6 +133,30 @@ internal sealed class Catalog
         RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
     private static readonly Regex EquipmentCondition = new(@" [0-9]+%$",
         RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+    private static readonly Regex BuildStatistic = new(@"\G([^:,\r\n]+): (\d+)(kW)?,\s*",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+
+    private string? TranslateBuildInfo(string text)
+    {
+        int descriptionStart = 0;
+        var statistics = new List<string>();
+        foreach (Match match in BuildStatistic.Matches(text))
+        {
+            if (!lines.TryGetValue(("", BuildInfo, match.Groups[1].Value), out var caption))
+                break;
+            string unit = match.Groups[3].Success ? " кВт" : "";
+            statistics.Add(caption + ": " + match.Groups[2].Value + unit);
+            descriptionStart = match.Index + match.Length;
+        }
+
+        if (statistics.Count == 0)
+            return null;
+
+        string description = text[descriptionStart..];
+        string summary = string.Join(", ", statistics);
+        return description.Length == 0 ? summary
+            : summary + "\n" + lines.GetValueOrDefault(("", BuildInfo, description), description);
+    }
 
     private string? TranslateEquipmentCaption(string text)
     {
