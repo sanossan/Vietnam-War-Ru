@@ -28,14 +28,15 @@
 		Enemy	Противник
 		Enter	Войти
 		Fast Travel	Быстрое перемещение
-		Fast\nTravel	Быстрое\nперемещение
+		Travelling...	Перемещение…
+		Fast\nTravel	Быстрый\nпереход
 		Fire	Огонь
 		Forward	Вперёд
 		Friendly	Союзник
 		G:Change Side	G: сменить сторону
 		Gender:	Пол:
 		General Information:	Общие сведения:
-		Give	Передать
+		Give	Подарить
 		Heal	Лечить
 		Healing	Лечение
 		Health	Здоровье
@@ -59,6 +60,7 @@
 		Loyalty: xxx	Лояльность: xxx
 		Manual	Руководство
 		Map	Карта
+	MapSensorText	sensor	Датчик
 		Mercenaries:	Наёмники:
 		Mininum	Минимум
 		Mods: 1	Модификации: 1
@@ -218,7 +220,7 @@ VietnamMain	ObjectivePrimary	TARGET	ЦЕЛЬ
 AmericaMain	RecruitText	Recruit	Нанять
 HawaiiMain	RecruitText	Recruit	Нанять
 SiberiaMain	RecruitText	Recruit	Нанять
-VietnamMain	RecruitText	Recruit	Набрать бойцов
+VietnamMain	RecruitText	Recruit	Вербовать
 		Recruit A.R.V.N. unit	Призвать бойца АРВ
 		Recruit\nSoldier	Призвать\nсолдата
 		Regroup	Перегруппироваться
@@ -278,6 +280,7 @@ VietnamMain	SubmenuF2/Button2/NameText	Radio	Радист
 	Reloading	Reloading	Перезарядка
 	WaypointText	Rendezvous Point	Точка встречи
 	WaypointText	Rendezvous point	Точка встречи
+	Text	Set Marker	Задать\nметку
 	WaypointText	Stagin Area	Район сбора
 	NameText	Tight	Плотно
 VietnamMain	SoldierDeathInjuryText	W.I.A.	Ранен

@@ -4,7 +4,7 @@
 		!\nIncendiary Ammo\n25$	!\nЗажигательные патроны\n25 $
 		!\nModified M1 Helmet\n400$	!\nДоработанная каска M1\n400 $
 		!\nT61-5 Flak Jacket\n1000$	!\nБронежилет T61-5\n1000 $
-		!\nVariable Body Armor (VBA)\n2000$	!\nмодульный бронежилет VBA\n2000 $
+		!\nVariable Body Armor (VBA)\n2000$	!\nМодульный бронежилет VBA\n2000 $
 		Armorer	Оружейник
 		Armourer	Оружейник
 		Bank	Банк
@@ -22,11 +22,11 @@
 		Cost: None	Бесплатно
 		Deposit	Внести
 		Improved\nJungle Boots\n300$	Улучшенные ботинки\nдля джунглей\n300 $
-		Job applications accepted	Принимаем заявления на работу
+		Job applications accepted	Идёт приём на работу
 		M1944\nHand Grenade Pouch\n150$	Подсумок M1944\nдля гранат\n150 $
 		M56 Ammo Pouch\n250$	Подсумок M56\n250 $
 		M79 Bandolier\n250$	Патронташ M79\n250 $
-		Magazine\n25$	Магазин\n25 $
+		Magazine\n25$	Журнал\n25 $
 		Patriot Arsenal\nGunshop	Оружейный магазин\n«Патриот»
 		Rice Tax	Налог рисом
 		Sell	Продать
@@ -71,3 +71,494 @@
 		Supplies	Припасы
 	RationsSubMenuMainUI/MeatNameText	Tapir	Тапир
 	RationsSubMenuMainUI/MeatNameText	Tiger	Тигр
+
+# Лавки и услуги
+		Shopkeeper	Продавец
+		Buy Groceries	Купить продукты
+		Buy constrution mats.	Купить стройматериалы
+		Buy Medicine	Купить лекарство
+		Buy Spices	Купить специи
+		Buy Food	Купить еду
+		Buy Rice	Купить рис
+		Buy Special Cigarettes	Купить особые сигареты
+		Buy Pho	Купить суп фо
+		Buy Noodles	Купить лапшу
+		Buy Catfish	Купить сома
+		Special Cigarettes (free)	Особые сигареты (бесплатно)
+		Special Cigarettes 5$	Особые сигареты за 5 $
+		Shave	Побриться
+		Laundry service	Сдать вещи в стирку
+		Auto Repair	Ремонт машины
+		Machine shop	Мастерская
+		Rent Scooter	Взять скутер напрокат
+		Taking medicine...	Принимаю лекарство…
+		Drinking coffee...	Пью кофе…
+		Drinking beer...	Пью пиво…
+		Drinking vodka...	Пью водку…
+		Eating food...	Ем…
+		Eating hamburger...	Ем гамбургер…
+		Eating chicken...	Ем курицу…
+		Eating pizza...	Ем пиццу…
+		Eating Taco...	Ем тако…
+		Eating Donut...	Ем пончик…
+		Stimulant+	Стимуляторы +
+		Not enough money	Недостаточно денег
+		Not enough money for repairs	Не хватает денег на ремонт
+		Not enough cash	Не хватает наличных
+		You can't buy this	Вы не можете это купить
+		Can't buy this	Купить нельзя
+		You already own this	У вас это уже есть
+		You already have that installed	Уже установлено
+		You're already wearing that	Вы уже в этой одежде
+		Special Item purchased	Особый предмет куплен
+		No more currently available	Пока нет в наличии
+		Unavailable	Недоступно
+		Out of Order	Не работает
+		You can't carry that much more	Столько не унести
+		You can't carry more gold	Больше золота не унести
+		Clothing Store	Магазин одежды
+		Service Station	Автосервис
+
+# Банк, имущество и билеты
+		Press G to Deposit 50% of your Cash	G — внести на счёт 50% наличных
+		Press G to Withdraw 25% of your Balance	G — снять 25% остатка на счёте
+		Sorry, we don't do business with criminals	Извините, мы не обслуживаем преступников
+		Sorry, min. deposit is 10$	Минимальная сумма вклада — 10 $
+		B: Buy Property	B: Купить недвижимость
+		B: Sell Property	B: Продать недвижимость
+		B: Buy Car	B: Купить машину
+		Property Purchased	Недвижимость куплена
+		Property Sold	Недвижимость продана
+		Property Tax:	Налог на недвижимость:
+		Mortgage Cost:	Платёж по ипотеке:
+		Mortgage Debt:	Долг по ипотеке:
+		Property Name	Название объекта
+		Value:	Стоимость:
+		Price:	Цена:
+		Condition:	Состояние:
+		Size:	Размер:
+		County:	Округ:
+	PropertyPriceText	Price: XXXXXX$	Цена: XXXXXX $
+		Rent Income:	Доход от аренды:
+		No valuables found	Ценностей нет
+		Ticket purchased	Билет куплен
+		Ticket already owned	Билет уже есть
+		You arrived at destination	Вы прибыли на место
+		You have arrived at the destination	Вы прибыли на место
+		Sorry, you have no visa for U.S.A.	У вас нет визы США
+		Finish 1 Tour of Service first	Сначала отслужите один срок
+		Can't take bus unless in civilian outfit	В автобус пускают только в гражданской одежде
+		You don't have money for the bus	Не хватает денег на проезд
+		Getting on bus...	Сажусь в автобус…
+		due to a chemical accident.	из-за аварии на химическом предприятии.
+
+# Общение с жителями и проверка документов
+	LMB_InteractHint	LMB:\nInteract	ЛКМ:\nОбщение
+	LMB_DogInteractHint	LMB:\nInteract	ЛКМ:\nУход
+		Talk Pos.	Похвалить
+		Talk Neg.	Оскорбить
+		Hearts\n& Minds	Сердца\nи умы
+		Taunt	Оскорбить
+		Coercion	Принуждение
+		Persuasive	Убедительно
+		Gentle	Мягко
+	MissionHint	Recruit	Нанять
+		Villager Recruited	Житель вступил в ряды Вьетконга
+		Recruiting failed	Не удалось завербовать жителя
+		No Rice available	Риса нет
+		Rice delivered!	Рис доставлен!
+		Need more Rice!	Нужно больше риса!
+		Base Rice Supply -2	Запасы риса на базе −2
+		Papers look suspicious	Документы вызывают подозрения
+		Papers look legit	Документы в порядке
+		LawAndOrder	Закон и порядок
+		LawAndOrder+	Закон и порядок +
+		Weapons cache revealed	Обнаружен тайник с оружием
+		VC Tunnel revealed	Обнаружен тоннель Вьетконга
+		VC Base revealed	Обнаружена база Вьетконга
+		no information revealed	Ничего узнать не удалось
+		HeartsAndMinds+	«Сердца и умы» +
+		Vietnamese+	Вьетнамский язык +
+		Charisma+	Харизма +
+		Luck+	Удача +
+		Reputation+	Репутация +
+		Reputation-	Репутация −
+	GenderText	F	Ж
+	GenderText	M	М
+		Tourist Visa:	Туристическая виза:
+	VisaDisplayText	30 days	30 дней
+
+# Ответы бойцов
+		yes?	Да?
+		hi	Привет!
+		at your service	Слушаю!
+		i'm ok	Я в порядке.
+		i've been hit	В меня попали!
+		i'm wounded	Я ранен!
+		medic!	Санитара!
+		Hail Thor!	Слава Тору!
+		hmm you sure about this?	Хм… Вы уверены?
+		they're all VC to me	По мне, все они из Вьетконга.
+		if they run, they're Vietcong!	Бегут — значит, вьетконговцы!
+		damm commies! kill 'em boys!	Чёртовы коммунисты! Бей их, парни!
+		they're all capitalist traitors	Все они продажные предатели!
+		if they run, they're reactionaries!	Бегут — значит, реакционеры!
+		damm capitalists! Fire!	Чёртовы капиталисты! Огонь!
+
+# Уход за собакой
+		Feed	Кормить
+		Treat	Угостить
+	DogHungryWarning	HUNGRY	ГОЛОДНА
+	Courage	Courage:  XXX	Смелость: XXX
+	Strength	Strength: XXX	Сила: XXX
+	Combat	Combat:   XXX	Бой: XXX
+	Intelligence	Intelli.: XXX	Ум: XXX
+		DogTrainer+	Дрессировка собак +
+		DogTrainer	Дрессировка собак
+		Dog: Intelligence+	Собака: ум +
+		Dog: Intel.+	Собака: ум +
+		Dog: Strength+	Собака: сила +
+		Dog: Strength-	Собака: сила −
+		Dog: Courage+	Собака: смелость +
+		Dog: Combat+	Собака: бой +
+		Dog is hungry	Собака голодна
+		Dog found you	Собака вас нашла
+		Dog is now loyal!	Собака теперь вам предана!
+		Dog: Retreating (low courage)	Собака испугалась и отступает
+		Dog returning	Собака возвращается
+		Dog attacking!	Собака атакует!
+		Dog spotted something!	Собака что-то заметила!
+		Your Dog has died!	Ваша собака погибла!
+		Dog Kill +5XP	Собака убила врага. Опыт +5
+
+# Профессии в паспорте
+	OccupationText	Teacher	Учитель
+	OccupationText	Nurse	Медсестра
+	OccupationText	Housewife	Домохозяйка
+	OccupationText	Secretary	Секретарь
+	OccupationText	Flight Attendant	Стюардесса
+	OccupationText	Translator	Переводчик
+	OccupationText	Singer	Певица
+	OccupationText	Sales Assistant	Продавец
+	OccupationText	Governent Employee	Госслужащий
+	OccupationText	Student	Студент
+	OccupationText	Engineer	Инженер
+	OccupationText	Shopkeeper	Торговец
+	OccupationText	Accountant	Бухгалтер
+	OccupationText	Doctor	Врач
+	OccupationText	Architect	Архитектор
+	OccupationText	Truck Driver	Водитель грузовика
+	OccupationText	Farmer	Фермер
+	OccupationText	Dock Worker	Докер
+	OccupationText	Professor	Профессор
+	OccupationText	Chef	Повар
+	OccupationText	Baker	Пекарь
+	OccupationText	Office Clerk	Служащий
+	OccupationText	Lawyer	Адвокат
+	OccupationText	Fisherman	Рыбак
+	OccupationText	Tour Operator	Туроператор
+	OccupationText	Electrician	Электрик
+	OccupationText	Mechanic	Механик
+	OccupationText	Musician	Музыкант
+	OccupationText	Artist	Художник
+	OccupationText	Dentist	Стоматолог
+	OccupationText	Date Farmer	Сборщик фиников
+	OccupationText	Pilot	Пилот
+	OccupationText	Secret Police	Тайная полиция
+	OccupationText	Pensioner	Пенсионер
+	OccupationText	Geologist	Геолог
+	OccupationText	Archeologist	Археолог
+
+# Работа и набор бойцов
+		Recruiting Station	Призывной пункт
+		Press "Y" to sign up for another tour of duty	Нажмите Y, чтобы остаться ещё на один срок
+		APPLY AS FBI AGENT	ПОДАТЬ ЗАЯВЛЕНИЕ В ФБР
+		Press G to apply as FBI agent	G — подать заявление в ФБР
+		Press G to apply for Prison Guard job	G — устроиться надзирателем
+		Press G to accept Spy mission to Siberia	G — принять разведзадание в Сибири
+		Apply for C.I.A. Spy mission\nto Siberia, U.S.S.R.\n(Press G)	Подать заявку на задание ЦРУ\nв Сибири, СССР\n(нажмите G)
+		Spy Job\n(Siberia, U.S.S.R.)	Разведзадание\n(Сибирь, СССР)
+		Job applicants with recent crime history not accepted	Недавно совершивших преступление на работу не берём
+		You need more Police XP	Не хватает опыта службы в полиции
+		We don't hire inmates	Заключённых на работу не берём
+		Job application rejected	Заявление отклонено
+		Job application accepted	Заявление принято
+		Welcome to the police	Добро пожаловать в полицию!
+		Welcome to U.S. Border Patrol	Добро пожаловать в Пограничную службу США!
+		Welcome to the FBI	Добро пожаловать в ФБР!
+		You are now Prison Guard!	Вы приняты на работу надзирателем!
+		You're fired!	Вы уволены!
+		You are no longer Prison Guard	Вы больше не работаете надзирателем
+		You were fired from the Police force	Вас уволили из полиции
+		Job Tasks: You are in charge of Cell Block A!	Вы отвечаете за тюремный блок А!
+		Prison guard salery: 200$	Зарплата надзирателя: 200 $
+		Job Task Completed	Поручение выполнено
+		Job Task Failed	Поручение провалено
+		Job Completed	Работа выполнена
+		New truck job marked on map	Новый заказ на перевозку отмечен на карте
+		See Map for destination	Пункт назначения отмечен на карте
+		Truck Job:\nTrailer	Перевозка:\nприцеп
+		Truck Job:\nDestination	Перевозка:\nпункт назначения
+		Truck Driver Job:\nTrailer	Перевозка:\nприцеп
+		Truck Driver Job:\nDestination	Перевозка:\nпункт назначения
+		Recruit Gangmember	Принять в банду
+		New Gang formed!	Банда создана!
+		Grow gang by recruiting criminals	Принимайте преступников в банду
+		Gang member recruited	В банде новичок
+		Gang is too big	Банда уже слишком большая
+		Criminal XP +10	Криминальный опыт +10
+
+# Адвокат и полиция
+		Lawyer	Адвокат
+		Fire Lawyer	Уволить адвоката
+		You already have a lawyer, fire him first	Сначала увольте своего адвоката
+		You fired your lawyer	Вы уволили адвоката
+		This is not the lawyer you hired	Вы наняли другого адвоката
+		You don't have a lawyer	У вас нет адвоката
+		Lawyer: I will try to get any prison sentence reduced.	Адвокат: «Постараюсь добиться смягчения приговора».
+		Lawyer: And I reduce seizure of valuables	Адвокат: «И прослежу, чтобы у вас изъяли поменьше».
+		You no longer have a Lawyer (fee not payed)	Адвокат отказался от дела из-за неуплаты
+		No money for bail payment	Не хватает денег на залог
+		You'll be released in 25s	Вас отпустят через 25 с
+		Bail paid: -100$	Залог внесён: −100 $
+		You called the Police	Вы вызвали полицию
+		No Police Nearby	Поблизости нет полиции
+		You reported evidence	Вы сообщили об уликах
+		You reported circumstantial evidence	Вы сообщили о косвенных уликах
+		Police: 'We're going to need more evidence	Полиция: «Нам нужно больше улик».
+		We will investigate it right away	Мы немедленно займёмся этим делом
+		Informant+	Осведомитель +
+
+# Плата за проезд
+		Pay Road Toll\n(200$)	Оплатить проезд\n(200 $)
+		Stop! Pay the toll!	Стой! Плати за проезд!
+		Thanks. I'm saving up for a bike	Спасибо. Коплю на мотоцикл.
+		This will help me finally buy a bike	Теперь-то я куплю себе мотоцикл!
+		I told you this would work boys	Парни, я же говорил, что сработает!
+		Thanks. We should do this every night	Спасибо! Надо так каждый вечер.
+		Nice. This was a good idea	Здорово мы это придумали!
+		Thank you for using our toll road	Спасибо, что выбрали нашу платную дорогу!
+		Next time, hurry up about it	В другой раз пошевеливайся!
+		They accepted the little money you had	У вас забрали последние деньги
+		Next time bring more money!	В другой раз прихвати побольше денег!
+		You didn't pay the toll!	Вы не заплатили за проезд!
+
+# Скупщик в баре
+		'Ah you got some weed for me'	«А, травку мне принёс?»
+		'I'll call up some vets and turn this into money'	«Позвоню знакомым ветеранам. Они купят».
+		'I will call my hippie contacts'	«Звякну знакомым хиппи».
+		'I will unload this to hippies right away'	«Я тут же сплавлю это хиппи».
+		'Nice doing business with you.'	«Приятно иметь с тобой дело».
+		'I will sell this to desert hippies in no time'	«Хиппи в пустыне это с руками оторвут».
+		'I see you got some grown in the south. That pays more.'	«Вижу, травка с юга. За такую больше дам».
+		'Weed grown in new Texico or further south pays 2X'	«За травку из Нью-Тексико и южнее плачу вдвое больше».
+		'This looks alright, you got a deal.'	«С виду неплохо. Беру».
+		'Come back when you have something to sell	«Приходи, когда будет что продать».
+		'I will pay more if it is grown in the south	«За южную плачу больше».
+		'Don't waste my time. Minimum is 1 oz	«Не трать моё время. Беру от унции».
+		'It's being smuggled over the southern border,	«Её везут контрабандой через южную границу».
+		'You can find some in that region.'	«Там и поищи».
+		'I hear they grow a lot of it right on...	«Говорят, её много выращивают прямо…
+		'the other side of the southern border.'	…по ту сторону южной границы».
+		'Corn farmers will hide it in corn fields..	«Фермеры прячут её в кукурузе…»
+		'Hippies are growing down in New Texico.	«Хиппи выращивают её на юге, в Нью-Тексико».
+		'Hippies are growing in New Texico.	«Хиппи выращивают её в Нью-Тексико».
+		'..Why don't you go steal some of it	«…Может, стащишь у них немного?»
+		You can't carry more weed. Sell it first	Больше марихуаны не унести. Сначала продайте то, что есть
+		You harvested 1 oz of weed	Собрана унция марихуаны
+		PH Test Kits +1	Набор для проверки pH +1
+		Growth fertilizer +10lb	Удобрение для роста +10 фнт.
+		Seeds +12	Семена +12
+
+# Паспорт и команды
+	WeightHeader	Weight:	Вес:
+	AddressHeader	Address:	Адрес:
+	OccupationHeader	Occupation:	Профессия:
+	NameHeader	Name, Surname:	Имя, фамилия:
+	IDHeader	ID:	№:
+	VisaStampsHeader	Visa Stamps:	Отметки:
+	ReprimandText	BadDog	Отругать
+
+# Ночной клуб
+		NightClub	Ночной клуб
+		Night Club	Ночной клуб
+		Club Owner	Владелец клуба
+		Buy Club Membership\n10000$\n(Press G)	Вступить в клуб\n10 000 $\n(нажмите G)
+		Buy Political influence\n5000$\n(Press G)	Купить влияние\n5 000 $\n(нажмите G)
+		Press G to buy Club Membership	G — вступить в клуб
+		Manager: 'Hi Boss'	Управляющий: «Привет, босс!»
+		Manager: 'Welcome Sir. Please go right ahead'	Управляющий: «Добро пожаловать, сэр. Проходите».
+		Manager: 'Do you wish to become a member?'	Управляющий: «Хотите вступить в клуб?»
+		Manager: 'There is a modest fee to pay'	Управляющий: «Потребуется небольшой взнос».
+		Manager: 'This area is for club members only'	Управляющий: «Сюда могут пройти только члены клуба».
+		Manager: 'Uhm, Sorry it's not in use anymore.'	Управляющий: «Э-э… Извините, это больше не работает».
+		Manager: 'Come back when things have settled down please'	Управляющий: «Загляните, когда всё уляжется».
+		You paid 10000$ for club membership.	Вы заплатили за членство в клубе 10 000 $
+		You're now part of high society.	Теперь вы в высшем свете
+		YOu don't have enough cash'	Не хватает наличных
+		PoliticalReputation+	Политическая репутация +
+		PoliticalReputation+ (Wine)	Политическая репутация + (вино)
+		Leadership+	Лидерство +
+		Politician: 'So, you want to get into politics?'	Политик: «Итак, хотите заняться политикой?»
+		Politician: 'For a small compensation, I can pull some strings'	Политик: «За небольшую плату пущу в ход свои связи».
+		Politician: 'Hi, you need some political favors?'	Политик: «Здравствуйте. Нужна поддержка в политике?»
+		Politician: 'We can talk later'	Политик: «Поговорим позже».
+		Political bribe: -5000$	Взятка политику: −5 000 $
+		Politician: 'Thanks, I will try to get you on the ballot'	Политик: «Спасибо. Постараюсь включить вас в список кандидатов».
+		Politician: 'Very well, you won't regret this. I know everyone.'	Политик: «Договорились. Не пожалеете, я тут всех знаю».
+		Use a phone to report.\nIt will ruin your standing\nwith the club	Сообщите по телефону.\nЭто испортит вам\nрепутацию в клубе.
+		Manager: 'Excellent choice Sir.	Управляющий: «Отличный выбор, сэр».
+		Manager: 'Excellent choice Boss	Управляющий: «Отличный выбор, босс».
+		Bartender doesn't like you enough	Бармен не слишком к вам расположен
+		You can't do that now	Сейчас это невозможно
+		Manager: 'She will be ready in a moment.	Управляющий: «Она скоро будет готова».
+		Manager: 'You know the drill Boss	Управляющий: «Вы знаете порядок, босс».
+		Manager: 'The hostess is now ready Sir.'	Управляющий: «Хостес готова, сэр».
+		Manager: 'The hostess is now ready Boss.'	Управляющий: «Хостес готова, босс».
+		A few moments later...	Чуть позже…
+		You tipped 500$, Club standing +1	Чаевые 500 $. Репутация в клубе +1
+		You can't afford to tip 500$. Club standing -1	Нет 500 $ на чаевые. Репутация в клубе −1
+		You are not a member of the club	Вы не состоите в клубе
+		Bartenders are not at work at the moment	Сейчас барменов нет на смене
+		Faith- (Night Club)	Вера − (ночной клуб)
+		Stamina- (Passive smoking)	Выносливость − (пассивное курение)
+		Stamina++	Выносливость ++
+		Club owner was arrested	Владельца клуба арестовали
+		Police closed down the night club	Полиция закрыла ночной клуб
+		Night Club property price is now 50% lower	Стоимость клуба упала на 50%
+		Club owner has died.	Владелец клуба умер
+		Club is closed until new owner buys it	Клуб закрыт до смены владельца
+		New Bartender is ready for work	Новый бармен готов к работе
+		You fired the newest bartender	Вы уволили последнего нанятого бармена
+		New security guard is ready for work	Новый охранник готов к работе
+		Club guest was killed.	Посетитель клуба убит
+		Night Club Cover Charge: -5$	Вход в клуб: −5 $
+		Cover Charge:	Плата за вход:
+		5$ Males only	5 $ только для мужчин
+		No Ponchos	В пончо нельзя
+		No Poor\nPeople	Бедным\nвход воспрещён
+		No Hippie\nOutfits	Одежда хиппи\nзапрещена
+		First employees arrived at Night Club	Первые сотрудники клуба вышли на смену
+		Last employees left Night Club	Последние сотрудники покинули клуб
+		Cash was used to cover it	Убыток покрыт наличными
+		Cash and/or bank account was used to cover it	Убыток покрыт из ваших средств
+		Not enough cash or in account to cover it!	Не хватает ни наличных, ни денег на счёте!
+		Night Club debt was paid in cash!	Долг клуба погашен наличными
+		The debt was paid from bank acc. and cash!	Долг погашен со счёта и наличными
+		You can't pay the debt!!	Вам нечем платить по долгам!
+		Night Club will be sold	Ночной клуб выставят на продажу
+		assets will be liquidated!!	имущество распродадут!
+		Debt was paid from sale of property	Долг погашен за счёт продажи имущества
+		Night Club was sold.	Ночной клуб продан
+		You changed the Cover Charge	Вы изменили плату за вход
+		You changed the Prices	Вы изменили цены
+		You changed the Closing Time	Вы изменили время закрытия
+		You changed the Dress Code	Вы изменили дресс-код
+		You changed Happy Hour	Вы изменили время скидок
+		You changed the Opening Time	Вы изменили время открытия
+		THE NUMBERS\nARER RED!\n\nFORCED LIQUIDATION\n IN 24h UNLESS\nCREDITORS ARE PAID\nIN FULL.	МЫ НЕСЁМ\nУБЫТКИ!\n\nПОГАСИТЕ ВСЕ ДОЛГИ\nЗА 24 ЧАСА,\nИНАЧЕ ИМУЩЕСТВО\nРАСПРОДАДУТ.
+
+# Услуги и товары на панели взаимодействия
+		Change Prices	Изменить цены
+		Closing Time	Время закрытия
+		Opening Time	Время открытия
+		Cover Charge	Плата за вход
+		Dress Code	Дресс-код
+		Fire Newest Bartender	Уволить нового бармена
+		Happy Hour	Время скидок
+		Hire New Bartender	Нанять бармена
+		Members Club	Клуб для своих
+		Members Lounge	Зал для членов клуба
+		Take Beer	Взять пиво
+		Take Vodka	Взять водку
+		Take special cigs	Взять особые сигареты
+		Telephone	Телефон
+		Vault Door	Дверь хранилища
+		Buy Soil PH Test Kit	Купить набор для проверки pH почвы
+		Buy Growth Fertilizer	Купить удобрение для роста
+		Buy Bloom Fertilizer	Купить удобрение для цветения
+		Buy Late Bloom Fert.	Купить удобрение для позднего цветения
+		Buy Haze Seeds	Купить семена «Хейз»
+		Buy Indicaaa Seeds	Купить семена «Индика»
+		Buy JunglestickSeeds	Купить семена «Джанглстик»
+		Buy North Star Seeds	Купить семена «Полярная звезда»
+		Buy Ruderalis Seeds	Купить семена рудералиса
+		Buy Texicana Seeds	Купить семена «Тексикана»
+		Buy Heavy Flak Jacket	Купить тяжёлый бронежилет
+		Buy Improved Jungle Boots	Купить улучшенные ботинки для джунглей
+		Buy Mod M1 Helmet	Купить доработанную каску M1
+		Buy T61-5 Flak Jacket	Купить бронежилет T61-5
+		Buy VBA	Купить модульный бронежилет VBA
+		Buy Hand Grenade Pouch	Купить подсумок для гранат
+		Buy M56 Ammo Pouch	Купить подсумок M56
+		Buy M79 Bandolier	Купить патронташ M79
+		Buy Magazine	Купить журнал
+		Buy Incendiary Ammo	Купить зажигательные патроны
+		Patriot Arsenal Gunshop	Оружейный магазин «Патриот»
+
+# Уведомления при покупке особых предметов
+		Faith -2	Вера −2
+		Playboob Magazine picked up	Получено: журнал Playboob
+		Playboob Magazine already carried	Уже есть: журнал Playboob
+		Playboob Magazine equipped	Экипировано: журнал Playboob
+		Playboob Magazine not equipped	Не экипировано: журнал Playboob
+		Ammo Pouch picked up	Получено: подсумок
+		Ammo Pouch already carried	Уже есть: подсумок
+		Ammo Pouch equipped	Экипировано: подсумок
+		Ammo Pouch not equipped	Не экипировано: подсумок
+		Hand Grenade Pouch picked up	Получено: подсумок для гранат
+		Hand Grenade Pouch already carried	Уже есть: подсумок для гранат
+		Hand Grenade Pouch equipped	Экипировано: подсумок для гранат
+		Hand Grenade Pouch not equipped	Не экипировано: подсумок для гранат
+		M79 Ammo Pouch picked up	Получено: подсумок для M79
+		M79 Ammo Pouch already carried	Уже есть: подсумок для M79
+		M79 Ammo Pouch equipped	Экипировано: подсумок для M79
+		M79 Ammo Pouch not equipped	Не экипировано: подсумок для M79
+		Imp. Jungle Boots picked up	Получено: улучшенные ботинки
+		Imp. Jungle Boots already carried	Уже есть: улучшенные ботинки
+		Imp. Jungle Boots equipped	Экипировано: улучшенные ботинки
+		Imp. Jungle Boots not equipped	Не экипировано: улучшенные ботинки
+
+# Товары и услуги в США
+		Big Rock Bank	Банк Биг-Рока
+		North Bank	Северный банк
+		Thor Corp Bank	Банк «Тор Корп»
+		Indian Trading Post	Индейская лавка
+		Change Music	Сменить музыку
+		Change track	Сменить трек
+		Number 1	№ 1
+		Number 2	№ 2
+		Number 3	№ 3
+		Number 4	№ 4
+		Number 5	№ 5
+		PH\nTEST	Тест\npH
+		Fert	Удобр.
+		HazeSeeds +12	Семена «Хейз» +12
+		IndicaaaSeeds +12	Семена «Индика» +12
+		JunglestickSeeds +12	Семена «Джанглстик» +12
+		North StarSeeds +12	Семена «Полярная звезда» +12
+		RuderalisSeeds +12	Семена рудералиса +12
+		TexicanaSeeds +12	Семена «Тексикана» +12
+
+# Автосервис
+		X: Long Gearing	X: Длинные передачи
+		X: Standard Gearing	X: Стандартные передачи
+		H: Interior	H: Салон
+		Interior	Салон
+		N: Details	N: Подробнее
+		X: Short Gearing	X: Короткие передачи
+		X: Suspension	X: Подвеска
+		Suspension	Подвеска
+		K: Carburator	K: Карбюратор
+		X: Imp. Suspension	X: Улучшенная подвеска
+		X: Air Freshener	X: Освежитель воздуха
+		X: Exhaust	X: Выхлоп
+		Carburators	Карбюраторы
+		Exhaust	Выхлоп
+		U: Suspension	U: Подвеска
+		X: Dixie Horn	X: Клаксон «Дикси»
+		X: Optim. Carburator	X: Настроенный карбюратор
+		X: Fake Exhaust Pipe	X: Муляж выхлопной трубы
+		L: Misc.	L: Прочее
+		Misc.	Прочее
+		X: Remove Muffler	X: Снять глушитель

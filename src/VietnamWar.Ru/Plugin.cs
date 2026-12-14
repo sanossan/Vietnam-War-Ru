@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.6.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.7.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -191,6 +191,11 @@ public sealed class Plugin : BasePlugin
             buildButton.parent?.parent?.name is "BuildUI_USA" or "BuildUI_VC")
         {
             FitTextWidth(label, translated, label.rectTransform.rect.width - 2, label.fontSize);
+            return;
+        }
+        if (name == "NameText" && label.transform.parent?.name == "SoldiersNearFollowButtonF5")
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 4, label.fontSize);
             return;
         }
         if (name is "NameText" or RationsMeatCaption && label.transform.parent?.parent?.name == RationsMenu)

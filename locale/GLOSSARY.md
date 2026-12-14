@@ -27,6 +27,10 @@
 | Armourer | оружейник |
 | Armourer mod. | доработка оружия |
 | Magazine, mag. | магазин, в обозначениях ёмкости — число патронов |
+| Magazine (в лавке особых предметов), Playboob Magazine | журнал, журнал Playboob |
+| Shopkeeper | продавец, в графе «Профессия» паспорта — торговец |
+| Rice Tax | налог рисом |
+| Club Standing | репутация в клубе |
 | Rate of fire | темп стрельбы |
 | Muzzle velocity | начальная скорость пули, в меню оружейника — начальная скорость |
 | Starlight Scope PVS2 | ночной прицел PVS2 |
@@ -40,6 +44,7 @@
 | Broken Arrow | «Сломанная стрела» |
 | Medic | санитар в составе отделения, врач в госпитале |
 | Victory Points, VP | очки победы, ОП |
+| Victory Point, VP (объект на карте) | ключевая точка, в уведомлениях о захвате — точка |
 | Reinforcement Points, RP | очки подкрепления |
 | Construction Supplies, Construction Mats | стройматериалы |
 | Supply Point | пункт снабжения |

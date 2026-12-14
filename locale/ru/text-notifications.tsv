@@ -219,7 +219,7 @@
 		Vehicle Refueled	Техника заправлена
 		You entered military restricted area!	Вы вошли на закрытую военную территорию!
 		You gave 10$	Вы отдали 10 $
-		You gave a Janky Bar	Вы отдали батончик «Джэнки»
+		You gave a Janky Bar	Вы отдали батончик «Джанки»
 		You gave a Ration	Вы отдали паёк
 		You have nothing to give	Вам нечего предложить
 		You left the restricted area	Вы покинули закрытую зону
@@ -283,3 +283,492 @@
 		Weapon purchased	Оружие куплено
 		Weapon sold: +250$	Оружие продано: +250 $
 		You retrieved your weapons	Вы забрали своё оружие
+# Самочувствие, питание и отдых
+		Ants in your pants!	Муравьи в штанах!
+		Climate too Hot	Слишком жарко
+		Climate too hot	Слишком жарко
+		Climate: Extreme	Климат: экстремальная жара
+		Climate: Hot	Климат: жаркий
+		Climate: Temperate	Климат: умеренный
+		Climate: Very Hot	Климат: очень жаркий
+		Climate: Warm	Климат: тёплый
+		Eating Janky Bar...	Вы едите батончик «Джанки»…
+		Eating Meat...	Вы едите мясо…
+		Eating prison slop...	Вы едите тюремную баланду…
+		Effect of coffee wearing off	Действие кофе ослабевает
+		Healing complete	Лечение завершено
+		Health Increased	Запас здоровья увеличен
+		Health Regained	Здоровье восстановлено
+		Health regained	Здоровье восстановлено
+		Home sweet home...	Дом, милый дом…
+		Meat Cooked	Мясо готово
+		Morefine effect wore off	Действие морфина прошло
+		No Janky Bars left	Батончики «Джанки» закончились
+		No Meat left	Мясо закончилось
+		No water left!	Вода закончилась!
+		Water Found!	Вы нашли воду!
+		Water refilled	Фляга наполнена
+		Well Fed	Сыт
+		Well Medicated	Под действием лекарств
+		You are done eating	Вы закончили есть
+		You died!	Вы погибли!
+		You don't feel so good	Вам нехорошо
+		You feel Morefine effect	Морфин подействовал
+		You feel drunk	Вы пьяны
+		You feel energized	Вы полны сил
+		You feel hungry	Вы проголодались
+		You feel less high	Кайф проходит
+		You feel less pain	Боль утихает
+		You feel no pain	Вы не чувствуете боли
+		You feel normal again	Вы снова в норме
+		You feel sober	Вы протрезвели
+		You feel special	У вас необычные ощущения
+		You feel very special	У вас очень необычные ощущения
+		You feel well fed and energized	Вы сыты и полны сил
+		You fell asleep	Вы заснули
+		You got out of wheelchair	Вы встали с инвалидной коляски
+		You killed your dog!	Вы убили свою собаку!
+		You no longer feel energized	Бодрость прошла
+		You overdosed!	Передозировка!
+		You sat down in wheelchair	Вы сели в инвалидную коляску
+		You took too much	Вы приняли слишком много
+		You're awake	Вы проснулись
+		You're dying from dehydration!	Вы умираете от жажды!
+		no ciggy	Сигарет нет
+		no smoking	Курить запрещено
+		no smoking please	Пожалуйста, не курите
+# Служба, розыск и заключение
+		Deploying to Vietnam...	Отправка во Вьетнам…
+		Draft Dodger mode unlocked!	Открыт режим «Уклонист»!
+		DraftDodger Mode unlocked	Открыт режим «Уклонист»!
+		Draft Dodger: DOJ is no longer searching for you	Уклонист: Минюст прекратил розыск
+		Evidence found. You can report by Phone	Найдены улики. Сообщите по телефону
+		Evidence found. You can report by phone	Найдены улики. Сообщите по телефону
+		Get back in the cage	Вернитесь в клетку
+		Get back to prison or you will be fired!	Вернитесь в тюрьму, иначе вас уволят!
+		Get back to your base now! AWOL won't be tolerated!	Немедленно на базу! Самоволка запрещена!
+		Get back to your cell before night time!	Вернитесь в камеру до темноты!
+		Great work, you found circumstantial evidence	Отлично! Вы нашли косвенные улики
+		Inmates not allowed here!	Заключённым сюда нельзя!
+		Leathal force was authorized to stop you!	Против вас разрешено применять смертельную силу!
+		Leave the restricted area!	Покиньте запретную зону!
+		MPs have been called!	Вызвана военная полиция!
+		Need to finish Tour of Service	Завершите срок службы
+		New Rank!	Новое звание!
+		New skill aquired!	Вы освоили новый навык!
+		No contraband found	Запрещённых предметов не найдено
+		No longer under investigation	Расследование прекращено
+		Stay hidden in mountains a bit longer	Ещё немного побудьте в укрытии в горах
+		Time to walk the yard	Пора на прогулку во двор
+		Unauthorized Area!	Запретная зона!
+		Wanted Lvl: 0	Уровень розыска: 0
+		You are a Traitor!	Вы предатель!
+		You are imprisoned	Вы в тюрьме
+		You are no longer Draft Violator	Вас больше не считают уклонистом
+		You are now a wanted fugitive!	Вы в розыске за побег!
+		You are under arrest!	Вы арестованы!
+		You didn't make it back to cell! 1 night added.	Вы не вернулись в камеру вовремя. Срок +1 ночь
+		You entered restricted area!	Вы вошли в запретную зону!
+		You have entered a restricted area!	Вы вошли в запретную зону!
+		You found criminal evidence	Вы нашли улики
+		You have returned!	Вы вернулись!
+		You wake up in your cell	Вы проснулись в камере
+		You're being filmed	Вас снимают на камеру
+		You're no longer a Traitor!	Вас больше не считают предателем!
+		You're under investigation!	Вы под следствием!
+		Your are now free to go	Вы свободны
+		Your are now free to go (lawyer: -1day)	Вы свободны. Адвокат сократил срок на день
+# Бой, потери и помощь
+		Affirmative, moving out	Вас понял, выдвигаемся
+		Affirmative: Constructing defenses...	Вас понял, возводим укрепления…
+		Air Cavalry Picked up!	Воздушная кавалерия на борту!
+		Air Cavalry deployed!	Воздушная кавалерия высадилась!
+		Airplane Hit!	Попадание по самолёту!
+		Already there	Уже на месте
+		Ambush mode: Off	Режим засады выключен
+		Ambush mode: On	Режим засады включён
+		Americans have landed!	Американцы высадились!
+		Armored Unit Spotted	Обнаружена бронетехника
+		Attack Target Set!	Цель атаки задана!
+		Attack order completed!	Приказ об атаке выполнен!
+		Attacking target!	Атакуем цель!
+		B-52 strike approved	Удар B-52 одобрен
+		Body position noted (report at bodybags)	Место отмечено. Доложите у мешков для тел
+		Bomb Defused	Бомба обезврежена
+		Can't desert now!	Сейчас нельзя дезертировать!
+		Can't while in Civ. clothes!	В гражданской одежде нельзя!
+		Charging 100m forward	В атаку на 100 м вперёд
+		Charging to Marker	В атаку до метки
+		Civ. Dummy Hit!	Задет манекен мирного жителя!
+		Civilian Killed	Убит мирный житель
+		Civilian killed	Убит мирный житель
+		Civilian Killed!	Убит мирный житель!
+		Civilian killed!	Убит мирный житель!
+		Civilian Wounded!	Ранен мирный житель!
+		Civilian sprayed with Agent O.	Мирный житель попал под Agent Orange
+		Civilian wound treated	Мирному жителю оказана помощь
+		Cvilian Hit!	Задет мирный житель!
+		Defusing bomb...	Обезвреживание бомбы…
+		Destination set	Пункт назначения задан
+		Destination: Mission target	Пункт назначения — цель миссии
+		Don't expect reinforcements.	Подкреплений не ждите.
+		Ememy Grad sabotaged	Вражеский «Град» выведен из строя
+		Enemy Aircraft Destroyed	Самолёт противника уничтожен
+		Enemy Hit!	Попадание по противнику!
+		Enemy Killed!	Противник убит!
+		Enemy Vehicle Hit!	Попадание по технике противника!
+		Enemy Wounded!	Противник ранен!
+		Enemy killed with Agent O.	Противник погиб от Agent Orange
+		Enemy sprayed with Agent O.	Противник попал под Agent Orange
+		F4s attacking!	Атакуют F-4!
+		F4s spotted!	Замечены F-4!
+		Fighter Aircrafts targeting you!	Вас атакуют истребители!
+		Fougasse Detonated!	Фугас взорвался!
+		Found bodies reported	О найденных телах доложено
+		Friendly Chaplain Killed!	Погиб наш капеллан!
+		Friendly High Rank Officer Killed!	Погиб наш старший офицер!
+		Friendly Killed!	Погиб наш боец!
+		Friendly Soldier Killed!	Погиб наш боец!
+		Friendly Officer killed!	Погиб наш офицер!
+		Friendly Soldier Hit!	Задет наш боец!
+		Friendly soldier hit!	Задет наш боец!
+		Friendly Wounded!	Ранен наш боец!
+		Friendly fire!	Огонь по своим!
+		Friendly sprayed Agent O.	Наш боец попал под Agent Orange
+		Friendly unit hit!	Задето своё подразделение!
+		Game Over	Игра окончена
+		Get ready for combat!	Приготовьтесь к бою!
+		Im hit	Меня задело!
+		Large enemy attack reported!	Противник начал крупное наступление!
+		Low flying MIGs spotted! Take cover!	МиГи на малой высоте! В укрытие!
+		MEDIC!	Санитар!
+		Medic!	Санитар!
+		Mech. unit ambushed!	Механизированная часть попала в засаду!
+		Mine!!	Мина!
+		NVA mech. unit destroyed!	Механизированная часть ВНА уничтожена!
+		Negative, too soon	Отказ, ещё рано
+		Negative: Heading back to base	Отказ, возвращаемся на базу
+		Negative: Low visibility	Отказ, плохая видимость
+		Negative: No syringes	Отказ, нет шприцев
+		Negative: Out of pills	Отказ, таблетки закончились
+		Negative: Standby	Отказ, ожидайте
+		Negative: Village is already in program	Отказ, деревня уже участвует в программе
+		Negative: already built	Отказ, уже построено
+		Negative: prep. for takeoff	Отказ, готовимся к взлёту
+		Negative: too close to roads	Отказ, слишком близко к дороге
+		No body locations noted	Места обнаружения тел не отмечены
+		No friendly unit selected	Союзное подразделение не выбрано
+		Operation Completed!	Операция завершена!
+		Operation Failed	Операция провалена
+		Operation Target Area reached!	Вы в районе цели операции!
+		Operation already in progress	Операция уже идёт
+		Operation canceled	Операция отменена
+		Operation in progress	Идёт операция
+		Order Sent	Приказ отправлен
+		POW killed!	Военнопленный убит!
+		POW liberated	Военнопленный освобождён
+		POW taken	Взят пленный
+		POWs liberated	Пленные освобождены
+		POWs liberated!	Пленные освобождены!
+		Redeployment completed.	Передислокация завершена.
+		Returning to base	Возвращаемся на базу
+		Riverboat Patrol Lost	Речной патруль потерян
+		Sector transfer completed.	Переход в другой сектор завершён.
+		Select destination on Map	Выберите пункт назначения на карте
+		Sensor activated	Датчик сработал
+		Sensor detected unit!	Датчик обнаружил подразделение!
+		Soldier wound treated	Бойцу оказана помощь
+		Strike missed	Удар мимо цели
+		Strike position set	Место удара задано
+		Strike: Squad spotted	Удар: обнаружено отделение
+		Target Hit	Цель поражена
+		Target set!	Цель задана!
+		Trap defused	Ловушка обезврежена
+		U.S. attack begins!	Началась атака США!
+		U.S. attack has ended!	Атака США завершена!
+		U.S. attack sucessful!	Атака США удалась!
+		US Mech. Unit ambushed!	Механизированная часть США попала в засаду!
+		US Soldier Wounded!	Ранен американский солдат!
+		US attack on mech. unit failed	Атака США на механизированную часть отбита
+		US mech. unit destroyed!	Механизированная часть США уничтожена!
+		US squad destroyed!	Отделение США уничтожено!
+		US squad hit!	Задето отделение США!
+		VC Soldier Wounded!	Ранен боец Вьетконга!
+		VC squad destroyed!	Отделение ВК уничтожено!
+		VC squad hit!	Задето отделение ВК!
+		VC squad lost	Потеряно отделение ВК
+		VC weapons crates destroyed	Ящики с оружием ВК уничтожены
+		VC weapons found!	Найдено оружие ВК!
+		VC/NVA ambush on mech. unit failed	Механизированная часть ушла из засады ВК и ВНА
+		War Crime Comitted!	Совершено военное преступление!
+		You can't disguise as civ. when American	Американцу нельзя выдать себя за местного
+		You disguise has been compromised!	Вас разоблачили!
+		Your disguise compromised!	Вас разоблачили!
+# Карта, базы и снабжение
+		ARVN outpost built nearby	Поблизости построен пост АРВ
+		Aerial recon detected river supply camp	Авиаразведка обнаружила речной лагерь снабжения
+		All Victory points taken!	Все ключевые точки захвачены!
+		Being near civilians increases loyalty	Ваше присутствие повышает лояльность жителей
+		Can't carry more Raw Meat	Больше сырого мяса не унести
+		Can't carry more grenades	Больше гранат не унести
+		Can't change Special Items near supplies	У припасов нельзя менять особые предметы
+		Can't dig here	Здесь нельзя копать
+		Can't do that	Так нельзя
+		Can't level here	Здесь нельзя выровнять землю
+		Crate is empty	Ящик пуст
+		Door Locked	Дверь заперта
+		Dropped raw meat	Вы выбросили сырое мясо
+		Firewood resupplied!	Запас дров пополнен!
+		Generator Off	Генератор выключен
+		Generator On	Генератор включён
+		Generator fuel supply was destroyed	Запас топлива для генератора уничтожен
+		LZ established nearby	Поблизости подготовлена площадка высадки
+		Lock picking Failed	Не удалось вскрыть замок
+		Lock picking Success	Замок вскрыт
+		Lock picking...	Взлом замка…
+		Loyalty is dropping.	Лояльность падает.
+		Map Found!	Найдена карта!
+		Max Bandages +1	Максимум бинтов +1
+		Max Syringes +1	Максимум шприцев +1
+		Medical items Resupplied	Медикаменты пополнены
+		Naval recon detected supply camp on the coast	Морская разведка обнаружила лагерь снабжения на берегу
+		No Backpack	Нет рюкзака
+		No Connection	Нет связи
+		No Game Manual carried	У вас нет руководства по игре
+		No Loot	Нет добычи
+		No Paper left, try later!	Бумага закончилась. Попробуйте позже!
+		No info.	Нет сведений
+		No more tapes available	Больше нет кассет
+		No points available	Нет свободных очков
+		No shit to burn yet	Пока нечего сжигать
+		None left	Ничего не осталось
+		Not enough firewood!	Не хватает дров!
+		Not enough supplies near	Поблизости мало припасов
+		Not possible while enemy using	Занято противником
+		Not possible. Enemy using it	Занято противником
+		Nothing found	Ничего не найдено
+		One of our Checkpoints was lost.	Мы потеряли блокпост.
+		Out of defoilant agent	Дефолиант закончился
+		Outpost built nearby	Поблизости построен пост
+		Protect civilians to keep them loyal.	Защищайте жителей, чтобы сохранить их лояльность.
+		Radar is destroyed	Радар уничтожен
+		Radar is repaired	Радар отремонтирован
+		Radar marker set	Метка радара установлена
+		Rations and bandage resupplied	Запас пайков и бинтов пополнен
+		Repair failed (try again)	Ремонт не удался. Попробуйте снова
+		Repair failed. Try again	Ремонт не удался. Попробуйте снова
+		Repair failed: too far away	Слишком далеко для ремонта
+		Repairs completed	Ремонт завершён
+		Resources needed!	Нужны ресурсы!
+		Return later for the recordings	Вернитесь за записями позже
+		River supply camp built nearby	Поблизости построен речной лагерь снабжения
+		Spy Camera: too far away	Слишком далеко для скрытой камеры
+		Spy Mission Accomplished!	Разведзадание выполнено!
+		Structure is not damaged	Сооружение не повреждено
+		Structure repaired	Сооружение отремонтировано
+		Success!	Успех!
+		Supplies Destroyed	Припасы уничтожены
+		Supplies destroyed	Припасы уничтожены
+		Supply camp built on the coast nearby	На берегу поблизости построен лагерь снабжения
+		Too close to last wiretap	Слишком близко к прошлому месту прослушки
+		Too sloped to level	Склон слишком крутой для выравнивания
+		Tunnel Base built nearby	Поблизости построена подземная база
+		Tunnel built nearby	Поблизости прорыт тоннель
+		VC Outpost built nearby	Поблизости построен пост ВК
+		VC Rocket Base built nearby	Поблизости построена ракетная база ВК
+		VC light arty. Base built nearby	Рядом построена база лёгкой артиллерии ВК
+		Victory Point already taken	Ключевая точка уже захвачена
+		Village loyalty- (past war crimes)	Лояльность деревни − (прошлые военные преступления)
+		Weapons Cache Map Found!	Найдена карта тайников с оружием!
+		Weapons Received	Оружие получено
+		Wire tap set up	Прослушка установлена
+		Workshop is damaged	Мастерская повреждена
+		You can't read English	Вы не умеете читать по-английски
+		You lock picked the door	Вы вскрыли дверной замок
+		You locked the door	Вы заперли дверь
+		You lockpicked cell door	Вы вскрыли замок камеры
+		You retrieved wiretap tapes	Вы забрали кассеты с записями
+		out of fuel. Come back later	Топливо закончилось. Вернитесь позже
+# Навыки и репутация
+		ABiteOfFreedom+	Вкус свободы+
+		Ace Of Spades+	Пиковый туз+
+		AerialRecon+	Воздушная разведка+
+		Agent O.Exposure	Воздействие Agent Orange
+		Air Combat+	Воздушный бой+
+		Anti Aircraft+	Зенитная стрельба+
+		AntiAircraft+	Зенитная стрельба+
+		Archery+	Стрельба из лука+
+		Artillery skill+	Артиллерия+
+		Artillery+	Артиллерия+
+		Camouflage+	Маскировка+
+		Collateral Damage+	Сопутствующий ущерб+
+		Counter Intel.+	Контрразведка+
+		Courage+	Храбрость+
+		Dog: Intelli.+	Интеллект собаки+
+		Door Gunner+	Бортовой стрелок+
+		Driving+	Вождение+
+		ElectricEngineering+	Электротехника+
+		Engineering+	Инженерное дело+
+		Engineering+ (XM148)	Инженерное дело+ (XM148)
+		Faith +	Вера+
+		Faith+	Вера+
+		Faith+ (Chaplain)	Вера+ (капеллан)
+		Faith+ (Cross)	Вера+ (крест)
+		Faith+ (Thor)	Вера+ (Тор)
+		Flying+	Пилотирование+
+		GuerillaWarfare+	Партизанская война+
+		Hearts & Minds+	Сердца и умы+
+		Hearts & Minds-	Сердца и умы −
+		HeartsAndMinds +5	Сердца и умы +5
+		High Alt. Acclimatization+	Высотная акклиматизация+
+		Hipfire+	Стрельба от бедра+
+		Hunting+	Охота+
+		IncendiaryWeapons+	Зажигательное оружие+
+		IncendiaryWeaps.+	Зажигательное оружие+
+		Law & Order+	Закон и порядок+
+		Leadership +5	Лидерство +5
+		Leadership skill+	Лидерство+
+		Lock picking+	Взлом замков+
+		Mechanic+	Ремонт техники+
+		Medic+	Первая помощь+
+		Melee Weapons+	Ближний бой+
+		Melee skill+	Ближний бой+
+		Mining+	Горное дело+
+		Mountain Climbing+	Альпинизм+
+		Night Patrol+	Ночной патруль+
+		Nostalgia+	Ностальгия+
+		Patriotism +	Патриотизм+
+		Patriotism skill+	Патриотизм+
+		Patriotism+	Патриотизм+
+		Patriotism +5	Патриотизм +5
+		Patriotism+ (Reporter)	Патриотизм+ (репортёр)
+		Perception+	Внимательность+
+		Pistol skill+	Стрельба из пистолета+
+		PrisonGuard+	Охрана тюрьмы+
+		PrisonLabor+	Тюремный труд+
+		Radar Avoidance+	Уход от радаров+
+		RadarOperator+	Оператор радара+
+		Radio Operator+	Радиосвязь+
+		RadioOperator+	Радиосвязь+
+		Reading+	Чтение+
+		Reload skill+	Перезарядка+
+		Reputation+ (MAS36 Mastery)	Репутация+ (мастерство MAS36)
+		Reputation+ (MAS49 Mastery)	Репутация+ (мастерство MAS49)
+		Reputation+ (Reporter)	Репутация+ (репортёр)
+		Reputation+ (XM148 Mastery)	Репутация+ (мастерство XM148)
+		Reputation++	Репутация ++
+		Rifle skill+	Стрельба из винтовки+
+		Rifle+	Стрельба из винтовки+
+		Sailing+	Управление судами+
+		Shit Burner+	Сжигание нечистот+
+		Sixth Sense(!)	Шестое чувство (!)
+		Smoking+	Курение+
+		Sniper+	Снайперская стрельба+
+		SpecialSmoking+	Курение особых сигарет+
+		Stealth+	Скрытность+
+		Survival +4	Выживание +4
+		Survival+	Выживание+
+		Tactics skill+	Тактика+
+		Tactics+	Тактика+
+		Tank Warfare+	Танковый бой+
+		TankWarfare+	Танковый бой+
+		TasteOfHome+	Вкус родины+
+		Tours+	Сроки службы+
+		ToursOfService+	Сроки службы+
+		TunnelRat+	Тоннельная крыса+
+		War Crimes++ (Filmed)	Военные преступления ++ (снято на камеру)
+		WarCrimes+	Военные преступления+
+		Weapons Maintenance+	Уход за оружием+
+		Wheelchair+	Инвалидная коляска+
+# Снаряжение и техника
+		ATGM fired!	Выпущена ПТУР!
+		ATGM placed	ПТУР установлена
+		Agent O. spray: Off	Распыление Agent Orange выкл.
+		Agent O. spray: On	Распыление Agent Orange вкл.
+		Already detonated	Заряд уже взорвался
+		Already lockpicking...	Замок уже взламывают…
+		Arrows resupplied	Запас стрел пополнен
+		Box out of 40mm shells	В ящике нет 40-мм выстрелов
+		Burning shit	Сжигание нечистот
+		Can't equip Bow while prone	Лёжа нельзя взять лук
+		Can't place AT3 yet	Пока нельзя установить AT3
+		Civ. Clothes: No main & sec. weap!	В штатском нельзя носить основное и второе оружие!
+		Dog Tags +1	Жетоны +1
+		Hand grenades +1	Ручные гранаты +1
+		Kolt Commander Unlocked	Доступен Kolt Commander
+		M113 out of 40mm shells	В M113 закончились 40-мм выстрелы
+		M113 out of Sec. Ammo	В M113 нет боеприпасов для второго оружия
+		M113 out of ammo	В M113 закончились боеприпасы
+		M55 Ammo Refilled (1200)	Боезапас M55 пополнен (1200)
+		MAS36 grenades refilled	Запас гранат MAS36 пополнен
+		MAS49 grenades refilled	Запас гранат MAS49 пополнен
+		Machine Gun unlocked!	Открыт пулемёт!
+		Mags +3 (workshop buff)	Магазины +3 (бонус мастерской)
+		Mortar is too heavy	Миномёт слишком тяжёлый
+		No 40mm shells to spare	Нет лишних 40-мм выстрелов
+		No ATGMs left	ПТУР закончились
+		No Door Guns	Нет бортовых пулемётов
+		No FAC BirdDog near	Поблизости нет Bird Dog
+		No Target Coordinates	Нет координат цели
+		No ammo	Нет боеприпасов
+		No explosive arrows left	Взрывные стрелы закончились
+		No fire arrows left	Зажигательные стрелы закончились
+		No missiles left	Ракеты закончились
+		Out of rockets	Реактивные снаряды закончились
+		Out of shells!	Снаряды закончились!
+		Reload Complete	Перезарядка завершена
+		Revolver & Knife unlocked!	Открыты револьвер и нож!
+		Sniper Rifle unlocked!	Открыта снайперская винтовка!
+		USS New Jersey: Too far away!	«Нью-Джерси»: слишком далеко!
+		USS New Jersey: in range for strikes	«Нью-Джерси»: цель в зоне досягаемости
+		USS New Jersey: not ready yet	«Нью-Джерси» пока не готов
+		V100 out of 40mm shells	В V100 закончились 40-мм выстрелы
+		V100 out of Sec. Ammo	В V100 нет боеприпасов для второго оружия
+		XM148 grenades refilled	Запас гранат XM148 пополнен
+		You picked up ATGM	Вы подобрали ПТУР
+		You picked up an Arrow	Вы подобрали стрелу
+		Your M134 was seized	У вас изъяли M134
+		ZU-23-2 Ammo Refilled (200)	Боезапас ЗУ-23-2 пополнен (200)
+# Другие события
+		A politician saw you ride on the bus	Политик видел вас в автобусе
+		Combat pay: 100$	Боевые выплаты: 100 $
+		Janky Bars: 1	Батончики «Джанки»: 1
+		Janky Bars: 4	Батончики «Джанки»: 4
+		Nam Sim Started	Игра Nam Sim запущена
+		No achievement for cheating lol	За читы достижений не дают!
+		Riding on bus hurt your political reputation	Поездка на автобусе навредила вашей политической репутации
+		You payed for Nam Sim: -5$	Вы заплатили за Nam Sim: −5 $
+		You were seen riding the bus like a poor person	Вас видели в автобусе и приняли за бедняка
+		You're too broke for this	Вам это не по карману
+# Захват ключевых точек
+		All Cambodia Victory Points Captured!	Камбоджа: все точки захвачены!
+		Cambodia Victory Point Captured!	Камбоджа: точка захвачена!
+		All Central Highlands Victory Points Captured!	Центральное нагорье: все точки захвачены!
+		Central Highlands Victory Point Captured!	Центральное нагорье: точка захвачена!
+		All DMZ Region Victory Points Captured!	ДМЗ: все точки захвачены!
+		DMZ Region Victory Point Captured!	ДМЗ: точка захвачена!
+		All Laos Victory Points Captured!	Лаос: все точки захвачены!
+		Laos Victory Point Captured!	Лаос: точка захвачена!
+		All Mekong Region Victory Points Captured!	Дельта Меконга: все точки захвачены!
+		Mekong Region Victory Point Captured!	Дельта Меконга: точка захвачена!
+		All Saigon Region Victory Points Captured!	Сайгон: все точки захвачены!
+		Saigon Region Victory Point Captured!	Сайгон: точка захвачена!
+# Прочие изменения состояния
+		You don't have more fertilizer	Удобрения закончились
+		You don't have any PH kits	Нет наборов для проверки pH
+		You flicked switch Off	Вы выключили рубильник
+		You flicked switch On	Вы включили рубильник
+		You discarged capacitor using finger	Вы разрядили конденсатор пальцем
+		Wrath of God is upon thee!	Вас настиг гнев Божий!
+		Wrath of Thor is upon thee!	Вас настиг гнев Тора!
+		Yard War has started!	Во дворе началась драка!
+		Farming+	Земледелие+
+		IQ+	Интеллект+
+		DuckHunting+	Охота на уток+
+		Dental Hygiene+	Уход за зубами+
+		Dish Washing+	Мытьё посуды+
+		Botany+	Ботаника+
+		Archaeology+	Археология+
+		Astronomy+	Астрономия+
+		Geology+	Геология+
+		Metallurgy+	Металлургия+

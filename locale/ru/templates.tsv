@@ -1,6 +1,7 @@
 ﻿# Шаблон	Перевод
 # Выражение должно совпадать со всей строкой. Группы подставляются через $1, $2 и т. д.
 ^Rank: (.+?) XP: ([\d.]+) VP: ([\d/]+)$	Звание: $1   Опыт: $2   ОП: $3
+^Rank: (\d+) Xp: (\S+) (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d)$	Звание: $1  Опыт: $2  $4.$3.$5 $6:0$7
 ^Rank: (\d+) Xp: (\S+) (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}:\d{1,2})$	Звание: $1  Опыт: $2  $4.$3.$5 $6
 ^Rank: (\d+) Xp: (\S+)$	Звание: $1  Опыт: $2
 ^Unlocked \((\d+)\)$	Без ограничения ($1)
@@ -132,3 +133,242 @@
 ^Tank Destroyed\s*\+?(\d+)XP$	Танк уничтожен. Опыт +$1
 ^Ship Destroyed\s*\+?(\d+)XP$	Судно потоплено. Опыт +$1
 ^Ship Hit\s*\+?(\d+)XP$	Попадание по судну. Опыт +$1
+
+# Цены в лавках. Игра добавляет Buy даже к названиям с этой командой.
+^Buy (?:Buy )?Beer (\d+)\$$	Купить пиво за $1 $
+^Buy (?:Buy )?Chicken (\d+)\$$	Купить курицу за $1 $
+^Buy (?:Buy )?Coffee (\d+)\$$	Купить кофе за $1 $
+^Buy (?:Buy )?Donuts (\d+)\$$	Купить пончики за $1 $
+^Buy (?:Buy )?Hamburger (\d+)\$$	Купить гамбургер за $1 $
+^Buy (?:Buy )?Pizza slice (\d+)\$$	Купить кусок пиццы за $1 $
+^Buy (?:Buy )?Taco (\d+)\$$	Купить тако за $1 $
+^Buy (?:Buy )?Groceries (\d+)\$$	Купить продукты за $1 $
+^Buy (?:Buy )?constrution mats\. (\d+)\$$	Купить стройматериалы за $1 $
+^Buy (?:Buy )?Medicine (\d+)\$$	Купить лекарство за $1 $
+^Buy (?:Buy )?Spices (\d+)\$$	Купить специи за $1 $
+^Buy (?:Buy )?Food (\d+)\$$	Купить еду за $1 $
+^Buy (?:Buy )?Rice (\d+)\$$	Купить рис за $1 $
+^Buy (?:Buy )?Special Cigarettes (\d+)\$$	Купить особые сигареты за $1 $
+^Buy (?:Buy )?Pho (\d+)\$$	Купить суп фо за $1 $
+^Buy (?:Buy )?Noodles (\d+)\$$	Купить лапшу за $1 $
+^Buy (?:Buy )?Catfish (\d+)\$$	Купить сома за $1 $
+^Buy Special Cigarettes \(free\)(?: \d+\$)?$	Особые сигареты бесплатно
+^Buy Special Cigarettes 5\$ (\d+)\$$	Купить особые сигареты за $1 $
+^Purchase -(\d+)\$$	Покупка: −$1 $
+^Equipment purchased -(\d+)\$$	Снаряжение куплено: −$1 $
+^You bought Outfit -(\d+)\$$	Одежда куплена: −$1 $
+^Rations: (\d+)$	Пайки: $1
+^Special Cigs: (\d+)$	Особые сигареты: $1
+^Buy Airline Ticket: (\d+)\$$	Купить авиабилет за $1 $
+^Bus Ticket: -(\d+)\$$	Билет на автобус: −$1 $
+^Bus to (.+) departs in (\d+) minutes$	Автобус до $1 отправится через $2 мин.
+^Bus to (.+) departs in (\d+) seconds$	Автобус до $1 отправится через $2 с.
+^Bus to (.+) has been cancelled$	Рейс до $1 отменён
+
+# Банковские операции и расчёты
+^You deposited: ([\d.,]+)\$$	Внесено: $1 $
+^You Withdrew: ([\d.,]+)\$$	Снято: $1 $
+^Account Ballance: ([\d.,]+)\$$	На счёте: $1 $
+^Money found: ([\d.,]+)\$$	Найдено: $1 $
+^Gold bar \+(\d+)\$$	Золотой слиток: +$1 $
+^Gold bars \+(\d+)\$$	Золотые слитки: +$1 $
+^Gold Nugget \+(\d+)\$$	Самородок: +$1 $
+^You got (\d+)\$ back!$	Вам вернули $1 $!
+^Rent Income: ([\d.,]+)\$$	Доход от аренды: $1 $
+^Price: (\d+)\$$	Цена: $1 $
+^B: Buy (.+) (\d+)\$$	B: Купить $1 за $2 $
+^Car purchased! -(\d+)\$$	Машина куплена: −$1 $
+^Paycheck: (\d+)\$$	Жалованье: $1 $
+
+# Жители, бойцы и собака
+^Papers checked \+(\d+)XP$	Проверка документов. Опыт +$1
+^\+([\d.,]+) Rice added to nearest base$	Рис на ближайшей базе: +$1
+^(-?[\d.,]+) needed for mission$	Осталось собрать риса: $1
+^XP \+(\d+)$	Опыт +$1
+^Kills: (\d+)$	Убито: $1
+^XP: ([\d.,]+)$	Опыт: $1
+^Dog Loyalty: (\d+)%$	Преданность собаки: $1%
+^Treats: (\d+)$	Лакомства: $1
+^Courage:\s*(\d+)$	Смелость: $1
+^Strength:\s*(\d+)$	Сила: $1
+^Combat:\s*(\d+)$	Бой: $1
+^Intelli\.:\s*(\d+)$	Ум: $1
+
+# Ежемесячное жалованье
+^Paycheck for January: (\d+)\$$	Жалованье за январь: $1 $
+^Paycheck for February: (\d+)\$$	Жалованье за февраль: $1 $
+^Paycheck for March: (\d+)\$$	Жалованье за март: $1 $
+^Paycheck for April: (\d+)\$$	Жалованье за апрель: $1 $
+^Paycheck for May: (\d+)\$$	Жалованье за май: $1 $
+^Paycheck for June: (\d+)\$$	Жалованье за июнь: $1 $
+^Paycheck for Juli: (\d+)\$$	Жалованье за июль: $1 $
+^Paycheck for August: (\d+)\$$	Жалованье за август: $1 $
+^Paycheck for September: (\d+)\$$	Жалованье за сентябрь: $1 $
+^Paycheck for Ocktober: (\d+)\$$	Жалованье за октябрь: $1 $
+^Paycheck for November: (\d+)\$$	Жалованье за ноябрь: $1 $
+^Paycheck for December: (\d+)\$$	Жалованье за декабрь: $1 $
+
+# Юридические услуги, работа и сборы
+^Press G to hire Lawyer \((\d+)\$/day\)$	G — нанять адвоката за $1 $ в день
+^Hire Lawyer\n\((\d+)\$/day\)$	Нанять адвоката\n($1 $ в день)
+^Lawyer fee paid \((\d+)\$\)$	Адвокату выплачено $1 $
+^Lawyer prevented prison\. Cost: (\d+)\$$	Адвокат избавил вас от тюрьмы за $1 $
+^The police confiscated ([\d.,]+)\$ of your stolen valuables!$	Полиция изъяла краденое на сумму $1 $!
+^Police Wage: \+(\d+)\$$	Зарплата в полиции: +$1 $
+^Gang income: \+(\d+)\$$	Доход банды: +$1 $
+^Corn Crop: (\d+)\$$	Урожай кукурузы: $1 $
+^Farm job: (\d+)\$$	Работа на ферме: $1 $
+^-(\d+)\$ \(criminal toll road\)$	Плата за проезд бандитам: −$1 $
+^You sold ([\d.,]+) oz of weed$	Продано марихуаны: $1 унц.
+^Weed carried: ([\d.,]+) oz$	Марихуаны при себе: $1 унц.
+^Night Club profit cashout: ([\d.,]+)\$$	Прибыль клуба: $1 $
+^Night Club loss: (-?[\d.,]+)\$$	Убыток клуба: $1 $
+^If ([\d.,]+)\$ is not paid in 24h,$	Если за сутки не выплатить $1 $,
+^Hostess (\d+) selected$	Выбрана хостес № $1
+^Club Standing: \+(\d+)$	Репутация в клубе: +$1
+^Health \+(\d+)$	Здоровье +$1
+# Игровые уведомления и опыт
+^Agent Orange\s*\+?(\d+)\s*XP$	Agent Orange. Опыт +$1
+^All VPs taken\s*\+?(\d+)\s*XP$	Все точки. Опыт +$1
+^Alpha Monkey Killed\s*\+?(\d+)\s*XP$	Убит вожак обезьян. Опыт +$1
+^Artillery Destroyed\s*\+?(\d+)\s*XP$	Артиллерия уничтожена. Опыт +$1
+^Artillery Hit\s*\+?(\d+)\s*XP$	Артиллерия поражена. Опыт +$1
+^Artillery Kill\s*\+?(\d+)\s*XP$	Убит артогнём. Опыт +$1
+^Bear Killed\s*\+?(\d+)\s*XP$	Убит медведь. Опыт +$1
+^Big Snake killed\s*\+?(\d+)\s*XP$	Убита большая змея. Опыт +$1
+^Big Spider Killed\s*\+?(\d+)\s*XP$	Убит большой паук. Опыт +$1
+^Bird Killed\s*\+?(\d+)\s*XP$	Убита птица. Опыт +$1
+^Body extracted\s*\+?(\d+)\s*XP$	Тело эвакуировано. Опыт +$1
+^Body found and returned\s*\+?(\d+)\s*XP$	Тело найдено и доставлено. Опыт +$1
+^Body retrieved\s*\+?(\d+)\s*XP$	Тело доставлено. Опыт +$1
+^Bomb defused\s*\+?(\d+)\s*XP$	Бомба обезврежена. Опыт +$1
+^Centipede Killed\s*\+?(\d+)\s*XP$	Убита сколопендра. Опыт +$1
+^Crane Killed\s*\+?(\d+)\s*XP$	Убит журавль. Опыт +$1
+^Crocodile Killed\s*\+?(\d+)\s*XP$	Убит крокодил. Опыт +$1
+^Cut Power\s*\+?(\d+)\s*XP$	Питание отключено. Опыт +$1
+^Dog Killed\s*\+?(\d+)\s*XP$	Убита собака. Опыт +$1
+^Dog Tag\s*\+?(\d+)\s*XP$	Жетон. Опыт +$1
+^Duck Killed\s*\+?(\d+)\s*XP$	Убита утка. Опыт +$1
+^Dummy Hit\s*\+?(\d+)\s*XP$	Попадание в манекен. Опыт +$1
+^Elephant Killed\s*\+?(\d+)\s*XP$	Убит слон. Опыт +$1
+^Enemy Hit\s*\+?(\d+)\s*XP$	Противник задет. Опыт +$1
+^Enemy Kill\s*\+?(\d+)\s*XP$	Противник убит. Опыт +$1
+^Enemy killed\s*\+?(\d+)\s*XP$	Противник убит. Опыт +$1
+^Enemy Radar hacked\s*\+?(\d+)\s*XP$	Радар противника взломан. Опыт +$1
+^Enemy sprayed\s*\+?(\d+)\s*XP$	Противник опрыскан. Опыт +$1
+^Enemy stabbed\s*\+?(\d+)\s*XP$	Удар ножом. Опыт +$1
+^Fall Back\s*\+?(\d+)\s*XP$	Отступление. Опыт +$1
+^Fougasse\s*\+?(\d+)\s*XP$	Фугас. Опыт +$1
+^Frog Killed\s*\+?(\d+)\s*XP$	Убита лягушка. Опыт +$1
+^Giant Centipede killed\s*\+?(\d+)\s*XP$	Убита гигантская сколопендра. Опыт +$1
+^Giant Snake killed\s*\+?(\d+)\s*XP$	Убита гигантская змея. Опыт +$1
+^Grad Fired\s*\+?(\d+)\s*XP$	Залп «Града». Опыт +$1
+^Great Hornbill Killed\s*\+?(\d+)\s*XP$	Убит большой калао. Опыт +$1
+^Ground Radar\s*\+?(\d+)\s*XP$	Наземный радар. Опыт +$1
+^Healed\s*\+?(\d+)\s*XP$	Лечение. Опыт +$1
+^Mine defused\s*\+?(\d+)\s*XP$	Мина обезврежена. Опыт +$1
+^Mine: Enemy Hit\s*\+?(\d+)\s*XP$	Противник задел мину. Опыт +$1
+^Mine: Enemy Killed\s*\+?(\d+)\s*XP$	Противник погиб на мине. Опыт +$1
+^NVA Base found\s*\+?(\d+)\s*XP$	Найдена база ВНА. Опыт +$1
+^POW Escape\s*\+?(\d+)\s*XP$	Побег из плена. Опыт +$1
+^POW liberated\s*\+?(\d+)\s*XP$	Пленный освобождён. Опыт +$1
+^Pangolin Killed\s*\+?(\d+)\s*XP$	Убит панголин. Опыт +$1
+^Part repaired\s*\+?(\d+)\s*XP$	Деталь отремонтирована. Опыт +$1
+^Pilot body found\s*\+?(\d+)\s*XP$	Найдено тело пилота. Опыт +$1
+^Propaganda Destr\.\s*\+?(\d+)\s*XP$	Агитматериалы уничтожены. Опыт +$1
+^Repairs?\s*\+?(\d+)\s*XP$	Ремонт. Опыт +$1
+^SAM launcher destroyed\s*\+?(\d+)\s*XP$	Уничтожена пусковая ЗРК. Опыт +$1
+^SAM radar destroyed\s*\+?(\d+)\s*XP$	Уничтожен радар ЗРК. Опыт +$1
+^Sabotage\s*\+?(\d+)\s*XP$	Диверсия. Опыт +$1
+^Saved Squad member\s*\+?(\d+)\s*XP$	Спасён боец отделения. Опыт +$1
+^Sensor detect\s*\+?(\d+)\s*XP$	Датчик сработал. Опыт +$1
+^Shit Burned\s*\+?(\d+)\s*XP$	Нечистоты сожжены. Опыт +$1
+^Snake killed\s*\+?(\d+)\s*XP$	Убита змея. Опыт +$1
+^Soviet adv\. Kill\s*\+?(\d+)\s*XP$	Убит советский советник. Опыт +$1
+^Spot Enemy\s*\+?(\d+)\s*XP$	Противник замечен. Опыт +$1
+^Supplies destroyed\s*\+?(\d+)\s*XP$	Припасы уничтожены. Опыт +$1
+^Suppression\s*\+?(\d+)\s*XP$	Подавление. Опыт +$1
+^Tiger Killed\s*\+?(\d+)\s*XP$	Убит тигр. Опыт +$1
+^Tour of duty complete\s*\+?(\d+)\s*XP$	Срок службы окончен. Опыт +$1
+^Trap defused\s*\+?(\d+)\s*XP$	Ловушка обезврежена. Опыт +$1
+^Tunnel Base\s*\+?(\d+)\s*XP$	Подземная база. Опыт +$1
+^U\.S\. pilot found\s*\+?(\d+)\s*XP$	Найден пилот США. Опыт +$1
+^VC Base found\s*\+?(\d+)\s*XP$	Найдена база ВК. Опыт +$1
+^VP Captured\s*\+?(\d+)\s*XP$	Точка захвачена. Опыт +$1
+^Weapon supplies seized\s*\+?(\d+)\s*XP$	Захвачено оружие. Опыт +$1
+^Wire tap\s*\+?(\d+)\s*XP$	Прослушка. Опыт +$1
+^Wolf Killed\s*\+?(\d+)\s*XP$	Убит волк. Опыт +$1
+^Wound treated\s*\+?(\d+)\s*XP$	Рана обработана. Опыт +$1
+^ZSU-57-2 Destroyed\s*\+?(\d+)\s*XP$	ЗСУ-57-2 уничтожена. Опыт +$1
+^ZU-23-2 Destroyed\s*\+?(\d+)\s*XP$	ЗУ-23-2 уничтожена. Опыт +$1
+^Zippo\s*\+?(\d+)\s*XP$	Zippo. Опыт +$1
+^All Cambodia VPs\s*\+?(\d+)\s*XP$	Камбоджа: все точки. Опыт +$1
+^All C\. Highlands VPs\s*\+?(\d+)\s*XP$	Центральное нагорье: все точки. Опыт +$1
+^All DMZ VPs\s*\+?(\d+)\s*XP$	ДМЗ: все точки. Опыт +$1
+^All Laos VPs\s*\+?(\d+)\s*XP$	Лаос: все точки. Опыт +$1
+^All Mekong VPs\s*\+?(\d+)\s*XP$	Дельта Меконга: все точки. Опыт +$1
+^All Saigon VPs\s*\+?(\d+)\s*XP$	Сайгон: все точки. Опыт +$1
+^(.+?) is badly wounded!$	$1 тяжело ранен!
+^(.+?) is dead$	$1 погиб
+^(.+?) hospitalized$	$1 в госпитале
+^(.+?) is under attack!$	$1 под атакой!
+^(.+?) is under siege!$	$1 в осаде!
+^(.+?) has fallen to the enemy\. It must be retaken!$	Противник захватил $1! Верните контроль!
+^(.+?) (?:has been )?retaken by the Enemy!$	Противник отбил $1!
+^(.+?) taken by USA!$	США захватили $1!
+^(.+?) taken by Vietcong!$	Вьетконг захватил $1!
+^(.+?) taken by the Enemy!$	Противник захватил $1!
+^(.+?) loyal to USA$	$1 поддерживает США
+^(.+?) loyal to VC$	$1 поддерживает Вьетконг
+^(.+?) joined Strategic Hamlet Programme$	$1 участвует в программе «Стратегические деревни»
+^(\d+) new recuits awaiting orders at camp\.$	В лагере ждут приказа новобранцы: $1
+^(\d+) [Ss]oldiers reporting for duty$	Бойцов прибыло: $1
+^Map found, (\d+) bases revealed$	Найдена карта. Обнаружено баз: $1
+^Body of (.+?) found!$	Найдено тело бойца $1!
+^You have been transferred to (.+)$	Новое место службы: $1
+^Taking Victory Point (.+)$	Захват точки $1
+^The enemy has captured (.+)$	Противник захватил $1
+^NVA BTR60s attacking (.+)$	БТР-60 ВНА атакуют $1
+^Operation Completed \+(\d+)XP$	Операция завершена. Опыт +$1
+^Mine: Enemy Vehicle Destroyed \+?(\d+)XP$	Техника подорвана. Опыт +$1
+^Mine: Enemy Vehicle Hit \+?(\d+)XP$	Техника повреждена. Опыт +$1
+^Map found \+(\d+)XP$	Найдена карта. Опыт +$1
+^Target Reached \+(\d+)XP$	Цель достигнута. Опыт +$1
+^Police\s*XP\s*([+-]\d+)$	Опыт в полиции $1
+^Criminal XP\s*([+-]\d+)$	Опыт в преступном мире $1
+^Criminal Killed XP \+(\d+)$	Преступник убит. Опыт +$1
+^Spy XP \+(\d+)$	Опыт разведчика +$1
+^Reputation\s*\+(\d+)$	Репутация +$1
+^Rations \+(\d+)$	Пайки +$1
+^Mags \+(\d+)$	Магазины +$1
+^Health \+(\d+)$	Здоровье +$1
+^Aircraft \+(\d+)HP$	Прочность авиации +$1
+^Airplane \+(\d+)HP$	Прочность самолёта +$1
+^Artillery \+(\d+)HP$	Прочность артиллерии +$1
+^Vehicle \+(\d+)HP$	Прочность техники +$1
+^Squad Supplies \+([\d.,]+)$	Припасы отделения +$1
+^Supplies \+([\d.,]+)$	Припасы +$1
+^Constr\. supplies:? \+([\d.,]+)$	Стройматериалы +$1
+^Reinforcement points -(\d+)$	Очки подкрепления −$1
+^Supplies [Dd]estr(?:\.|oyed)?: ([\d.,]+)%$	Уничтожено припасов: $1%
+^Supplies Global -([\d.,]+)%$	Общие запасы −$1%
+^Global Supplies destr: ([\d.,]+)%$	Уничтожено общих запасов: $1%
+^No Ammo left\. Refilled in (\d+) seconds$	Боеприпасы кончились. Пополнение через $1 с
+^No Ammo left\. Refilled in (\d+) minutes$	Боеприпасы кончились. Пополнение через $1 мин
+^Can't change already\. Wait (\d+) seconds$	Пока нельзя сменить. Подождите $1 с
+^Xp \+(\d+)$	Опыт +$1
+^XP\+(\d+)$	Опыт +$1
+^\+(\d+)XP$	Опыт +$1
+^1 month service \+(\d+)XP$	Месяц службы. Опыт +$1
+^(MAS36|MAS49|XM148) Handling\s*\+(\d*)$	Владение $1 +$2
+^(MAS36|MAS49|XM148) Mastery\+$	Мастерство $1 +
+^(.+?) operator (\d+)XP$	Оператор $1. Опыт +$2
+^(.+?) has fallen!$	Потеряно: $1!
+^(.+?) has been refueled$	Заправлено: $1
+^(.+?) already carried$	У вас уже есть $1
+^(.+?) picked up$	Подобрано: $1
+^(.+?) dropped!$	Выброшено: $1!
+^(.+?) not equipped$	Не экипировано: $1
+^(.+?) equipped$	Экипировано: $1
+^(.+?) lvl 10 reached$	$1: достигнут 10-й уровень
+^(.+?) skill lvl 10 required$	Нужен навык «$1» 10-го уровня
