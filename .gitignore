@@ -4,3 +4,5 @@ dist/
 **/obj/
 /AGENTS.md
 /MODLOG.md
+/RELEASE_NOTES.md
+/agent-guides/
