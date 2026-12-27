@@ -562,3 +562,113 @@
 		L: Misc.	L: Прочее
 		Misc.	Прочее
 		X: Remove Muffler	X: Снять глушитель
+
+# Цены, оплата и услуги
+		Buy Ammo for 40$	Купить патроны за 40 $
+		Min. Sell Price ($):	Мин. цена продажи ($):
+		Shop Tax Rate:	Налог с продаж:
+		Tax Rate:	Ставка налога:
+		Wages:	Зарплата:
+		Employment:	Занятость:
+		Payment +10000$	Выплата +10 000 $
+		Cash Register	Касса
+		No pay, no play	Без денег не играем.
+
+# Поручения надзирателя
+		Job: Check Cell Block A for hidden weapons	Проверьте, не спрятано ли оружие в блоке А
+		Job: Close Cell Block A doors at 18:00!	В 18:00 закройте двери блока А!
+		Job: Guard yard gate at 12:00 when convicts arrive!	В 12:00, когда придут заключённые, охраняйте ворота двора!
+		Job: Open Cell Block A doors at 06:00!	В 06:00 откройте двери блока А!
+		Job: Patrol the Mine for 1 hour	Патрулируйте шахту 1 час
+		Job: Patrol the yard for 2 hours	Патрулируйте двор 2 часа
+
+# Приветствия и ответы бойцов
+		hello	Привет!
+		hey	Эй!
+		howdy	Здорово!
+		greetings	Приветствую!
+		good to see you	Рад тебя видеть!
+		hey man	Здорово, дружище!
+		hi there	Привет!
+		what's up?	Как дела?
+		yea whatever	Да без разницы.
+		sup	Как оно?
+		ah hey	А, привет!
+		well done	Молодец!
+		gj	Так держать!
+		good job	Отличная работа!
+		nice	Здорово!
+		Not bad	Неплохо!
+		nice shooting	Метко стреляешь!
+		very nice	Очень хорошо!
+		excellent	Отлично!
+		wow	Ого!
+		impressive	Впечатляет!
+		you got him	Ты его достал!
+		hell yeah	Ещё бы!
+		thank you	Спасибо!
+		thanks!	Спасибо!
+		yea not bad	Да, неплохо.
+		thanks, appreciate it	Спасибо, выручил!
+		no problem	Без проблем.
+		just doing my job	Просто делаю свою работу.
+		you got it	Будет сделано!
+		thank you very much	Большое спасибо!
+		thanks man	Спасибо, дружище!
+		anytime	Всегда пожалуйста!
+		hey thanks	О, спасибо!
+		surething	Конечно!
+		shut your mouth	Закрой рот!
+		shut up	Заткнись!
+		wash your mouth please	Следи за языком, пожалуйста.
+		hmm	Хм…
+		this sucks	Вот отстой.
+		i want to go home	Хочу домой.
+		noooo!	Не-е-ет!
+		we're gonna die!	Мы все погибнем!
+		settle down	Успокойся.
+		dude stop it	Хватит, приятель.
+		arrrghh	А-а-ах!
+		stop saying that or you will be banned!	Ещё раз скажешь — получишь бан!
+		I'm warning you!	Я тебя предупреждаю!
+		shut your damn mouth	Да заткнись ты уже!
+		silence!	Тишина!
+		be quiet!	Тише!
+		VC will hear you, shhh	Тс-с! Вьетконговцы услышат!
+		keep it down please	Потише, пожалуйста.
+		don't salute here	Здесь не отдают честь.
+		I want to be transfered	Хочу перевестись в другую часть.
+		your mom	Твоя мамаша.
+		that's it!	Всё, хватит!
+		go get some sleep	Иди поспи.
+		dude enough	Хватит уже, дружище.
+		shhhhhhh quiet	Тс-с-с, тихо!
+		hmm ok?	Хм… Ладно?
+		hmm yes i think	Хм… Думаю, да.
+		sorry can we focus on the war	Извини, у нас тут вообще-то война.
+		huh?	А?
+		hmm, well I don't know	Хм… Ну, не знаю.
+		yeah sure	Да, конечно.
+		yes yes	Да-да.
+		shhhhh	Тс-с-с!
+		please not right now	Пожалуйста, давай не сейчас.
+		say again?	Повтори, а?
+		sorry can't hear you	Извини, не слышу.
+		I dont understand	Не понимаю.
+		sure boss	Конечно, командир!
+		if you say so	Как скажешь.
+		well I didn't sign up for this	На такое я не подписывался.
+		I see	Понятно.
+		I'm listening, can you repeat it though?	Я слушаю. Повтори, пожалуйста.
+		listen, i really don't care man	Слушай, мне вообще-то плевать.
+		I'm just minding my own business here	Я тут никого не трогаю.
+		sure whatever	Ладно, как хочешь.
+		yea right	Ага, как же.
+		keep it down	Потише.
+		Hamburger	Гамбургер
+		Donuts	Пончики
+		Pizza	Пицца
+		Chicken	Курица
+		Coffee	Кофе
+		Improved\nJungle Boots	Улучшенные ботинки\nдля джунглей
+		Improved Jungle Boots	Улучшенные ботинки для джунглей

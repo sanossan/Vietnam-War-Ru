@@ -38,7 +38,6 @@ $globalUsings = Join-Path $outputDirectory 'Plugin.GlobalUsings.cs'
 $files = @(Get-ChildItem -LiteralPath $project -Filter '*.cs' | Select-Object -ExpandProperty FullName)
 if ($LabProbe) {
     $files += (Resolve-Path -LiteralPath $LabProbe).Path
-    $references += '/r:' + (Join-Path ([IO.Path]::GetFullPath($BepInEx)) 'interop/Assembly-CSharp.dll')
 }
 & dotnet $compiler /nologo /target:library /nullable:enable /optimize+ /deterministic+ "/out:$outputPath" $references $globalUsings $files
 if ($LASTEXITCODE) { throw "Компилятор завершился с кодом $LASTEXITCODE." }

@@ -1,0 +1,92 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Названия операций и задачи обеих сторон
+	MissionCountText	Operation	Операция
+	OperationText	Operations...	Операции…
+	ObjectivePrimary	TARGET	ЦЕЛЬ
+	Text	Target	Цель
+	Text	Patrol	Патруль
+		Further orders will be given at the new sector.	Дальнейшие приказы получите в новом секторе.
+		Further orders will be issued on arrival.	Дальнейшие приказы получите по прибытии.
+		Cao Lanh Incursion	Рейд на Каолань
+		Operation Marauder	Операция «Мародёр»
+		Patrol the Plain of Reeds and eliminate suspected enemy stronghold	Патрулируйте Тростниковую равнину. Найдите и уничтожьте предполагаемый опорный пункт противника.
+		Defend our stronghold against the U.S. forces. Intel has provided the enemy plan of attack, see map for details.	Защитите наш опорный пункт от войск США. Разведка добыла план наступления противника. Подробности на карте.
+		Operation Phan Rang	Операция «Фанранг»
+		Lead your forces around the SF Camp to attack Phan Rang AB. It must be captured at any cost.	Обойдите лагерь спецназа со своими войсками и атакуйте авиабазу Фанранг. Захватите её любой ценой.
+		Operation Bearcat	Операция «Бэркэт»
+		Launch a frontal assault on Bearcat Basecamp. No requests for retreat will be granted, the base must be overrun.	Возьмите базовый лагерь «Бэркэт» лобовым штурмом. Отступление запрещено. Лагерь должен пасть.
+		Operation Can Tho	Операция «Кантхо»
+		Rally the Viet Cong units in the area to conquer Binh Thuy AB.	Соберите местные отряды Вьетконга и захватите авиабазу Биньтхюи.
+		Operation A Shau	Операция «Ашау»
+		Capture the U.S. Special Forces camp at A Shau Valley.	Захватите лагерь американского спецназа в долине Ашау.
+		Operation Danang AB	Операция «Авиабаза Дананг»
+		Attack and capture Da Nang AB to deal a heavy blow to the Americans in the region.	Атакуйте и захватите авиабазу Дананг, чтобы нанести тяжёлый удар по американским войскам в регионе.
+		Operation Holloway	Операция «Холлоуэй»
+		Lead the Viet Cong 30th Company towards Camp Holloway to breach the defenses and overrun the base.	Ведите 30-ю роту Вьетконга к лагерю «Холлоуэй». Прорвите оборону и захватите базу.
+		Operation Masher	Операция «Мэшер»
+		Search and destroy N.V.A. and V.C. units and bases in the area north of Bong Son.	Найдите и уничтожьте подразделения и базы ВНА и Вьетконга к северу от Бонгшона.
+		Defend our base north of Bong Son.	Защитите нашу базу к северу от Бонгшона.
+		Operation Francis Marion	Операция «Фрэнсис Мэрион»
+		Cross the border into Cambodia and capture enemy stronghold at base area BA701.	Перейдите границу Камбоджи и захватите опорный пункт противника в базовом районе 701.
+		Defend Base Area 701 against cross-border attacks.	Защитите базовый район 701 от атак из-за границы.
+		Operation Seagull	Операция «Чайка»
+		Sweep the area and neutralize any opposition.	Прочешите район и подавите всякое сопротивление.
+		Enemy forces are closing in on our base. It must be held regardless of cost.	Враг приближается к нашей базе. Удержите её любой ценой.
+		Operation Texas	Операция «Техас»
+		A.R.V.N. forces were overrun in the area north-west of Son Ha. Capture the enemy base in the area.	К северо-западу от Шонха противник разгромил силы АРВ. Захватите вражескую базу в этом районе.
+		Defend our stronghold from counter attacks from the south-east.	Отразите контратаки на наш опорный пункт с юго-востока.
+		Operation York II.	Операция «Йорк II»
+		Attack and capture the artillery stronghold at Base Area 607 on the Laotian border.	Атакуйте и захватите артиллерийский опорный пункт в базовом районе 607 на границе с Лаосом.
+		Defend Base Area 607 against enemy cross-border raid.	Отразите рейд противника из-за границы на базовый район 607.
+		Operation Kirtz	Операция «Кирц»
+		Sail up the Mekong River, deep into Cambodian territory. Objective: Terminate Colonel W. Kirtz, a rogue officer, presumed unstable. He commands a cult-like force of Montagnards. engagement risk is extreme. This mission does not exist.	Поднимитесь по Меконгу вглубь Камбоджи. Ликвидируйте полковника У. Кирца. Он вышел из подчинения и, предположительно, психически неуравновешен. Его отряд горцев напоминает секту. Вступать в бой крайне опасно. Официально этого задания не существует.
+		Operation Nha Trang	Операция «Нячанг»
+		Expel the enmy forces from the area around Nha Trang AB. The enemy forces are supported by heavy artillery.	Вытесните противника из окрестностей авиабазы Нячанг. Его поддерживает тяжёлая артиллерия.
+		Operation Houston	Операция «Хьюстон»
+		Destroy enemy units and a suscpected base near Phu Bai Combat Base to ensure Route 1 to Danang is safe.	Обеспечьте безопасный проезд по шоссе № 1 до Дананга. Разгромите противника у базы Фубай. По имеющимся данным, поблизости есть вражеская база. Найдите и уничтожьте её.
+		Hold our stronghold near Phu Bai Combat Base at all cost.	Любой ценой удержите наш опорный пункт у военной базы Фубай.
+		Operation Matador	Операция «Матадор»
+		Search and destroy enemy forces south of the Tonle San River. Due to the promixity of the Cambodian border, heavy enemy opposition is to be expected.	Найдите и уничтожьте противника к югу от реки Тонлесан. Граница Камбоджи близко, ожидайте ожесточённого сопротивления.
+		Defend our stronghold against the U.S. forces. Intel has provided the enemy plan of attack, see map for details.my plan of attack, see map for details.	Защитите наш опорный пункт от войск США. Разведка добыла план наступления противника. Подробности на карте.
+		Operation Mastiff	Операция «Мастиф»
+		Search and destroy enemies near the rubber plantation and capture their stronghold.	Найдите и уничтожьте противника у каучуковой плантации и захватите его опорный пункт.
+		Defend our base in the rubber plantation against enemy intrusion.	Не допустите прорыва противника на нашу базу на каучуковой плантации.
+		Operation Hump	Операция «Хамп»
+		Search and destroy enemy forces and strongholds in the area.	Найдите и уничтожьте силы и опорные пункты противника в этом районе.
+		Australian and U.S. forces are attacking our base near Vinh An. Ensure they are not successful.	Австралийские и американские войска атакуют нашу базу у Виньана. Отбейте атаку.
+		Operation Junction City	Операция «Джанкшен-Сити»
+		Cross the border into Cambodia to search for the COSVN HQ and neutralize it. Armored Cavalty units will provide support. Expect strong enemy opposition from the N.V.A. 9th Div..	Войдите в Камбоджу. Найдите и уничтожьте штаб Центрального управления Южного Вьетнама (COSVN). Вас поддержит бронекавалерия. Ожидайте упорного сопротивления 9-й дивизии ВНА.
+		Operation Lam Son 719	Операция «Ламшон-719»
+		The supply line on the Ho Chi Minh Trail must be reduce the flow of supplies and troops to the south. Lead the A.R.V.N. units acrooss the border into Laos to capture the main stronghold of Base Area 604.	Сократите поток войск и припасов на юг по тропе Хо Ши Мина. Введите части АРВ в Лаос и захватите главный опорный пункт базового района 604.
+		Operation Thor	Операция «Тор»
+		Our bases south of the DMZ are taking heavy fire from N.V.A. artillery units west of Mui Lay.  Cross the DMZ and move north to capture the artillery base. Artillery, airstrikes and naval assets will support the operation.	Артиллерия ВНА к западу от Муилая ведёт шквальный огонь по нашим базам к югу от ДМЗ. Пересеките ДМЗ и продвигайтесь на север, чтобы захватить артиллерийскую базу. Вас поддержат артиллерия, авиация и флот.
+		Air Force TestOp	Пробная операция ВВС
+		This Op is a basic betatest of Air Force Ops (WIP).	Пробная операция для бета-тестирования заданий ВВС. Разработка продолжается.
+		Operation Game Warden 1	Операция «Гейм Уорден 1»
+		Patrol the Mekong River in to deny the enemy access to vital supply lines. Return to base on the Hau River and canals.	Патрулируйте Меконг и перекройте противнику доступ к важнейшим путям снабжения. Вернитесь на базу по реке Хау и каналам.
+		Operation Inferno	Операция «Инферно»
+		Viet Cong 514th Main Force Battalion has fortified positions deep in the U Minh Forest. Light up the forest and capture the stonghold. Additional air assets with napalm and W.P munitions have been assigned to support this operation (napalm cooldown 4x faster).	514-й батальон основных сил Вьетконга укрепился в глубине леса Уминь. Подожгите лес и захватите опорный пункт. Для поддержки выделены дополнительные самолёты с напалмом и белым фосфором. Время ожидания удара напалмом сокращено вчетверо.
+		Operation Dan Chi 228B	Операция «Занти-228B»
+		Assist local A.R.V.N. forces in clearing the area north of Bac Lieu. The enemy base in the area must be captured.	Помогите местным частям АРВ зачистить район к северу от Бакльеу. Захватите вражескую базу в этом районе.
+		Defend our base north of Bac Lieu against A.R.V.N. forces advancing from the east.	Защитите нашу базу к северу от Бакльеу от наступающих с востока частей АРВ.
+		Battle of La Drang Valley	Битва в долине Йадранг
+		1st Cavalry Division with supporting units will land at LZ Albany and LZ X-Ray and deploy units to engage batallions from N.V.A. 33rd and 66th regiments. Destroy the enemy forces and capture their main base of operation in the area..	1-я кавалерийская дивизия с частями поддержки высадится на площадках «Олбани» и «Икс-Рэй» и вступит в бой с батальонами 33-го и 66-го полков ВНА. Уничтожьте силы противника и захватите его главную базу в этом районе.
+		Operation Utah	Операция «Юта»
+		Intel indicates presence of the N.V.A. 21st Regiment on Hill 50. 1st Marine Division and ARVN Airborne units will recapture the hill at all cost.	По данным разведки, на высоте 50 находится 21-й полк ВНА. 1-я дивизия морской пехоты и десантники АРВ должны любой ценой отбить высоту.
+		Operation Crockett	Операция «Крокетт»
+		Reports indicates regiments of the N.V.A. 325C Division are launching attacks on Khe Sanh from the N.W. Conduct aggressive patrolling to secure the area.	По донесениям, полки дивизии ВНА № 325C наступают на Кхешань с северо-запада. Ведите активное патрулирование, чтобы обезопасить район.
+		Operation Bristol Boots	Операция «Бристоль Бутс»
+		Enemy infiltration through the valley must be stopped. Capture any enemy strongholds in the area.	Остановите проникновение противника через долину. Захватите все его опорные пункты в этом районе.
+		U.S. forces are sweeping the valley searching for our base. They must be stopped at any cost.	Американские войска прочёсывают долину в поисках нашей базы. Остановите их любой ценой.
+		Operation Hastings	Операция «Гастингс»
+		N.V.A. units of the 324B Division have been spotted moving across the DMZ. Drive them back north or eliminate them. A.R.V.N. units will support the operation.	Подразделения дивизии ВНА № 324B пересекают ДМЗ. Отбросьте их на север или уничтожьте. Вас поддержат части АРВ.
+		Operation Dewey Canyon	Операция «Дьюи-Каньон»
+		Cross the border into Laos and capture a stronghold at Base Area 611.	Перейдите границу Лаоса и захватите опорный пункт в базовом районе 611.
+		Protect Base Area 611 against incurtion from the north.	Защитите базовый район 611 от вторжения с севера.
+		Air Force TestOp Dixie	Пробная операция ВВС «Дикси»
+		This Op is a basic beta test of Air Force Ops (WIP).	Пробная операция для бета-тестирования заданий ВВС. Разработка продолжается.
+		Operation Kamehameha	Операция «Камехамеха»
+		Provide security along Route 19 near An Khe. Capture any enemy bases in the area.	Обеспечьте безопасность шоссе № 19 у Анкхе. Захватите все базы противника в этом районе.
+		Defend our stronghold on Route 19 near An Khe.	Удержите наш опорный пункт на шоссе № 19 у Анкхе.
+		Battle of Long Tan	Битва при Лонгтане
+		Conduct a search and clear operation in the rubber plantations near Long Tan. Expect strong opposition from 275th VC Regiment. M113 units will support the operation.	Прочешите и зачистите каучуковые плантации у Лонгтана. Ожидайте упорного сопротивления 275-го полка Вьетконга. Вас поддержат подразделения на бронетранспортёрах M113.

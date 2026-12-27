@@ -11,7 +11,8 @@ internal sealed class Catalog
     internal const string BuildInfo = "BuildHintInformation";
 
     private readonly Dictionary<(string Scene, string Object, string Text), string> lines = new();
-    private readonly List<(Regex Pattern, string Translation)> templates = new();
+    private readonly List<(Regex Pattern, string Translation, bool HasTarget)> templates = new();
+    private readonly List<(string Source, string Translation)> missionParts = new();
     private readonly Dictionary<string, string> statLabels = new(StringComparer.Ordinal);
     private readonly Dictionary<(string Scene, string Object, string Source), string?> recent = new();
 
@@ -33,6 +34,8 @@ internal sealed class Catalog
                 if (lines.TryGetValue(key, out var previous) && previous != translation)
                     throw new FormatException($"{file}: conflicting translations for {key}");
                 lines[key] = translation;
+                if (Path.GetFileName(file) == "text-mission-parts.tsv")
+                    missionParts.Add((key.Item3, translation));
             }
         }
 
@@ -40,7 +43,12 @@ internal sealed class Catalog
         {
             if (row.Length != 2 || !row[0].StartsWith('^') || !row[0].EndsWith('$'))
                 throw new FormatException("templates.tsv: expected an anchored regex and its translation");
-            templates.Add((new Regex(row[0], RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25)), row[1]));
+            var pattern = new Regex(row[0], RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+            // Regex comments are understood by both .NET and tools/Coverage.py.
+            bool hasTarget = row[0].StartsWith("^(?#target)", StringComparison.Ordinal);
+            if (hasTarget && (pattern.GetGroupNumbers().Length != 2 || !row[1].Contains("$1")))
+                throw new FormatException($"templates.tsv: expected a single target in {row[0]}");
+            templates.Add((pattern, row[1], hasTarget));
         }
 
         foreach (var row in Rows(Path.Combine(directory, "statistics.tsv")))
@@ -83,6 +91,26 @@ internal sealed class Catalog
             || lines.TryGetValue(("", "", text), out translation))
             return translation;
 
+        if (objectName == "MissionText" && TranslateMission(text) is { } mission)
+            return mission;
+
+        if (objectName == "HeaderPlaceTimeText" && TranslateMissionHeader(text) is { } header)
+            return header;
+
+        // IntelManager appends the four-digit year directly to the base name.
+        if (objectName == "HeaderDateText" && IntelHeader.Match(text) is { Success: true } report)
+            return MissionTarget(report.Groups[1].Value.TrimEnd()) + ", " + report.Groups[2].Value + " г.";
+
+        if (objectName == "BaseName" && lines.TryGetValue(("", CharacterSummary, text), out var baseName))
+            return baseName;
+
+        if (objectName == "MapIconMissionDIst")
+        {
+            var distance = MissionDistance.Match(text);
+            if (distance.Success && lines.TryGetValue(("", objectName, distance.Groups[2].Value), out var unit))
+                return distance.Groups[1].Value + " " + unit;
+        }
+
         if (objectName is "WeaponToPickupText" or "WeaponToDropText" &&
             TranslateWeaponSupply(text) is { } weaponSupply)
             return weaponSupply;
@@ -113,16 +141,75 @@ internal sealed class Catalog
             }
         }
 
-        foreach (var (pattern, translated) in templates)
+        foreach (var (pattern, translated, hasTarget) in templates)
         {
             var match = pattern.Match(text);
-            if (match.Success)
-                return match.Result(translated);
+            if (!match.Success)
+                continue;
+            if (hasTarget)
+                return translated.Replace("$1", MissionTarget(match.Groups[1].Value.Trim()));
+            return match.Result(translated);
         }
         if (objectName is "InventoryMainText" or CharacterSummary or CharacterSkills ||
             (scene == "StartMenu" && objectName is "CommonStatsNam" or "USStatsNam" or "VCStatsNam"))
             return TranslateFields(source, objectName);
         return null;
+    }
+
+    private static readonly Regex MissionHeader = new(@"^(?:(.+), )?(\d{1,2})\.(\d{1,2})\.(\d{4}) (\d{2}:\d{2})$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+    private static readonly Regex IntelHeader = new(@"^(.+)(\d{4})\.$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+    private static readonly Regex MissionDistance = new(@"^(\d+)(km|m)$",
+        RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
+
+    private string MissionTarget(string name) =>
+        lines.GetValueOrDefault(("", "", name)) ?? lines.GetValueOrDefault(("", CharacterSummary, name), name);
+
+    private string? TranslateMissionHeader(string text)
+    {
+        // The game writes month.day.year. The comma before the time keeps a
+        // localized label from being converted again when the panel reopens.
+        var date = MissionHeader.Match(text);
+        if (!date.Success)
+            return lines.GetValueOrDefault(("", CharacterSummary, text));
+        var fields = date.Groups;
+        string prefix = fields[1].Success ? MissionTarget(fields[1].Value.Trim()) + ", " : "";
+        return $"{prefix}{fields[3].Value.PadLeft(2, '0')}.{fields[2].Value.PadLeft(2, '0')}.{fields[4].Value}, {fields[5].Value}";
+    }
+
+    // Orders can surround a generated place name with two independent fragments.
+    private string? TranslateMission(string text)
+    {
+        string prefix = "", suffix = "";
+        foreach (var (part, translation) in missionParts)
+        {
+            if (text.Length > part.Length && text.StartsWith(part, StringComparison.Ordinal)
+                && char.IsWhiteSpace(text[part.Length]))
+            {
+                prefix = translation + " ";
+                text = text[part.Length..].TrimStart();
+                break;
+            }
+        }
+        foreach (var (part, translation) in missionParts)
+        {
+            if (text.Length > part.Length && text.EndsWith(part, StringComparison.Ordinal)
+                && char.IsWhiteSpace(text[text.Length - part.Length - 1]))
+            {
+                suffix = " " + translation;
+                text = text[..^part.Length].TrimEnd();
+                break;
+            }
+        }
+        if (prefix.Length == 0 && suffix.Length == 0)
+            return null;
+
+        var place = text.TrimEnd('.', ',', '!', '?');
+        var name = place.TrimEnd();
+        // A target after an introductory phrase can have a different form from a heading.
+        var inline = prefix.Length == 0 ? null : lines.GetValueOrDefault(("", "MissionText", name));
+        return prefix + (inline ?? MissionTarget(name)) + text[place.Length..] + suffix;
     }
 
     private static readonly Regex InventoryValue = new(@"^(\s*)(.*?)(\s+[\d.,]+ lb)$",

@@ -1,0 +1,526 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Авиабазы, корабли и лагеря
+	MissionText	A Shau SF Camp	лагерь спецназа Ашау
+		USS Benewah Docks	Причалы плавбазы «Бенева»
+		Chu Lai AB	Авиабаза Чулай
+		Cam Ranh AB	Авиабаза Камрань
+		Ubon Royal Thai AB	Авиабаза ВВС Таиланда Убон
+		USS Forrestal	Авианосец «Форрестол»
+		Binh Thuy AB	Авиабаза Биньтхюи
+		Quang Tri AB	Авиабаза Куангчи
+		Quang Ngai Airfield	Аэродром Куангнгай
+		Dalat Cam Ly AB	Авиабаза Камли в Далате
+		Phu Cat AB	Авиабаза Фукат
+		USS Kittyhawk	Авианосец «Китти-Хок»
+		Savannakhet AB	Авиабаза Саваннакхет
+		Phan Rang AB	Авиабаза Фанранг
+		Lima Site 93	База «Лима-93»
+		Vientiane AB	Авиабаза Вьентьян
+		Pakse AB	Авиабаза Паксе
+		USS Enterprise	Авианосец «Энтерпрайз»
+		Vang Vieng AB	Авиабаза Вангвьенг
+		Pakxan AB	Авиабаза Паксан
+		Tuy Hoa AB	Авиабаза Туихоа
+		Tan Son Nhut AB	Авиабаза Таншоннят
+		Lak Sao AB	Авиабаза Лаксао
+		Danang AB	Авиабаза Дананг
+		Nakhon Phanom Royal Thai AB	Авиабаза ВВС Таиланда Накхонпханом
+		Lien Khuong AB (Dalat S)	Авиабаза Льенкхыонг к югу от Далата
+		Vietcong Base	База Вьетконга
+		Vinh Moc Tunnels	Тоннели Виньмок
+		Marine Corps Danang	База морской пехоты в Дананге
+		Camp Holloway	Лагерь «Холлоуэй»
+
+# Ориентиры и позиции в Южном Вьетнаме
+		Thuan Bac Mountain	Гора Тхуанбак
+		An Giang S	Анзянг (юг)
+		Don Duong S	Донзыонг (юг)
+		Ong Doc Coast	Побережье Онгдок
+		Cua Lon River Delta S	Дельта реки Кыалон (юг)
+		U Minh Forest Docks	Пристань в лесу Уминь
+		Pleiku Plantations	Плантации Плейку
+		Thoi Binh N	Тхойбинь (север)
+		Qui Nhon Beach	Пляж Куинён
+		Pleiku NE	Плейку (северо-восток)
+		Thiên Ngôn W	Тхьеннгон (запад)
+		Phu Tanh Canal	Канал Футань
+		Rach Gia Mountain	Гора Ратьзя
+		Can Tho W	Кантхо (запад)
+		Phuoc Binh Stronghold	Опорный пункт Фыокбинь
+		Ganh Hao SW	Ганьхао (юго-запад)
+		Hai Tien Beach	Пляж Хайтьен
+		U Minh Forest	Лес Уминь
+		Dat Mui South Cape	Южный мыс Датмуй
+		Sa Dec Ruins	Руины Шадека
+		Colonel Kirtz Hideout	Укрытие полковника Кирца
+		Som Rong Temple	Храм Шомронг
+		Sóc Trang rice paddies	Рисовые поля Шокчанга
+		Bong Son Forest	Лес Бонгшон
+		Tran Vinh NW	Чанвинь (северо-запад)
+		Nha Trang SW	Нячанг (юго-запад)
+		Binh Dai Beach	Пляж Биньдай
+		Chu Yang Sin Mountain	Гора Тьыянгшин
+		Thoi Binh Swamp	Болото Тхойбинь
+		Champa Temple	Чамский храм
+		Ponagar Temple	Храм Понагар
+		Phan Ri N	Фанри (север)
+
+# Спецназ и площадки высадки
+		Lang Vei SF Camp	Лагерь спецназа Лангвей
+		Hiep Hoa SF Camp	Лагерь спецназа Хьепхоа
+		Xom Cat SF Camp	Лагерь спецназа Сомкат
+		Bien Hoa SF Camp	Лагерь спецназа Бьенхоа
+		Special Operations Base	База сил специальных операций
+		Ruông Ruòng SF Camp	Лагерь спецназа Зыонгзыонг
+		Plei Ta Nangle SF Camp	Лагерь спецназа Плейтанангле
+		Buon Ma Thuot SF Camp	Лагерь спецназа Буонметхуот
+		Phuoc Vinh SF Camp	Лагерь спецназа Фыоквинь
+		Ghia Nghia SF Camp	Лагерь спецназа Зянгиа
+		Cao Lanh SF Camp	Лагерь спецназа Каолань
+		Tigers Lair SF Camp	Лагерь спецназа «Тайгерс-Лэр»
+		Minh Thanh SF Camp	Лагерь спецназа Миньтхань
+		Cheo Reo SF Camp	Лагерь спецназа Чеорео
+		Binh Hung SF Camp	Лагерь спецназа Биньхынг
+		Thuong Duc SF Camp	Лагерь спецназа Тхыонгдык
+		Phan Rang SF Camp	Лагерь спецназа Фанранг
+		Vinh Xuong SF Camp	Лагерь спецназа Виньсыонг
+		Ca Mau SF Camp	Лагерь спецназа Камау
+		Moc Hoa SF Camp	Лагерь спецназа Мокхоа
+		Bao Loc SF Camp	Лагерь спецназа Баолок
+		Dong Xoai SF Camp	Лагерь спецназа Донгсоай
+		An Lac SF Camp	Лагерь спецназа Анлак
+		Thuong Thoi SF Camp	Лагерь спецназа Тхыонгтхой
+		Long Phu SF Camp	Лагерь спецназа Лонгфу
+		Plei Me SF Camp	Лагерь спецназа Плейме
+		Vo Dat SF Camp	Лагерь спецназа Водат
+		Loc Ninh SF Camp	Лагерь спецназа Локнинь
+		Solid Anchor Navy Seals	База SEAL «Солид Энкор»
+		Long Xuyen SF Camp	Лагерь спецназа Лонгсюен
+		Thien Ngon SF Camp	Лагерь спецназа Тхьеннгон
+		Xuan Loc SF Camp	Лагерь спецназа Суанлок
+		Duc Co SF Camp	Лагерь спецназа Дыкко
+		Long Khanh SF Camp	Лагерь спецназа Лонгкхань
+		Song Mao SF Camp	Лагерь спецназа Шонгмао
+		LZ Blackhawk	Площадка высадки «Блэкхок»
+		LZ Oasis	Площадка высадки «Оазис»
+		LZ Thunder II	Площадка высадки «Тандер II»
+		LZ Ike	Площадка высадки «Айк»
+		LZ Dolly	Площадка высадки «Долли»
+		MMAF	Аэродром морской пехоты MMAF
+		LZ Wine	Площадка высадки «Уайн»
+		LZ Pleasantville	Площадка высадки «Плезантвилл»
+		LZ Betty	Площадка высадки «Бетти»
+		LZ Shirley	Площадка высадки «Ширли»
+		LZ Golf Course	Площадка высадки «Гольф-Корс»
+		LZ Hill 982	Площадка высадки на высоте 982
+		LZ Albany	Площадка высадки «Олбани»
+		LZ Snapper	Площадка высадки «Снэппер»
+
+# Базовые районы, позиции ВНА и ПВО
+		NVA Training Camp	Учебный лагерь ВНА
+		Long Son SA2	Позиция SA-2 у Лонгшона
+		NVA Base	База ВНА
+		Dong Hoi Beach AA	ПВО на пляже Донгхой
+		Kok Lak E	Коклак (восток)
+		COSVN Tunnels W	Тоннели COSVN (запад)
+		BA351 W	Базовый район 351 (запад)
+		BA740 E	Базовый район 740 (восток)
+		Gian W Trail	Тропа к западу от Зянга
+		Kampong Trabaek NVA Base	База ВНА Кампонгтрабек
+		BA352	Базовый район 352
+		Dong Hoi Barracks	Казармы Донгхоя
+		Prey Pnov E	Прейпнов (восток)
+		AngkorThmey BoreyTemple	Храм Ангкор-Тхмей-Борей
+		Pnnom Da Temple	Храм Пномда
+		Dong Hoi N AA	ПВО Донгхоя (север)
+		BA702 E	Базовый район 702 (восток)
+		BA614 Artillery	Артиллерия в районе 614
+		Haiphong Power Plant	Электростанция Хайфона
+		NVA Base An Ninh W	База ВНА к западу от Анниня
+		Kampong Reang S	Кампонгреанг (юг)
+		BA613 Hilltop	Вершина холма в районе 613
+		SA2 Base	База ЗРК SA-2
+		Vinh Moc	Виньмок
+		BA604 SA2	Позиция SA-2 в районе 604
+		BA613 East	Базовый район 613 (восток)
+		BA702 N	Базовый район 702 (север)
+		BA353 NW	Базовый район 353 (северо-запад)
+		Ca River Supply Base	База снабжения на реке Ка
+		Lumphat N	Лумпхат (север)
+		BA 604 Artillery	Артиллерия в районе 604
+		Phnom Bayang Temple	Храм Пномбаянг
+		BA354 S	Базовый район 354 (юг)
+		NVA Supply Base	База снабжения ВНА
+		Dong Tam Barracks	Казармы Донгтама
+		Rail Yard S	Сортировочная станция (юг)
+		NVA AA Base	База ПВО ВНА
+		BA 604 Docks	Причалы в районе 604
+		Leuk Deak S	Лыкдэк (юг)
+		Ban Karai AA Base	База ПВО Банкарай
+		BA350 N	Базовый район 350 (север)
+		Siem Pang NE	Сиемпанг (северо-восток)
+		Kaoh Nheaek Supply Base	База снабжения Каоньеак
+		Dong Hoi SA2	Позиция SA-2 у Донгхоя
+		BA614 Training Camp	Учебный лагерь в районе 614
+		Chisor Mountain Temple	Храм на горе Тьисор
+		SA2 Hanoi E	Позиция SA-2 к востоку от Ханоя
+		Krong Prey Veng S	Прейвенг (юг)
+		Kinh Mon Complex	Комплекс Киньмон
+		Vinh SA2	Позиция SA-2 у Виня
+		Quang Dong AA	ПВО Куангдонга
+		Thanh Hoa Rail Yard	Сортировочная станция Тханьхоа
+		Chisor Mountain N	Гора Тьисор (север)
+		Memot E Supply Base	База снабжения к востоку от Мемота
+		Xuan Duc Beach	Пляж Суандык
+		BA607 Artillery	Артиллерия в районе 607
+		Vinh Linh SA2	Позиция SA-2 у Виньлиня
+		Iron Triangle Artillery Base	Артбаза в Железном треугольнике
+		Chu Pong Mountain, La Drang Valley	Гора Тьыпонг, долина Йадранг
+		Làng Thoun SW	Лангтхун (юго-запад)
+		BA611 Artillery	Артиллерия в районе 611
+		BA614 Hilltop	Вершина холма в районе 614
+		Plei Me NVA 32nd 	32-й полк ВНА у Плейме
+		Group 559 AA	ПВО группы 559
+		Vinh Moc Artillery Base	Артиллерийская база Виньмок
+		BA350 W	Базовый район 350 (запад)
+		Nam Can Checkpoint	Блокпост Намкан
+		Long Bien Arsenal	Арсенал Лонгбьен
+		BA614 HQ	Штаб в районе 614
+		Kaoh Nheaek S	Каоньеак (юг)
+		Nam Can Pass	Перевал Намкан
+		BA740 Cave	Пещера в районе 740
+		BA353 N	Базовый район 353 (север)
+		BA400 C	Базовый район 400 (центр)
+		Thanh Cong Barracks	Казармы Тханьконга
+		Mui Lay Beach	Пляж Муилай
+		Phuoc Long E	Фыоклонг (восток)
+		BA707 Ruins	Руины в районе 707
+		Kaoh Soutin N	Каосотин (север)
+		Lao Bao NVA Base	База ВНА Лаобао
+		BA707 East	Базовый район 707 (восток)
+		War Zone D ZSU57 Base	База ЗСУ-57-2 в зоне D
+		Kien Gian Mountain	Гора Киензянг
+		Iron Triangle AA	ПВО Железного треугольника
+
+# Передовые базы и штабы
+		Hmong FSB	БОП хмонгов
+		FOB Chiarlie 1	Передовая база «Чарли-1»
+		Embassy of the United States	Посольство США
+		Khe Sanh FOB 3	Передовая база № 3 в Кхешани
+		Pleiku Radar Installation	РЛС Плейку
+		Bootcamp	Учебный лагерь
+		MACV HQ Hué	Штаб MACV в Хюэ
+		S. Beach R&R	Зона отдыха на южном пляже
+		FOB Phan Thiet	Передовая база Фантьет
+		FOB Charlie 4	Передовая база «Чарли-4»
+		Rockpile South	Рокпайл (юг)
+		FOB Tam Soc	Передовая база Тамшок
+		FOB4 SOG MACV SF HQ	Передовая база № 4, штаб спецназа MACV-SOG
+		Vung Tau Airfield	Аэродром Вунгтау
+		Pathet Lao Base	База Патет Лао
+
+# Деревни, побережье и ориентиры патрулей
+		Ban Bong S	Банбонг (юг)
+		Thathorn W	Тхатхон (запад)
+		Ban Hai SW	Банхай (юго-запад)
+		Bàu Lâm S	Баолам (юг)
+		Lôc Tri S2	Локчи (юг, 2)
+		Nam Can Canal N	Канал Намкан (север)
+		Plain of Reeds SE	Тростниковая равнина (юго-восток)
+		Minh Tanh	Миньтань
+		Sa Dec N	Шадек (север)
+		Da Nang W	Дананг (запад)
+		An Khe E	Анкхе (восток)
+		Danang S	Дананг (юг)
+		Pleiku E	Плейку (восток)
+		Hiêp Dúc S	Хьепдык (юг)
+		Rubber Plantation	Каучуковая плантация
+		Da Nang Airbase	Авиабаза Дананг
+		Mý Tho rice paddies	Рисовые поля Митхо
+		Cua Lon River Bend	Излучина реки Кыалон
+		Pleiku N	Плейку (север)
+		Phú Dông E	Фудонг (восток)
+		Can Tho Rice Paddies	Рисовые поля Кантхо
+		Trang Bom E	Чангбом (восток)
+		Ninh Van Beach	Пляж Ниньван
+		Cua Lon River Delta N	Дельта реки Кыалон (север)
+		Phan Ri Cua SW	Фанрикыа (юго-запад)
+		Lôc Tri SW	Локчи (юго-запад)
+		Phú Mý S	Фуми (юг)
+		Nga Nam S	Нганам (юг)
+		Gò Công Beach	Пляж Гоконг
+		La Hai W	Лахай (запад)
+		Da Nang NW1	Дананг (северо-запад, 1)
+		Tây Ninh SW	Тэйнинь (юго-запад)
+		Phan Thiet E	Фантьет (восток)
+		Duc Trong W	Дыкчонг (запад)
+		Khuong Trung W	Кхыонгчунг (запад)
+		Lôc Ninh S	Локнинь (юг)
+		Vinh Hai	Виньхай
+		Thuong Duc N	Тхыонгдык (север)
+		Dai Loc W	Дайлок (запад)
+		Bang Lang SW3	Бангланг (юго-запад, 3)
+		Long Xuyen S	Лонгсюен (юг)
+		Vung Tau N	Вунгтау (север)
+		Lôc Tri S1	Локчи (юг, 1)
+		Giang Tay NE	Зянгтэй (северо-восток)
+		Song Trau Lake	Озеро Шонгчау
+		Ben Tre W	Бенче (запад)
+		Giang N	Зянг (север)
+		Phan Rang W	Фанранг (запад)
+		Song Bay Hap River W	Река Байхап (запад)
+		Bac Lieu Beach	Пляж Бакльеу
+		Minh Thanh S	Миньтхань (юг)
+		Saigon S	Сайгон (юг)
+		Ruông Ruòng S	Зыонгзыонг (юг)
+		Bearcat NE	Бэркэт (северо-восток)
+		Ba Tri Beach	Пляж Батри
+		Plain of Reeds E	Тростниковая равнина (восток)
+		Hué S2	Хюэ, сектор 2
+		Binh Dai Delta	Дельта Биньдай
+		Kien Phong W	Киенфонг (запад)
+		Dông Hái N	Донгхай (север)
+		Dông Hái rice paddies	Рисовые поля Донгхая
+		Dalat S	Далат (юг)
+		Long Truong	Лонгчыонг
+		Ca Na Beach	Пляж Кана
+		Rach Gia SW	Ратьзя (юго-запад)
+		Nha Trang Beach	Пляж Нячанг
+		A Shau Valley E	Долина Ашау (восток)
+		Cam Ranh S	Камрань (юг)
+		Pleiku S	Плейку (юг)
+		Giang Tay Beach SW	Пляж Зянгтэй (юго-запад)
+		Vang Quoi	Вангкуой
+		Nakai N	Накай (север)
+		Plain of Jars	Долина кувшинов
+		Thakhek N	Тхакхэк (север)
+
+# Лагеря военнопленных и приграничные районы
+		Pathet Lao POW Camp	Лагерь военнопленных Патет Лао
+		Khuong Trung E	Кхыонгчунг (восток)
+		Sekong POW Camp	Лагерь военнопленных Секонг
+		Hoa Lo Prison	Тюрьма Хоало
+		Xepon POW Camp	Лагерь военнопленных Сепон
+		Xepon S POW Camp	Лагерь военнопленных Сепон (юг)
+		Moung Taoy POW Camp	Лагерь военнопленных Мыангтаой
+		Dak Cheung POW Camp	Лагерь военнопленных Дакчынг
+		Snuol POW Camp	Лагерь военнопленных Снуоль
+		Chisor POW Camp	Лагерь военнопленных Тьисор
+		Khnar POW Camp	Лагерь военнопленных Кхнар
+		Hmong Outpost	Пост хмонгов
+		Phan Thien Beach	Пляж Фантхьен
+		Hamburger Hill	Высота «Гамбургер»
+		Lien Khuong Radar	РЛС Льенкхыонг
+		Lima Site 85	База «Лима-85»
+		Wat Phou Riverbank	Берег реки у Ватпху
+		Vang Vieng NE AA	ПВО Вангвьенга (северо-восток)
+		Phonsavan NE	Пхонсаван (северо-восток)
+		Viang Xai Cave	Пещера Вьенгсай
+		Long Tieng NW	Лонгтьенг (северо-запад)
+		Long Tieng Mountain	Гора Лонгтьенг
+		Bolaven Plateau W	Плато Боловен (запад)
+		Xepon W	Сепон (запад)
+		Ban Hai W	Банхай (запад)
+		Viang E	Вьенг (восток)
+		Paksong PL	Паксонг (Патет Лао)
+		Phonsavan Airfield	Аэродром Пхонсаван
+		Plain of Jars E	Долина кувшинов (восток)
+		MuangKhongxedong W	Мыангкхонгседон (запад)
+		Ban Traphe	Бантрапхе
+		Ban Sam Pong Mountain	Гора Бансампонг
+		Bolaven Plateau HQ 	Штаб на плато Боловен
+		Mahaxay S	Махасай (юг)
+		Bolaven Plateau E	Плато Боловен (восток)
+		Phonsan PL	Пхонсан (Патет Лао)
+		Bolaven Plateau AA S	ПВО плато Боловен (юг)
+		Wat Phou	Ватпху
+		Tank Base Bastogne	Танковая база Бастонь
+		A Shau W	Ашау (запад)
+		Viet Cong Base	База Вьетконга
+		Krong Bavet Ruins	Руины Бавета
+		Ta Vang SE	Таванг (юго-восток)
+		Plain of Reeds N	Тростниковая равнина (север)
+		Khanh Hoa NW	Кханьхоа (северо-запад)
+		Da Nang NW2	Дананг (северо-запад, 2)
+		Lôc An W	Локан (запад)
+		Nui Ba Den Mountain	Гора Баден
+		Cu Tai SW	Кутай (юго-запад)
+		A Shau Valley N	Долина Ашау (север)
+		Bar Ria	Бариа
+		Bang Lang SW1	Бангланг (юго-запад, 1)
+		Ea Sup Lake	Озеро Эасуп
+		A Shau Valley SW	Долина Ашау (юго-запад)
+		Bearcat E	Бэркэт (восток)
+		A Luói SW	Алыой (юго-запад)
+		Bang Lang SW2	Бангланг (юго-запад, 2)
+		Ruông Ruòng E	Зыонгзыонг (восток)
+		Dansavan S	Дансаван (юг)
+		Khe Sanh NE	Кхешань (северо-восток)
+		A Luói NW	Алыой (северо-запад)
+		Khe Sanh N	Кхешань (север)
+		A Luói E	Алыой (восток)
+		BA 604 Tunnels	Тоннели в районе 604
+		Khanh Vinh E	Кханьвинь (восток)
+		A Rang W	Аранг (запад)
+		Ba Lòng E	Балонг (восток)
+		Sekong W	Секонг (запад)
+		Dong Xoai W	Донгсоай (запад)
+		Trang Bom NW	Чангбом (северо-запад)
+		Song Bo E	Шонгбо (восток)
+		Phuoc Vinh W	Фыоквинь (запад)
+		Bàu Lâm N	Баолам (север)
+
+# Снабжение, артиллерия и базы в приграничье
+		Lang Co Supply Base	База снабжения Лангко
+		Qui Nhon Port Facility	Порт Куинён
+		Cat Lo Navy Base	Военно-морская база Катло
+		Phnom Bayang Lake	Озеро Пномбаянг
+		BA702 W	Базовый район 702 (запад)
+		Kon Tum N	Контум (север)
+		BA 604 Hilltop	Вершина холма в районе 604
+		BA400 E	Базовый район 400 (восток)
+		BA354 Riverbank	Берег реки в районе 354
+		BA709 W	Базовый район 709 (запад)
+		An Giang Mountain NVA Base	База ВНА на горе Анзянг
+		Ban Karai Mountain	Гора Банкарай
+		Roka Chonleung Temple	Храм Рокатьонлыонг
+		Mouang Taoy N	Мыангтаой (север)
+		Thanh Son W	Тханьшон (запад)
+		A Shau S. trail	Южная тропа Ашау
+		BA701 W	Базовый район 701 (запад)
+		NVA Artillery Base	Артиллерийская база ВНА
+		Phuoc Long N	Фыоклонг (север)
+		Ban Phuong N	Банфыонг (север)
+		Nape Pass	Перевал Напе
+		BA614 Docks	Причалы в районе 614
+		Snuol S	Снуоль (юг)
+		BA611 Hilltop	Вершина холма в районе 611
+		Gia Nghia N	Зянгиа (север)
+		BA706	Базовый район 706
+		DMZ Artillery Base S	Артиллерийская база в ДМЗ (юг)
+		COSVN Artillery Base	Артиллерийская база COSVN
+		NVA HQ, La Drang Valley	Штаб ВНА в долине Йадранг
+		Attapeu N	Аттапы (север)
+		Group 559 Supply Base	База снабжения группы 559
+		Quang Duc W	Куангдык (запад)
+		BA740 W	Базовый район 740 (запад)
+		BA613 Crossroads	Перекрёсток в районе 613
+		Dong Xoai SE Trail	Тропа к юго-востоку от Донгсоая
+		BA609 Supply Base	База снабжения в районе 609
+		Group 559 Base	База группы 559
+		BA609 Artillery	Артиллерия в районе 609
+		Group 559 Vinh An	Группа 559 у Виньана
+		COSVN S	COSVN (юг)
+		Plei Me, NVA 33rd	33-й полк ВНА у Плейме
+		BA612 AA Base	База ПВО в районе 612
+		BA 604 Storage	Склад в районе 604
+		Dong Xoai E Trail	Тропа к востоку от Донгсоая
+		Kaoh Nheaek N	Каоньеак (север)
+		BA350 W1	Базовый район 350 (запад, 1)
+		BA352 AA	ПВО в районе 352
+		BA353 Riverbank	Берег реки в районе 353
+		Kaoh Nheaek Mountain	Гора Каоньеак
+		Kampong Reang SE	Кампонгреанг (юго-восток)
+		BA400 W	Базовый район 400 (запад)
+		Angkor Borai	Ангкор-Борей
+		Phuoc Long Supply Base	База снабжения Фыоклонг
+		BA352 SE	Базовый район 352 (юго-восток)
+		Khe Sanh Supply Base	База снабжения Кхешань
+		Cu Tai SE trail	Тропа к юго-востоку от Кутая
+		BA613 Dock	Причал в районе 613
+		BA367 C	Базовый район 367 (центр)
+		Chau Doc N	Тяудок (север)
+
+# Речная флотилия, техника и тоннели
+		USS Colleton APB36 	Плавбаза «Коллетон» APB36
+		Royal Lao Army Base	База Королевской армии Лаоса
+		Thathorn Airstrip RLA	Аэродром Королевской армии в Тхатхоне
+		Nam Phoi N	Намфой (север)
+		Thathorn W RLA	Тхатхон (запад, Королевская армия)
+		BA607 Tank Base	Танковая база в районе 607
+		BA613	Базовый район 613
+		BA604 Tank Base	Танковая база в районе 604
+		BA612 Vehicle Base	База техники в районе 612
+		Thanh Cong Tank Park	Танковый парк Тханьконг
+		BA611 Tank Base	Танковая база в районе 611
+		An Ninh Tank Base	Танковая база Аннинь
+		USS Benewah APB35	Плавбаза «Бенева» APB35
+		Chin Ham Prison	Тюрьма Тьинхам
+		Chu Chi Tunnels E HQ	Штаб в тоннелях Кути (восток)
+		BA707 Tunnel E	Тоннель в районе 707 (восток)
+		BA709 Tunnels E	Тоннели в районе 709 (восток)
+		BA354 Tunnels E	Тоннели в районе 354 (восток)
+		BA709 Tunnels W	Тоннели в районе 709 (запад)
+		BA707 Tunnel W	Тоннель в районе 707 (запад)
+		BA354 Tunnels W	Тоннели в районе 354 (запад)
+		Cu Chi Tunnels N HQ	Штаб в тоннелях Кути (север)
+		BA367 E	Базовый район 367 (восток)
+		BA353 S	Базовый район 353 (юг)
+		NVA Heli Base	Вертолётная база ВНА
+		BA612 Heli Base	Вертолётная база в районе 612
+		Treetop NVA Base	База ВНА в кронах деревьев
+		COSVN Plantation	Плантация COSVN
+		BA400 S	Базовый район 400 (юг)
+		Rocket Base	Ракетная база
+		An Nhon Rocket Base	Ракетная база Аннён
+		Khe Sanh N Rocket Base	Ракетная база к северу от Кхешани
+		Chu Prong Rocket Base	Ракетная база Тьыпронг
+		Plain of Reeds Rocket Base	Ракетная база на Тростниковой равнине
+		H'bau Ruin Rocket Base	Ракетная база в руинах Хбау
+		Flag Tower	Флаговая башня
+		Con Dao Prison	Тюрьма Кондао
+		Independence Palace	Дворец Независимости
+		Dung Quat Refinery	НПЗ Зунгкуат
+		Khmer R. Training Camp	Учебный лагерь красных кхмеров
+		Khmer R. Base	База красных кхмеров
+		Khmer R. re-education camp	Лагерь перевоспитания красных кхмеров
+		Khmer R. Prison Camp	Тюремный лагерь красных кхмеров
+		BA704 Tunnels	Тоннели в районе 704
+		Cu Chi Tunnels SW HQ	Штаб в тоннелях Кути (юго-запад)
+		Kamchay Mear S	Камчаймеа (юг)
+		BA707 South	Базовый район 707 (юг)
+		BA351 S	Базовый район 351 (юг)
+		BA354	Базовый район 354
+		Bassac River	Река Бассак
+		Khe Sanh NW	Кхешань (северо-запад)
+		BA367 NW	Базовый район 367 (северо-запад)
+		Khe Sanh W	Кхешань (запад)
+		Salavan Mountain	Гора Салаван
+		Cu Chi Tunnels E HQ	Штаб в тоннелях Кути (восток)
+		Duc Pho Hill	Высота Дыкфо
+		Treetop VC Base	База Вьетконга в кронах деревьев
+		Montagnard Base	База горцев
+		Long Tieng AB	Авиабаза Лонгтьенг
+		Long Thanh FOB	Передовая база Лонгтхань
+
+# Прочие базы и места службы
+		Big Rock Army Base	Армейская база Биг-Рок
+		Fort Kansota	Форт Кансота
+		Seaportle Army Base	Армейская база Сипортл
+		Seaportle Air Force Base	Авиабаза Сипортл
+		Hoghaven Army Base	Армейская база Хогхейвен
+		Big Rock Air Force Base	Авиабаза Биг-Рок
+		Tunnel Base	Подземная база
+		LZ Hai Lang	Площадка высадки Хайланг
+		Tra Ang Cave	Пещера Чаанг
+		Vinh Moc S	Виньмок (юг)
+		Haiphong Naval Base	Военно-морская база Хайфон
+		Chisor Mountain	Гора Тьисор
+		NVA Tunnels	Тоннели ВНА
+		Preah Romkel S	Преахромкель (юг)
+		Hickam Air Force Base	Авиабаза Хикам
+		Wheeler Army Airfield	Армейский аэродром Уилер
+		Marine Corps Air Station Kaneohe Bay	Авиабаза морской пехоты Канеохе-Бей
+		Schofield Barracks	Казармы Скофилд
+		Fort Shafter	Форт Шафтер
+		Pearl Harbor	Перл-Харбор
+		Underground Base	Подземная база
+		Vietcong Camp	Лагерь Вьетконга
+		Light Artillery Base	База лёгкой артиллерии
+
+# Подписи объектов на карте
+	BaseName	Embassy of\nthe United States	Посольство\nСША
+	BaseName (1)	Embassy of\nthe United States	Посольство\nСША
+	HanoiHilton	Hoa Lo Prison\nPOW camp	Тюрьма Хоало\nЛагерь военнопленных
+	COSVN_HQHint	Central Office for South Vietnam	Центральное управление Южного Вьетнама
+	BaseName	Tank Base	Танковая база

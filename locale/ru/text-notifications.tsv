@@ -70,7 +70,7 @@
 		Stamina- (Mental Health)	Выносливость − (психика)
 		Swimming+	Плавание+
 		too exhausted	Слишком сильная усталость
-		Tunnel Rat+	Тоннельная крыса+
+		Tunnel Rat+	Зачистка тоннелей+
 		Unconscious	Без сознания
 		War Crimes+	Военные преступления+
 		Wounded	Ранен
@@ -135,7 +135,7 @@
 		No Squad selected	Отделение не выбрано
 		Our Air defenses has shot down a USA Jet!	Наша ПВО сбила американский самолёт!
 		Our defenses are broken	Наша оборона прорвана
-		Our forces are attacking FSB Alpine	Наши войска атакуют базу огневой поддержки «Альпайн»
+		Our forces are attacking FSB Alpine	Наши войска атакуют БОП Алпайн
 		Our forces defending a Checkpoint were defeated.	Наши войска потеряли блокпост.
 		PRR9 allows short range radio calls,	PRR-9 позволяет связаться по радио на небольшом расстоянии.
 		Radioman is not here	Радиста здесь нет
@@ -209,7 +209,7 @@
 		Radar Mode: Narrow	Радар: узкий сектор
 		Radar Mode: Wide	Радар: широкий сектор
 		Spray ran out	Баллончик закончился
-		Spy Camera: No obj. in view	Шпионская камера: объект вне кадра
+		Spy Camera: No obj. in view	Цель не попала в кадр
 		Use all magazines first	Сначала израсходуйте магазины
 		Using M16A1	Выбрана M16A1
 		Using MAS36	Выбрана MAS-36
@@ -562,7 +562,7 @@
 		Resources needed!	Нужны ресурсы!
 		Return later for the recordings	Вернитесь за записями позже
 		River supply camp built nearby	Поблизости построен речной лагерь снабжения
-		Spy Camera: too far away	Слишком далеко для скрытой камеры
+		Spy Camera: too far away	Для съёмки подойдите ближе
 		Spy Mission Accomplished!	Разведзадание выполнено!
 		Structure is not damaged	Сооружение не повреждено
 		Structure repaired	Сооружение отремонтировано
@@ -675,7 +675,7 @@
 		TasteOfHome+	Вкус родины+
 		Tours+	Сроки службы+
 		ToursOfService+	Сроки службы+
-		TunnelRat+	Тоннельная крыса+
+		TunnelRat+	Зачистка тоннелей+
 		War Crimes++ (Filmed)	Военные преступления ++ (снято на камеру)
 		WarCrimes+	Военные преступления+
 		Weapons Maintenance+	Уход за оружием+

@@ -18,9 +18,18 @@
 ^Press ([A-Za-z0-9]+) to use$	Нажмите $1, чтобы использовать
 ^press ([A-Za-z0-9]+) to use$	Нажмите $1, чтобы использовать
 ^Sector (\d+)$	Сектор $1
-^The enemy has captured (.+?)\. You must retake it\.$	Противник захватил объект «$1». Отбейте его.
+
+# В шаблонах с (?#target) группа $1 содержит название цели или операции.
+^(?#target)Welcome to Vietnam\. \n \n You have been assigned to (.+?)\.Await orders from your Commanding Officer\.$	Добро пожаловать во Вьетнам!\n\nВаше место службы — $1. Ждите приказов командира.
+^(?#target)Volunteer for (.+)$	Записаться добровольцем\n$1
+^(?#target)Our forces are infiltrating (.+)$	Начали скрытное проникновение. Цель — $1
+^(?#target)(.+?) Contested!$	$1 — идут бои!
+^(?#target)Attacking (.+)$	Атакуем. Цель — $1
+^(?#target)The enemy has captured (.+?)\. You must retake it\.$	Противник захватил базу. Отбейте её! Цель — $1.
 ^Time played:\s*(\d+:\d+:\d+)$	Время в игре: $1
-^(.+?) has fallen to the enemy\. It must be retaken!$	«$1» перешёл к противнику. Нужно его вернуть!
+^(?#target)(.+?) has fallen to the enemy\. It must be retaken!$	$1 в руках противника! Верните контроль над базой!
+^Body of (.+?) extracted$	Тело бойца $1 эвакуировано
+^Body of (.+?) found!$	Найдено тело бойца $1!
 ^Body of (.+)$	Тело: $1
 ^Dog Loyalty:\s*([+-]?\d+)$	Преданность собаки: $1
 ^Village Loyalty\s*([+-]\s*\d+)$	Лояльность деревни: $1
@@ -30,7 +39,7 @@
 ^Blood Loss:\s*(?:Blood Loss:\s*)?([\d.,]+)HP/Minute$	Кровопотеря: $1 ед. здоровья/мин.
 ^Bootcamp, Thailand, (\d{4})$	Учебный лагерь, Таиланд. $1 год
 ^Health:\s*(\d+)$	Здоровье: $1
-^Hearts and minds: Go to the local village of (.+?) and provide security\. Stay alert, VC units or loyal villagers might be in area\. Village is marked on map\.$	«Сердца и умы». Отправляйтесь в деревню «$1» и обеспечьте её безопасность. В районе могут быть отряды Вьетконга или его сторонники. Деревня отмечена на карте.
+^(?#target)Hearts and minds: Go to the local village of (.+?) and provide security\. Stay alert, VC units or loyal villagers might be in area\. Village is marked on map\.$	«Сердца и умы». Отправляйтесь в деревню $1 и обеспечьте безопасность жителей. Будьте начеку. Поблизости могут быть бойцы Вьетконга или их сторонники. Деревня отмечена на карте.
 ^Hué S(\d+), (\d+\.\d+\.\d+ \d+:\d+)$	Хюэ, сектор $1, $2
 ^Kansota City, Kansota, U\.S\.A\. (\d{4})$	Кансота-Сити, Кансота, США. $1 год
 ^Laos, (\d{4})$	Лаос, $1 год
@@ -44,7 +53,7 @@
 ^Swim:\s*(\d+)%$	Плавание: $1%
 ^Targets Hit:\s*(\d+)\s*/\s*(\d+)$	Поражено целей: $1 / $2
 ^Xp:\s*([\d.,]+)\s+VP:\s*([\d/]+)$	Опыт: $1  ОП: $2
-^(.+?) is under attack! Request air supprt!$	«$1» под атакой! Запрашиваю авиаподдержку!
+^(?#target)(.+?) is under attack! Request air supprt!$	$1 под ударом! Запрашиваем поддержку с воздуха!
 ^Altitude: (X{2,4})$	Высота: $1
 ^BA (\d+) Tunnels, (\d+\.\d+\.\d+ \d+:\d+)$	Тоннели базы $1, $2
 ^Buy Ticket\s+(\d+)\$$	Купить билет\n$1 $
@@ -54,12 +63,12 @@
 ^Cost: (\d+)\$$	Цена: $1 $
 ^Freq\. ?\(MHz\): (\d+(?:[.,]\d+)?)$	Частота (МГц): $1
 ^MentalHealth\s*\+(\d+)$	Психическое здоровье +$1
-^Our forces are attacking (.+)$	Наши войска атакуют «$1»
+^(?#target)Our forces are attacking (.+)$	Наши войска атакуют. Цель — $1
 ^Skills \((\d)/(\d)\):$	Навыки ($1/$2):
 ^Squad Kill (\d+)XP$	Убийство бойцом отделения. Опыт +$1
 ^Time: ([\d.]+)h$	Время: $1 ч
 ^Waypoint (\d+)$	Точка маршрута $1
-^(.+) taken by enemy!$	Противник захватил «$1»!
+^(?#target)(.+) taken by enemy!$	$1 в руках противника!
 
 ^Enemy bases neutralized:\s*(\d+)$	Баз противника захвачено: $1
 ^#:\s*(\d+)$	Активные персонажи: $1
@@ -80,7 +89,6 @@
 ^PRR9 Battery: (\d+)%$	Заряд PRR-9: $1 %
 ^PRR9: dist (\d+)m, elev (-?\d+)m$	PRR-9: до базы $1 м, высота $2 м
 ^BirdDog FAC: (\d+) enemy squads spotted nearby \(see Map\)\.$	«Бёрд-Дог»: обнаружено отделений противника: $1. Смотрите карту.
-^(.+?) is under attack! Request air supprt!$	$1 под ударом! Нужна авиаподдержка!
 ^(.+?): Affirmative!?$	$1: принято
 ^(.+?): [Oo]ut of range$	$1: цель вне дальности огня
 ^(.+?): Negative$	$1: отказано
@@ -105,7 +113,7 @@
 ^Reinforcement Points:\s*-(\d+)$	Очки подкрепления: −$1
 ^Constr\. supplies:?[ \t]*\+[ \t]*(\d+)$	Стройматериалы: +$1
 ^Porters reached base: Supplies\s*\+\s*(\d+(?:[.,]\d+)?%?)$	Носильщики прибыли на базу. Припасы: +$1
-^New base assigned:\s*(.+)$	Назначена новая база: $1
+^(?#target)New base assigned:\s*(.+)$	Новое место службы — $1
 ^Structure:\s*(\d+)$	Прочность: $1
 
 # Техника. Показания и уведомления
@@ -127,7 +135,7 @@
 ^Aircraft [Hh]it\s*\+?(\d+)XP$	Попадание по самолёту. Опыт +$1
 ^Boat [Dd]estroyed\s*\+?(\d+)XP$	Катер уничтожен. Опыт +$1
 ^Boat [Hh]it\s*\+?(\d+)XP$	Попадание по катеру. Опыт +$1
-^Boat Inspected\s*\+?(\d+)XP$	Катер досмотрен. Опыт +$1
+^Boat Inspected\s*\+?(\d+)XP$	Лодка досмотрена. Опыт +$1
 ^Vehicle [Dd]estroyed\s*\+?(\d+)XP$	Техника уничтожена. Опыт +$1
 ^Vehicle [Hh]it\s*\+?(\d+)XP$	Попадание по технике. Опыт +$1
 ^Tank Destroyed\s*\+?(\d+)XP$	Танк уничтожен. Опыт +$1
@@ -296,6 +304,8 @@
 ^VC Base found\s*\+?(\d+)\s*XP$	Найдена база ВК. Опыт +$1
 ^VP Captured\s*\+?(\d+)\s*XP$	Точка захвачена. Опыт +$1
 ^Weapon supplies seized\s*\+?(\d+)\s*XP$	Захвачено оружие. Опыт +$1
+^Strike (\d+)XP$	Авиаудар. Опыт +$1
+^Wire tap data (\d+)XP$	За записи +$1 опыта
 ^Wire tap\s*\+?(\d+)\s*XP$	Прослушка. Опыт +$1
 ^Wolf Killed\s*\+?(\d+)\s*XP$	Убит волк. Опыт +$1
 ^Wound treated\s*\+?(\d+)\s*XP$	Рана обработана. Опыт +$1
@@ -308,28 +318,27 @@
 ^All Laos VPs\s*\+?(\d+)\s*XP$	Лаос: все точки. Опыт +$1
 ^All Mekong VPs\s*\+?(\d+)\s*XP$	Дельта Меконга: все точки. Опыт +$1
 ^All Saigon VPs\s*\+?(\d+)\s*XP$	Сайгон: все точки. Опыт +$1
+^(.+?) too far away$	$1 слишком далеко
 ^(.+?) is badly wounded!$	$1 тяжело ранен!
 ^(.+?) is dead$	$1 погиб
 ^(.+?) hospitalized$	$1 в госпитале
-^(.+?) is under attack!$	$1 под атакой!
+^(?#target)(.+?) is under attack!$	$1 под ударом!
 ^(.+?) is under siege!$	$1 в осаде!
-^(.+?) has fallen to the enemy\. It must be retaken!$	Противник захватил $1! Верните контроль!
-^(.+?) (?:has been )?retaken by the Enemy!$	Противник отбил $1!
-^(.+?) taken by USA!$	США захватили $1!
-^(.+?) taken by Vietcong!$	Вьетконг захватил $1!
-^(.+?) taken by the Enemy!$	Противник захватил $1!
-^(.+?) loyal to USA$	$1 поддерживает США
-^(.+?) loyal to VC$	$1 поддерживает Вьетконг
-^(.+?) joined Strategic Hamlet Programme$	$1 участвует в программе «Стратегические деревни»
+^(?#target)(.+?) (?:has been )?retaken by the Enemy!$	$1 снова под контролем противника!
+^(?#target)(.+?) taken by USA!$	$1 под контролем США!
+^(?#target)(.+?) taken by Vietcong!$	$1 под контролем Вьетконга!
+^(?#target)(.+?) taken by the Enemy!$	$1 в руках противника!
+^(?#target)(.+?) loyal to USA$	$1 поддерживает США
+^(?#target)(.+?) loyal to VC$	$1 поддерживает Вьетконг
+^(?#target)(.+?) joined Strategic Hamlet Programme$	$1 участвует в программе «Стратегические деревни»
 ^(\d+) new recuits awaiting orders at camp\.$	В лагере ждут приказа новобранцы: $1
 ^(\d+) [Ss]oldiers reporting for duty$	Бойцов прибыло: $1
 ^Map found, (\d+) bases revealed$	Найдена карта. Обнаружено баз: $1
-^Body of (.+?) found!$	Найдено тело бойца $1!
-^You have been transferred to (.+)$	Новое место службы: $1
+^(?#target)You have been transferred to (.+)$	Новое место службы — $1
 ^Taking Victory Point (.+)$	Захват точки $1
-^The enemy has captured (.+)$	Противник захватил $1
-^NVA BTR60s attacking (.+)$	БТР-60 ВНА атакуют $1
-^Operation Completed \+(\d+)XP$	Операция завершена. Опыт +$1
+^(?#target)The enemy has captured (.+)$	$1 в руках противника
+^(?#target)NVA BTR60s attacking (.+)$	БТР-60 ВНА атакуют. Цель — $1
+^Operation Completed \+(\d+)XP$	Опыт за операцию +$1
 ^Mine: Enemy Vehicle Destroyed \+?(\d+)XP$	Техника подорвана. Опыт +$1
 ^Mine: Enemy Vehicle Hit \+?(\d+)XP$	Техника повреждена. Опыт +$1
 ^Map found \+(\d+)XP$	Найдена карта. Опыт +$1
@@ -337,6 +346,7 @@
 ^Police\s*XP\s*([+-]\d+)$	Опыт в полиции $1
 ^Criminal XP\s*([+-]\d+)$	Опыт в преступном мире $1
 ^Criminal Killed XP \+(\d+)$	Преступник убит. Опыт +$1
+^Spy: Pri\. Objs\. completed: (\d+)$	Сфотографировано основных целей — $1
 ^Spy XP \+(\d+)$	Опыт разведчика +$1
 ^Reputation\s*\+(\d+)$	Репутация +$1
 ^Rations \+(\d+)$	Пайки +$1
@@ -363,7 +373,7 @@
 ^(MAS36|MAS49|XM148) Handling\s*\+(\d*)$	Владение $1 +$2
 ^(MAS36|MAS49|XM148) Mastery\+$	Мастерство $1 +
 ^(.+?) operator (\d+)XP$	Оператор $1. Опыт +$2
-^(.+?) has fallen!$	Потеряно: $1!
+^(?#target)(.+?) has fallen!$	$1 в руках противника!
 ^(.+?) has been refueled$	Заправлено: $1
 ^(.+?) already carried$	У вас уже есть $1
 ^(.+?) picked up$	Подобрано: $1
@@ -372,3 +382,7 @@
 ^(.+?) equipped$	Экипировано: $1
 ^(.+?) lvl 10 reached$	$1: достигнут 10-й уровень
 ^(.+?) skill lvl 10 required$	Нужен навык «$1» 10-го уровня
+# Карточка деревни
+^Pop\.:\s*(\d+)$	Жителей: $1
+^Population:\s*(\d+)$	Население: $1
+^Loyalty:\s*([+-]?\d+(?:[.,]\d+)?%?)$	Лояльность: $1

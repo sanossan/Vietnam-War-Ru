@@ -252,3 +252,5 @@ StartMenu	InvertedFlightControlsDisplayText	Inverted	Вкл.
 StartMenu	InvertedInfantryControlsDisplayText	Inverted	Вкл.
 StartMenu	LessAnimalsDisplayText	No animals	Нет
 StartMenu	LessAnimalsDisplayText	Normal	Умеренно
+		Dismemberment:	Расчленение:
+StartMenu	Content0Text	Updated:\n	Обновлено:\n

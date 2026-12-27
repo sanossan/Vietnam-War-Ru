@@ -11,6 +11,7 @@
     <Reference Include="$(BepInExDir)/core/Il2CppInterop.Runtime.dll" Private="false" />
     <Reference Include="$(BepInExDir)/core/0Harmony.dll" Private="false" />
     <Reference Include="$(BepInExDir)/interop/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(BepInExDir)/interop/Assembly-CSharp.dll" Private="false" />
     <Reference Include="$(BepInExDir)/interop/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="$(BepInExDir)/interop/UnityEngine.TextRenderingModule.dll" Private="false" />
     <Reference Include="$(BepInExDir)/interop/UnityEngine.UIModule.dll" Private="false" />

@@ -145,7 +145,7 @@
 		Operations	Операции
 		Orders	Приказы
 		Reject : F11	Отклонить: F11
-		Req. CAS Mission : F10	Запросить авиаподдержку: F10
+		Req. CAS Mission : F10	Задание на авиаподдержку: F10
 		Req. new Mission : F9	Запросить задание: F9
 		Request new Mission	Запросить задание
 VietnamMain	ObjectivePrimary	TARGET	ЦЕЛЬ
@@ -285,3 +285,9 @@ VietnamMain	SubmenuF2/Button2/NameText	Radio	Радист
 	NameText	Tight	Плотно
 VietnamMain	SoldierDeathInjuryText	W.I.A.	Ранен
 	NameText	Wedge	Клин
+# Карточка деревни и переход между регионами
+	VillagePopulationText	Population	Население
+	VillageLoyaltyText	Loyalty	Лояльность
+		Pop.: Unknown	Жителей: нет данных
+		Activating Region...(Lag)	Загрузка региона… Возможны задержки
+		A Shau SF Camp	Лагерь спецназа Ашау

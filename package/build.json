@@ -1,6 +1,6 @@
 {
   "steamApp": 1837480,
-  "testedSteamBuild": 26638604,
+  "testedSteamBuild": 27441620,
   "requiredFiles": [
     "UnityPlayer.dll",
     "GameAssembly.dll",

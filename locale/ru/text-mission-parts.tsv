@@ -1,0 +1,39 @@
+﻿# Сцена	Объект	Оригинал	Перевод
+# Части заданий с переменным названием цели в MissionText
+		Infiltrade and capture	Скрытно проникните на объект и захватите его. Цель —
+		Conquer	Захватите объект
+		Orders have been received to attack the Americans at	Получен приказ атаковать американцев. Место атаки —
+		Capture the enemy stronghold near	Захватите опорный пункт противника. Ориентир —
+		Attack the Americans at	Атакуйте американцев. Место атаки —
+		Infiltrate and attack the invaders near	Скрытно подойдите к позициям захватчиков и атакуйте. Ориентир —
+		Our patrols are being increasingly attacked by American patrols. Attack the enemy at	Американские патрули всё чаще нападают на наших дозорных. Атакуйте противника. Место атаки —
+		Go and ask the farmers to contribute some rice (LMB / no weapon) in	Попросите крестьян дать риса (уберите оружие и нажмите ЛКМ). Деревня —
+		We need more rice to feed our soldiers. Ask around for contributions (LMB / no weapon) in the village of	Нашим бойцам не хватает риса. Попросите жителей поделиться запасами (уберите оружие и нажмите ЛКМ). Деревня —
+		The farmers of the village nearby will happily donate more rice to our glorious army. Ensure they do so in	Крестьяне соседней деревни охотно дадут ещё риса нашей славной армии. Проследите за этим. Деревня —
+		Locate and conquer Vietcong base in	Найдите и захватите базу Вьетконга. Район поисков —
+		Aerial reconnaissance has detected high enemy activity nearby. Locate and destroy any Vietcong bases in the area of	Воздушная разведка доложила о высокой активности противника. Найдите и уничтожьте все базы Вьетконга. Район поисков —
+		Signal Intelligence indicate the presence of an enemy base in our area of operations. Locate and neutralize it. The position is in	По данным радиоразведки, поблизости есть вражеская база. Найдите и нейтрализуйте её. Район поисков —
+		Forward Air Controllers have spotted enemy fortifications in the jungle. Destroy any VC forces in the area and capture the stronghold near	Авианаводчики заметили в джунглях укрепления. Уничтожьте отряды Вьетконга в этом районе и захватите опорный пункт. Ориентир —
+		Villagers loyal to the ARVN have reported a Vietcong hideout near their village. Take it out to prevent subversion and infiltration. The position provided is in the area of	Сторонники АРВ сообщили об укрытии Вьетконга у своей деревни. Уничтожьте его, чтобы пресечь диверсии и не дать противнику проникнуть в деревню. Ориентир —
+		Search out and capture the VC stronghold spotted in	Найдите и захватите опорный пункт Вьетконга. Ориентир —
+		Our base is being increasingly targetted by VC guerillas. Neutralize their main camp in the area. They seem to concentrate in	Партизаны Вьетконга всё чаще нападают на нашу базу. Уничтожьте их главный лагерь. Район поисков —
+		is under attack! Ensure base isn't overrun by the enemy! Base is marked on map.	под ударом! Не дайте противнику захватить базу. Она отмечена на карте.
+		is being attacked by large enemy force. Provide air cover for defenders until attack has been repelled. Base is marked on map.	под ударом крупных сил противника. Прикрывайте защитников с воздуха, пока они не отобьют атаку. База отмечена на карте.
+		Search out and destroy enemy forces near	Найдите и уничтожьте силы противника. Ориентир —
+		Patrol the area. Destroy any opposing forces. Coordinates provided are in	Пройдите с патрулём по району и уничтожьте встреченные отряды противника. Ориентир —
+		Our last patrol was ambushed and took heavy casualties. Take your squad out and patrol the same area. Destroy any opposing forces in	Предыдущий патруль попал в засаду и понёс тяжёлые потери. Прочешите со своим отделением тот же район и уничтожьте противника. Ориентир —
+		Patrol the village of	Патрулируйте деревню
+		Hearts and minds: Go to the local village of	«Сердца и умы». Отправляйтесь в деревню
+		Show our commitment to protect the village of	Укрепите доверие жителей деревни
+		and try to win over the hearts and minds of the locals. Ensure no Vietcong has infiltrated the area. See map for coordinates.	и постарайтесь завоевать доверие жителей. Убедитесь, что поблизости нет бойцов Вьетконга. Координаты указаны на карте.
+		and provide security. Stay alert, VC units or loyal villagers might be in area. Village is marked on map.	и обеспечьте безопасность жителей. Будьте начеку. Поблизости могут быть бойцы Вьетконга или их сторонники. Деревня отмечена на карте.
+		to ensure their continued loyalty. See provided coordinates.	и покажите, что мы готовы их защитить. Сверьтесь с указанными координатами.
+		Find a suitable place and build a new Fire Support Base. Call in Chinooks for supplies and howitzers. Build it near	Выберите место и постройте базу огневой поддержки. Вызовите «Чинуки» для доставки припасов и гаубиц. Ориентир —
+		Liberate the village of	Освободите деревню
+		Tunnel Rat Mission: Recon patrols have spotted tunnel entrances nearby. Locate and infiltrate the tunnel networks to eliminate the VC. Coordinates are in	«Тоннельные крысы». Разведчики заметили входы в тоннели. Найдите их, проникните внутрь и уничтожьте бойцов Вьетконга. Район поисков —
+		Tunnel Rat Mission: Vietcong tunnels have been reported nearby. Infiltrate the tunnels to neutralize the enemy in	«Тоннельные крысы». Поблизости обнаружены тоннели Вьетконга. Проникните внутрь и нейтрализуйте противника. Район поисков —
+		Use a PC-6 plane to deliver the cargo of rice to our Hmong allies in	Доставьте рис нашим союзникам-хмонгам на самолёте PC-6. Пункт назначения —
+		Use a PC-6 plane to bring the much needed bags of rice to the village of	В деревне не хватает продовольствия. Доставьте туда мешки с рисом на самолёте PC-6. Пункт назначения —
+		Take the supplies in a PC-6 plane to the village of	Доставьте припасы на самолёте PC-6 в деревню
+		Get ina PC-6 plane and fly this shipment of rice to	Садитесь в PC-6 и доставьте эту партию риса. Пункт назначения —
+	MissionText	area marked on map.	(см. карту).

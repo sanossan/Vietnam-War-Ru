@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.7.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.8.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -79,7 +79,7 @@ public sealed class Plugin : BasePlugin
             return;
         var name = label.name;
         var context = TextContext(label, name, source);
-        var replacement = Locale.Translate(scene, context, source);
+        var replacement = TranslateLabel(scene, context, source);
         if (replacement is not null)
         {
             ApplyFont(label, context, source, replacement);
@@ -100,7 +100,7 @@ public sealed class Plugin : BasePlugin
         var scene = SceneName;
         var name = __instance.name;
         var context = TextContext(__instance, name, __0);
-        var translation = Locale.Translate(scene, context, __0);
+        var translation = TranslateLabel(scene, context, __0);
         if (translation is not null)
         {
             ApplyFont(__instance, context, __0, translation);
@@ -109,6 +109,20 @@ public sealed class Plugin : BasePlugin
         }
         else
             ObserveText(scene, name, __0);
+    }
+
+    private static string? TranslateLabel(string scene, string context, string source)
+    {
+        // RetakeFallenBaseMission appends the TextMesh object instead of its
+        // text. Resolve the real base before caching two otherwise equal orders.
+        const string mesh = "BaseName (UnityEngine.TextMesh)";
+        if (context == "MissionText" && source.Contains(mesh, StringComparison.Ordinal))
+        {
+            var name = MissionSetupManager.Instance?.baseToRetake?.RefStrongholdControl?.StrongholdName;
+            if (!string.IsNullOrWhiteSpace(name))
+                source = source.Replace(mesh, name);
+        }
+        return Locale.Translate(scene, context, source);
     }
 
     private static string TextContext(Text label, string name, string source)
