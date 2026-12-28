@@ -1,4 +1,4 @@
-"""Typeset standalone grayscale newspaper pages for the localization plugin."""
+"""Typeset newspaper pages and magazine overlays for the localization plugin."""
 import argparse
 import csv
 import gzip
@@ -85,6 +85,38 @@ def typeset(issue):
     return paper
 
 
+def magazine(issue):
+    slot = int(issue["slot"])
+    page = Image.new("RGBA", (512, 512))
+    draw = ImageDraw.Draw(page)
+
+    def label(text, box, color, size, face="arialbd"):
+        x, y, w, h = box
+        while size >= 12:
+            f = font(size, face)
+            l, t, r, b = draw.textbbox((0, 0), text, font=f)
+            if r - l <= w and b - t <= h:
+                draw.text((x + (w-r+l)//2-l, y + (h-b+t)//2-t), text, font=f, fill=color)
+                return
+            size -= 1
+        raise ValueError((slot, text))
+
+    draw.rectangle((212, 0, 511, 85), "#" + issue["background"])
+    extra = issue["extra"]
+    label(issue["title"], (216, 6, 290, 28), "#" + issue["ink"], 25, "arialbi")
+    label(issue["subtitle"], (216, 35, 290, 23 if extra else 40), "#" + issue["accent"], 21, "arialbi")
+    if extra:
+        label(extra, (214, 59, 296, 23), "#" + issue["accent"], 16)
+    x = 162 if slot == 43 else 316
+    draw.rectangle((x, 427, x+187, 470), "black")
+    for n in (1, 2):
+        label(issue[f"box{n}"], (x+3, 410+n*20, 182, 18), "white", 17)
+    date = datetime.strptime(issue["date"], "%y%m%d")
+    draw.rectangle((344, 479, 511, 511), "black")
+    label(f"{date.day} {MONTHS[date.month-1]} {date.year}", (347, 480, 161, 30), "white", 17)
+    return page
+
+
 def build(out):
     with (ROOT / "locale/ru/newspapers/issues.tsv").open(encoding="utf-8") as f:
         issues = list(csv.DictReader(f, delimiter="\t"))
@@ -95,6 +127,16 @@ def build(out):
         page = typeset(issue).convert("L").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
         path = out / f'{int(issue["slot"]):02}.gray.gz'
         path.write_bytes(gzip.compress(page.tobytes(), mtime=0))
+
+
+    with (ROOT / "locale/ru/newspapers/magazines.tsv").open(encoding="utf-8") as f:
+        covers = list(csv.DictReader(f, delimiter="\t"))
+    if [int(row["slot"]) for row in covers] != sorted(set(range(64)) - set(SLOTS)):
+        raise ValueError("Неверный список журналов")
+    for issue in covers:
+        layer = magazine(issue).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        path = out / f'{int(issue["slot"]):02}.rgba.gz'
+        path.write_bytes(gzip.compress(layer.tobytes(), mtime=0))
 
 
 if __name__ == "__main__":

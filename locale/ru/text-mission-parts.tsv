@@ -1,15 +1,18 @@
 ﻿# Сцена	Объект	Оригинал	Перевод
 # Части заданий с переменным названием цели в MissionText
 		Infiltrade and capture	Скрытно проникните на объект и захватите его. Цель —
-		Conquer	Захватите объект
+		Conquer	Цель захвата —
 		Orders have been received to attack the Americans at	Получен приказ атаковать американцев. Место атаки —
 		Capture the enemy stronghold near	Захватите опорный пункт противника. Ориентир —
 		Attack the Americans at	Атакуйте американцев. Место атаки —
 		Infiltrate and attack the invaders near	Скрытно подойдите к позициям захватчиков и атакуйте. Ориентир —
 		Our patrols are being increasingly attacked by American patrols. Attack the enemy at	Американские патрули всё чаще нападают на наших дозорных. Атакуйте противника. Место атаки —
-		Go and ask the farmers to contribute some rice (LMB / no weapon) in	Попросите крестьян дать риса (уберите оружие и нажмите ЛКМ). Деревня —
-		We need more rice to feed our soldiers. Ask around for contributions (LMB / no weapon) in the village of	Нашим бойцам не хватает риса. Попросите жителей поделиться запасами (уберите оружие и нажмите ЛКМ). Деревня —
+		Go and ask the farmers to contribute some rice (LMB / no weapon) in	Попросите крестьян поделиться рисом. Уберите оружие и нажмите ЛКМ. Деревня —
+		We need more rice to feed our soldiers. Ask around for contributions (LMB / no weapon) in the village of	Нашим бойцам не хватает риса. Попросите жителей поделиться запасами. Уберите оружие и нажмите ЛКМ. Деревня —
 		The farmers of the village nearby will happily donate more rice to our glorious army. Ensure they do so in	Крестьяне соседней деревни охотно дадут ещё риса нашей славной армии. Проследите за этим. Деревня —
+		Our recon patrol have spottet an enemy squad nearby. Seek them out and destroy them. Unit is marked on map. near	Разведчики заметили поблизости вражеское отделение. Найдите и уничтожьте его. Цель отмечена на карте. Ориентир —
+		Loyal villagers have reported an enemy squad in our area. Neutralize it before they extract. Unit is marked on map. near	Наши сторонники в деревне сообщили о вражеском отделении. Нейтрализуйте его до эвакуации. Цель отмечена на карте. Ориентир —
+		An American squad has beem sighted. Track it down and engage it. Unit is marked on map. near	Замечено американское отделение. Выследите его и вступите в бой. Цель отмечена на карте. Ориентир —
 		Locate and conquer Vietcong base in	Найдите и захватите базу Вьетконга. Район поисков —
 		Aerial reconnaissance has detected high enemy activity nearby. Locate and destroy any Vietcong bases in the area of	Воздушная разведка доложила о высокой активности противника. Найдите и уничтожьте все базы Вьетконга. Район поисков —
 		Signal Intelligence indicate the presence of an enemy base in our area of operations. Locate and neutralize it. The position is in	По данным радиоразведки, поблизости есть вражеская база. Найдите и нейтрализуйте её. Район поисков —
