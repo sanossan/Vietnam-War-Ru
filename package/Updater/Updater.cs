@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-using System.Drawing;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -9,9 +9,6 @@ using System.Web.Script.Serialization;
 
 internal static class Updater
 {
-    [System.Runtime.InteropServices.DllImport("user32.dll")]
-    static extern bool EnableWindow(IntPtr window, bool enabled);
-
     static readonly string Folder = AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Package = Path.Combine(Folder, Release.Setup);
     static readonly string LogPath = Path.Combine(Environment.GetFolderPath(
@@ -52,28 +49,27 @@ internal static class Updater
                 if (!File.Exists(ledger) || ReadVersion(ledger) != ReleaseVersion.Current) return 2;
                 var release = Release.Latest();
                 if (release == null || !release.Newer(ReleaseVersion.Current)) return 0;
-                Console.WriteLine("offer");
-                if (Console.ReadLine() != "show" || game.HasExited) return 0;
-                interactive = true;
-                Application.EnableVisualStyles();
-                using (var prompt = new Prompt(release, Package, game))
-                {
-                    game.Refresh();
-                    var window = game.MainWindowHandle;
-                    if (window == IntPtr.Zero) return 2;
-                    EnableWindow(window, false);
-                    try {
-                        if (prompt.ShowDialog() != DialogResult.OK) return 0;
-                    } finally {
-                        if (!game.HasExited) EnableWindow(window, true);
-                    }
-                }
+                // Keep the pipe ASCII even on systems with a legacy console code page.
+                Console.WriteLine("offer " + release.tag.Substring(1) + " " + release.size + " " +
+                    Convert.ToBase64String(Encoding.UTF8.GetBytes(release.notes)));
+                if (Console.ReadLine() != "download" || game.HasExited) return 0;
                 downloaded = true;
+                var command = Task.Run(() => Console.ReadLine());
+                int last = -1;
+                release.Download(Package, delegate(long bytes) {
+                    if (command.IsCompleted || game.HasExited) throw new OperationCanceledException();
+                    int percent = (int)(bytes * 100 / release.size);
+                    if (percent == last) return;
+                    last = percent;
+                    Console.WriteLine("progress " + percent);
+                });
                 using (var file = File.Open(Package, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {
                     release.Verify(file);
+                    if (command.IsCompleted) return 0;
                     Console.WriteLine("ready");
-                    if (Console.ReadLine() != "quit") return 0;
+                    if (command.Result != "quit") return 0;
+                    interactive = true;
                     if (!game.WaitForExit(60000)) throw new IOException("Игра не закрылась. Установка отменена.");
                     closedRoot = root;
                     Install(root, release, ledger, file);
@@ -84,6 +80,7 @@ internal static class Updater
             }
             return 0;
         }
+        catch (OperationCanceledException) { return 0; }
         catch (Exception ex)
         {
             Log(ex.ToString());
@@ -185,70 +182,5 @@ internal static class Updater
         } catch (Exception ex) {
             throw new IOException("Не удалось подтвердить запуск игры. Проверьте библиотеку Steam.", ex);
         }
-    }
-}
-
-internal sealed class Prompt : Form
-{
-    readonly Button accept = new Button { Text = "Обновить и перезапустить", AutoSize = true };
-    readonly Button cancel = new Button { Text = "Позже", AutoSize = true };
-    readonly ProgressBar bar = new ProgressBar { Dock = DockStyle.Bottom };
-    volatile bool cancelled;
-    bool running;
-
-    internal Prompt(Release release, string path, Process game)
-    {
-        Text = "Русификатор Vietnam War — " + ReleaseVersion.Current + " → " + release.tag.Substring(1);
-        StartPosition = FormStartPosition.CenterScreen;
-        Font = new Font("Segoe UI", 10);
-        ClientSize = new Size(540, 310);
-        MinimumSize = new Size(500, 300);
-        Padding = new Padding(14);
-        var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, AutoSize = true, FlowDirection = FlowDirection.RightToLeft };
-        buttons.Controls.AddRange(new Control[] { cancel, accept });
-        Controls.Add(new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical,
-            Dock = DockStyle.Fill, Text = release.notes.Replace("\r", "").Replace("\n", "\r\n") });
-        Controls.Add(new Label { Dock = DockStyle.Top, Height = 50, Text = String.Format(
-            "Доступно обновление ({0:F1} МБ). После загрузки игра закроется и запустится снова через Steam.", release.size / 1048576.0) });
-        Controls.Add(bar);
-        Controls.Add(buttons);
-        CancelButton = cancel;
-        cancel.Click += delegate { Close(); };
-        FormClosing += delegate(object sender, FormClosingEventArgs e) {
-            if (running) { cancelled = true; e.Cancel = true; cancel.Enabled = false; }
-        };
-        var timer = new System.Windows.Forms.Timer { Interval = 500 };
-        timer.Tick += delegate { if (game.HasExited) Close(); };
-        timer.Start();
-        FormClosed += delegate { timer.Dispose(); };
-        accept.Click += async delegate {
-            running = true;
-            accept.Enabled = false;
-            cancel.Text = "Отмена";
-            try {
-                await Task.Run(delegate {
-                    int last = -1;
-                    release.Download(path, delegate(long bytes) {
-                        if (cancelled) throw new OperationCanceledException();
-                        int percent = (int)(bytes * 100 / release.size);
-                        if (percent != last) {
-                            last = percent;
-                            BeginInvoke(new Action(delegate { bar.Value = percent; }));
-                        }
-                    });
-                    using (var file = File.OpenRead(path)) release.Verify(file);
-                });
-                running = false;
-                if (!cancelled) { DialogResult = DialogResult.OK; return; }
-            } catch (Exception error) {
-                if (!cancelled) {
-                    Updater.Log(error.ToString());
-                    MessageBox.Show(this, error.Message, "Загрузка отменена");
-                }
-            }
-            running = false;
-            try { File.Delete(path); } catch (IOException) {}
-            Close();
-        };
     }
 }
