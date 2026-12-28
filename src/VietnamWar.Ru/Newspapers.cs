@@ -32,7 +32,7 @@ internal static class Newspapers
     // Keep the game's choice of issue and all unrelated per-renderer properties.
     private static void Show(NewspaperAtlas __instance, int __0, int __1)
     {
-        if ((uint)__1 >= Pages.Length) return;
+        if (!Plugin.Russian || (uint)__1 >= Pages.Length) return;
         try
         {
             if (NewspaperAtlas.GridSize != 8 || __instance.atlasMaterial?.name != "ColorAtlasNewspaper4k"

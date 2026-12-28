@@ -28,11 +28,23 @@ public sealed class Plugin : BasePlugin
     internal static Font? Cyrillic;
     private static readonly Dictionary<int, byte[]> FontGlyphs = new();
 
+    private static ConfigEntry<bool> russian = null!;
+    internal static bool Russian => russian.Value;
+
+    internal static void SelectLanguage(bool useRussian)
+    {
+        if (Russian == useRussian || SceneName != "StartMenu") return;
+        russian.Value = useRussian;
+        // Recreate serialized labels, fonts and layout from the original scene.
+        UnityEngine.SceneManagement.SceneManager.LoadScene("StartMenu");
+    }
+
     public override void Load()
     {
         string directory = Path.Combine(Paths.PluginPath, "VietnamWar.Ru", "ru");
         Locale = new Catalog(directory);
         Logger = Log;
+        russian = Config.Bind("Language", "Russian", true, "Русский язык. Отключите для английского.");
         Survey = Config.Bind("Diagnostics", "Survey", false, "Записывать неизвестные экранные строки.");
         Cyrillic = Resources.GetBuiltinResource<Font>("Arial.ttf");
         var harmony = new Harmony("vietnamwar.ru");
@@ -74,7 +86,7 @@ public sealed class Plugin : BasePlugin
 
     internal static void CheckText(Text? label, string scene)
     {
-        if (!label || !label!.isActiveAndEnabled)
+        if (!Russian || !label || !label!.isActiveAndEnabled)
             return;
         var source = label.text;
         if (string.IsNullOrWhiteSpace(source))
@@ -97,7 +109,7 @@ public sealed class Plugin : BasePlugin
 
     private static void TranslateText(Text __instance, ref string __0)
     {
-        if (!__instance || string.IsNullOrEmpty(__0))
+        if (!Russian || !__instance || string.IsNullOrEmpty(__0))
             return;
         var scene = SceneName;
         var name = __instance.name;
@@ -163,7 +175,7 @@ public sealed class Plugin : BasePlugin
 
     private static void TranslateMesh(TextMesh __instance, ref string __0)
     {
-        if (!__instance || string.IsNullOrEmpty(__0))
+        if (!Russian || !__instance || string.IsNullOrEmpty(__0))
             return;
         var translation = Locale.Translate(SceneName, __instance.name, __0);
         if (translation is not null)
@@ -415,6 +427,12 @@ public sealed class LocalizationBehaviour : MonoBehaviour
     public void Update()
     {
         UpdateClient.Tick();
+        if (!Plugin.Russian)
+        {
+            pending = null;
+            scanUi = true;
+            return;
+        }
         if (pending is null)
         {
             float now = Time.realtimeSinceStartup;

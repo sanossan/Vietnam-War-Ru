@@ -16,6 +16,7 @@ internal static class UpdateMenu
     internal static void Show(bool visible, string? version, string notes, bool downloading,
         int percent, bool failed, bool cancelling)
     {
+        LanguageMenu.Show(visible);
         if (disabled) return;
         if (!visible)
         {
@@ -77,7 +78,7 @@ internal static class UpdateMenu
         panelRoot = Rect(canvas.transform, "RuUpdate", 0, 0, 390, 320);
         var parent = panelRoot;
         var current = Label(parent, "RuCurrent", 7, 7, 355, 22, 16, Color.black);
-        current.text = "Версия русификатора " + ReleaseVersion.Current;
+        current.text = (Plugin.Russian ? "Версия русификатора " : "Russian language pack ") + ReleaseVersion.Current;
         status = Label(parent, "RuAvailable", 7, 27, 375, 22, 16, Red);
         toggle = ButtonLabel(parent, "RuChanges", 6, 185, ToggleNotes);
         toggle.text = "СПИСОК ИЗМЕНЕНИЙ";
@@ -109,7 +110,7 @@ internal static class UpdateMenu
         toggle.text = open ? "СКРЫТЬ СПИСОК" : "СПИСОК ИЗМЕНЕНИЙ";
     }
 
-    private static RectTransform Rect(Transform parent, string name, float x, float y, float w, float h)
+    internal static RectTransform Rect(Transform parent, string name, float x, float y, float w, float h)
     {
         var rect = new GameObject(name).AddComponent<RectTransform>();
         rect.SetParent(parent, false);
