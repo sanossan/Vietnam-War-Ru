@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.8.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.9.0")]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -36,6 +36,8 @@ public sealed class Plugin : BasePlugin
         Survey = Config.Bind("Diagnostics", "Survey", false, "Записывать неизвестные экранные строки.");
         Cyrillic = Resources.GetBuiltinResource<Font>("Arial.ttf");
         var harmony = new Harmony("vietnamwar.ru");
+        if (Directory.Exists(Path.Combine(directory, "newspapers")))
+            Newspapers.Install(harmony, directory);
         Patch(harmony, AccessTools.PropertySetter(typeof(Text), nameof(Text.text)), nameof(TranslateText));
         Patch(harmony, AccessTools.PropertySetter(typeof(TextMesh), nameof(TextMesh.text)), nameof(TranslateMesh));
         LocalizationBehaviour.ScanUiPeriodically = !Patch(harmony,

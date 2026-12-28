@@ -1,8 +1,7 @@
-"""Typeset the Update 63 newspaper pages and build a separate Unity resource."""
+"""Typeset standalone grayscale newspaper pages for the localization plugin."""
 import argparse
 import csv
-import hashlib
-import io
+import gzip
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
@@ -10,8 +9,6 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = "1ef6651c01509322f6ca231b88219bbb738e2c210a7749eef5d049c7dc29b5f6"
-OFFSET = 0x6D2D8F8
 SLOTS = [*range(24), *range(25, 32), *range(44, 64)]
 MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 DAYS = "понедельник вторник среда четверг пятница суббота воскресенье".split()
@@ -88,41 +85,19 @@ def typeset(issue):
     return paper
 
 
-def build(game, out):
-    asset = game / "Vietnam War_Data/sharedassets298.assets.resS"
-    data = bytearray(asset.read_bytes())
-    if hashlib.sha256(data).hexdigest() != SOURCE:
-        raise ValueError("Нужен оригинальный ресурс Update 63 (27441620)")
+def build(out):
     with (ROOT / "locale/ru/newspapers/issues.tsv").open(encoding="utf-8") as f:
         issues = list(csv.DictReader(f, delimiter="\t"))
     if [int(row["slot"]) for row in issues] != SLOTS:
         raise ValueError("Неверный список полос")
     out.mkdir(parents=True, exist_ok=True)
     for issue in issues:
-        n = int(issue["slot"])
-        page = typeset(issue).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-        stream = io.BytesIO()
-        page.save(stream, "DDS", pixel_format="DXT1")
-        blocks = stream.getvalue()[128:]
-        if len(blocks) != 128 * 1024:
-            raise ValueError("Ожидался BC1")
-        # Unity stores the bottom row first. Each BC1 block covers 4 × 4 pixels.
-        start = OFFSET + (7 - n // 8) * 128 * 8192 + n % 8 * 1024
-        for r in range(128):
-            p = start + r * 8192
-            data[p:p+1024] = blocks[r*1024:(r+1)*1024]
-    atlas = Image.frombytes("RGBA", (4096, 4096), bytes(data[OFFSET:OFFSET+8388608]),
-                            "bcn", 1).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-    for n in SLOTS:
-        x, y = n % 8 * 512, n // 8 * 512
-        atlas.crop((x, y, x+512, y+512)).save(out / f"{n:02}.png")
-    with (out / asset.name).open("xb") as f:
-        f.write(data)
+        page = typeset(issue).convert("L").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        path = out / f'{int(issue["slot"]):02}.gray.gz'
+        path.write_bytes(gzip.compress(page.tobytes(), mtime=0))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("game", type=Path)
     parser.add_argument("out", type=Path)
-    args = parser.parse_args()
-    build(args.game, args.out)
+    build(parser.parse_args().out)

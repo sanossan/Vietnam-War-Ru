@@ -3,7 +3,8 @@
 param(
     [string]$LoaderZip = (Join-Path $PSScriptRoot '../.work/bepinex.zip'),
     [string]$Plugin = (Join-Path $PSScriptRoot '../.work/VietnamWar.Ru.dll'),
-    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.8.0.zip')
+    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.9.0.zip'),
+    [string]$Python = 'python'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -29,6 +30,8 @@ $config = [regex]::Replace($config, $disableSwitch, 'ignore_disable_switch = tru
 New-Item -ItemType Directory -Force -Path $pluginDirectory | Out-Null
 Copy-Item -LiteralPath $Plugin -Destination (Join-Path $pluginDirectory 'VietnamWar.Ru.dll')
 Copy-Item -Recurse -LiteralPath (Join-Path $repo 'locale/ru') -Destination $pluginDirectory
+& $Python (Join-Path $PSScriptRoot 'Newspapers.py') (Join-Path $pluginDirectory 'ru/newspapers')
+if ($LASTEXITCODE) { throw 'Не удалось сверстать газетные полосы.' }
 $configDirectory = Join-Path $payload 'BepInEx/config'
 New-Item -ItemType Directory -Force -Path $configDirectory | Out-Null
 @('[IL2CPP]', 'UnityBaseLibrariesSource =', '', '[Logging.Console]', 'Enabled = false') |
