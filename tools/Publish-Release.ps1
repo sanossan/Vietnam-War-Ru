@@ -9,6 +9,9 @@ param(
     [ValidateRange(1, [long]::MaxValue)]
     [long]$ReleaseId,
 
+    [Parameter(Mandatory)]
+    [string]$PublicKey,
+
     [switch]$Prerelease
 )
 
@@ -45,9 +48,12 @@ if ($release.tag_name -cne $Tag -or $release.prerelease -ne $Prerelease.IsPresen
 }
 
 $expectedNames = @('VietnamWar-ru-Setup.exe', "VietnamWar-ru-$Tag-Manual.zip")
+. "$PSScriptRoot/ReleaseVersion.ps1"
+if ($Tag -cne "v$releaseVersion") { throw 'Версия исходников не совпадает с тегом.' }
+$expectedNames += 'update.json', 'update.sig'
 $assets = @($release.assets)
 if ($assets.Count -ne $expectedNames.Count) {
-    throw 'В релизе должны быть два вложения: установщик и ZIP для ручной установки.'
+    throw 'Ожидаются установщик, ручной ZIP, update.json и update.sig.'
 }
 foreach ($name in $expectedNames) {
     $local = Get-Item -LiteralPath (Join-Path $repo "dist/$name")
@@ -57,6 +63,34 @@ foreach ($name in $expectedNames) {
         $matchingAssets[0].size -ne $local.Length -or $matchingAssets[0].digest -ne $digest) {
         throw "Вложение GitHub $name не совпадает с проверенным файлом."
     }
+}
+
+# Verify the actual release assets against an independently supplied public key.
+$checkDir = Join-Path $repo ('.work/release-check-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $checkDir | Out-Null
+foreach ($name in @('update.json','update.sig','VietnamWar-ru-Setup.exe')) {
+    $id = [long]($assets | Where-Object name -CEQ $name).id
+    $downloadHeaders = $headers.Clone()
+    $downloadHeaders.Accept = 'application/octet-stream'
+    Invoke-WebRequest -Uri "https://api.github.com/repos/$repository/releases/assets/$id" -Headers $downloadHeaders -OutFile (Join-Path $checkDir $name)
+    if ((Get-FileHash (Join-Path $checkDir $name)).Hash -ne (Get-FileHash (Join-Path $repo "dist/$name")).Hash) {
+        throw "Полученный файл $name отличается от локального."
+    }
+}
+$rsa = [Security.Cryptography.RSA]::Create()
+try {
+    $rsa.FromXmlString([IO.File]::ReadAllText((Resolve-Path $PublicKey).Path))
+    $data = [IO.File]::ReadAllBytes((Join-Path $checkDir 'update.json'))
+    $sig = [IO.File]::ReadAllBytes((Join-Path $checkDir 'update.sig'))
+    if (!$rsa.VerifyData($data, $sig, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)) {
+        throw 'Подпись не соответствует доверенному ключу.'
+    }
+} finally { $rsa.Dispose() }
+$meta = [Text.Encoding]::UTF8.GetString($data) | ConvertFrom-Json
+$exe = Get-Item (Join-Path $checkDir 'VietnamWar-ru-Setup.exe')
+if ($meta.tag -cne $Tag -or $meta.name -cne $exe.Name -or $meta.size -ne $exe.Length -or
+    $meta.sha256 -ne (Get-FileHash $exe.FullName).Hash -or $meta.schema -ne 1 -or $meta.minimumClient -ne 1) {
+    throw 'Описание обновления не соответствует выпуску.'
 }
 
 $mainRefspec = "${commit}:refs/heads/main"

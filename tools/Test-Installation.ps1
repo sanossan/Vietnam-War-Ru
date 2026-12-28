@@ -1,13 +1,15 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$Archive = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.9.0.zip'),
+    [string]$Archive,
     [string[]]$PreviousArchive = @(),
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\VietnamWar',
     [string]$ManualArchive
 )
 
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot/ReleaseVersion.ps1"
+if (!$Archive) { $Archive = "$PSScriptRoot/../dist/VietnamWar-ru-v$releaseVersion.zip" }
 $repo = Split-Path -Parent $PSScriptRoot
 $fixture = Join-Path $repo ('.work/installer-' + [guid]::NewGuid().ToString('N'))
 $steamApps = Join-Path $fixture 'steamapps'
@@ -114,6 +116,8 @@ if ($doorstopConfig -notmatch '(?m)^ignore_disable_switch = true(?=\r?$)') {
 }
 $markerBytes = [IO.File]::ReadAllBytes($marker)
 $ledger = Get-Content -LiteralPath $ledgerPath -Raw | ConvertFrom-Json
+if ($ledger.version -ne $releaseVersion) { throw 'Неверная версия в манифесте установки.' }
+if ($ledger.files.path -notcontains 'BepInEx/plugins/VietnamWar.Ru/Update.exe') { throw 'В установке нет программы обновления.' }
 if ($ManualArchive -and $manualHashes.Count -ne $ledger.files.Count) {
     throw 'Состав ручной установки отличается от автоматической.'
 }

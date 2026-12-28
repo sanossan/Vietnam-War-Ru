@@ -3,6 +3,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
     <BepInExDir Condition="'$(BepInExDir)' == ''">$(MSBuildProjectDirectory)/../../.work/lab/BepInEx</BepInExDir>
   </PropertyGroup>
   <ItemGroup>

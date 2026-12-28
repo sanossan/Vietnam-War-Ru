@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 namespace VietnamWar.Ru;
 
-[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", "0.9.0")]
+[BepInPlugin("vietnamwar.ru", "Vietnam War — русский язык", ReleaseVersion.Current)]
 public sealed class Plugin : BasePlugin
 {
     private const string ChargeButton = "SoldiersChargeForwardButtonF4";
@@ -414,6 +414,7 @@ public sealed class LocalizationBehaviour : MonoBehaviour
 
     public void Update()
     {
+        UpdateClient.Tick();
         if (pending is null)
         {
             float now = Time.realtimeSinceStartup;

@@ -3,11 +3,17 @@
 param(
     [string]$LoaderZip = (Join-Path $PSScriptRoot '../.work/bepinex.zip'),
     [string]$Plugin = (Join-Path $PSScriptRoot '../.work/VietnamWar.Ru.dll'),
-    [string]$Destination = (Join-Path $PSScriptRoot '../dist/VietnamWar-ru-v0.9.0.zip'),
+    [string]$Destination,
+    [Security.Cryptography.RSA]$SigningKey,
+    [string]$Notes = '',
     [string]$Python = 'python'
 )
 
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot/ReleaseVersion.ps1"
+if (!$Destination) { $Destination = "$PSScriptRoot/../dist/VietnamWar-ru-v$releaseVersion.zip" }
+if ([Reflection.AssemblyName]::GetAssemblyName([IO.Path]::GetFullPath($Plugin)).Version.ToString(3) -ne $releaseVersion) { throw 'Версия DLL не совпадает с исходниками.' }
+if ([IO.Path]::GetFileName($Destination) -match '^VietnamWar-ru-v(.+)\.zip$' -and $Matches[1] -ne $releaseVersion) { throw 'Неверная версия архива.' }
 $repo = Split-Path -Parent $PSScriptRoot
 if ((Get-FileHash -LiteralPath $LoaderZip -Algorithm SHA256).Hash -ne
     '616EC7EB06CF11B2A0000E8FCEF04D1B12BB58E84A2E0BDAC9523234FC193CEB') {
@@ -37,6 +43,7 @@ New-Item -ItemType Directory -Force -Path $configDirectory | Out-Null
 @('[IL2CPP]', 'UnityBaseLibrariesSource =', '', '[Logging.Console]', 'Enabled = false') |
     Set-Content -LiteralPath (Join-Path $configDirectory 'BepInEx.cfg') -Encoding utf8NoBOM
 
+. "$PSScriptRoot/Build-Updater.ps1"
 $manifest = Get-ChildItem -LiteralPath $payload -File -Force -Recurse | Sort-Object FullName | ForEach-Object {
     [ordered]@{
         path = [IO.Path]::GetRelativePath($payload, $_.FullName).Replace('\', '/')
@@ -58,7 +65,7 @@ $build = Join-Path $repo 'package/build.json'
 $source = @(Get-ChildItem -LiteralPath (Join-Path $repo 'package') -Filter '*.cs' -File | Select-Object -ExpandProperty FullName)
 & $compiler /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 "/out:$setup" `
     /r:System.IO.Compression.dll /r:System.Web.Extensions.dll "/resource:$build,build.json" `
-    "/resource:$manifestPath,payload.json" "/resource:$payloadZip,payload.zip" $source
+    "/resource:$manifestPath,payload.json" "/resource:$payloadZip,payload.zip" $source $versionSource
 if ($LASTEXITCODE) { throw "Не удалось собрать установщик. Код компилятора $LASTEXITCODE." }
 
 Copy-Item -LiteralPath (Join-Path $repo 'README.md') -Destination $release
@@ -73,3 +80,15 @@ Copy-Item -LiteralPath $setup -Destination $setupTarget -Force
 Copy-Item -LiteralPath $payloadZip -Destination $manualTarget -Force
 Move-Item -LiteralPath $archive -Destination $target -Force
 Get-Item -LiteralPath $setupTarget, $target, $manualTarget
+if ($SigningKey) {
+    $metadata = [ordered]@{
+        schema = 1; minimumClient = 1; tag = "v$releaseVersion"; name = $setupName
+        size = (Get-Item $setupTarget).Length; sha256 = (Get-FileHash $setupTarget).Hash; notes = $Notes
+    }
+    $bytes = [Text.Encoding]::UTF8.GetBytes(($metadata | ConvertTo-Json -Compress))
+    $signature = $SigningKey.SignData($bytes, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+    [IO.File]::WriteAllBytes((Join-Path $targetDirectory 'update.json'), $bytes)
+    [IO.File]::WriteAllBytes((Join-Path $targetDirectory 'update.sig'), $signature)
+    & $updater --verify $targetDirectory 0.0.0
+    if ($LASTEXITCODE) { throw 'Ошибка проверки подписи пакета.' }
+}

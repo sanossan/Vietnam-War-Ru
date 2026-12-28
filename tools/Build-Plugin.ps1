@@ -8,6 +8,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot '../src/VietnamWar.Ru'
+. "$PSScriptRoot/ReleaseVersion.ps1"
 $sdk = Split-Path -Parent (Get-Command dotnet).Source
 $sdkVersion = (& dotnet --version).Trim()
 $compiler = Join-Path $sdk "sdk/$sdkVersion/Roslyn/bincore/csc.dll"
@@ -41,4 +42,7 @@ if ($LabProbe) {
 }
 & dotnet $compiler /nologo /target:library /nullable:enable /optimize+ /deterministic+ "/out:$outputPath" $references $globalUsings $files
 if ($LASTEXITCODE) { throw "Компилятор завершился с кодом $LASTEXITCODE." }
+if ([Reflection.AssemblyName]::GetAssemblyName($outputPath).Version.ToString(3) -ne $releaseVersion) {
+    throw 'Версия собранного плагина не совпадает с версией выпуска.'
+}
 Get-Item -LiteralPath $outputPath

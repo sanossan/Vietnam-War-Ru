@@ -38,6 +38,7 @@ internal static class Installation
     private class Ledger
     {
         public int format { get; set; }
+        public string version { get; set; }
         public string product { get; set; }
         public FileRecord[] files { get; set; }
     }
@@ -259,7 +260,7 @@ internal static class Installation
 
     private static void ApplyChanges(string game, string ledgerPath, bool updating, List<InstallFile> files, List<FileChange> changes)
     {
-        var ledger = new Ledger { format = 1, product = Product, files = files.Select(file => file.Record).ToArray() };
+        var ledger = new Ledger { format = 1, version = ReleaseVersion.Current, product = Product, files = files.Select(file => file.Record).ToArray() };
         string stage = SafePath(game, Product + ".setup-" + Guid.NewGuid().ToString("N"));
         string stagedLedger = Path.Combine(stage, LedgerName);
         Directory.CreateDirectory(stage);
@@ -282,6 +283,8 @@ internal static class Installation
                     throw new IOException("Контрольная сумма после записи не совпала для файла " + file.Record.path + ".");
             }
 
+            // Staging a large update can take long enough for the game to reopen.
+            ValidateGame(game);
             for (int i = 0; i < changes.Count; i++)
             {
                 var change = changes[i];
