@@ -50,10 +50,10 @@ if ($release.tag_name -cne $Tag -or $release.prerelease -ne $Prerelease.IsPresen
 $expectedNames = @('VietnamWar-ru-Setup.exe', "VietnamWar-ru-$Tag-Manual.zip")
 . "$PSScriptRoot/ReleaseVersion.ps1"
 if ($Tag -cne "v$releaseVersion") { throw 'Версия исходников не совпадает с тегом.' }
-$expectedNames += 'update.json', 'update.sig'
+
 $assets = @($release.assets)
 if ($assets.Count -ne $expectedNames.Count) {
-    throw 'Ожидаются установщик, ручной ZIP, update.json и update.sig.'
+    throw 'Ожидаются только установщик и ручной ZIP.'
 }
 foreach ($name in $expectedNames) {
     $local = Get-Item -LiteralPath (Join-Path $repo "dist/$name")
@@ -68,7 +68,10 @@ foreach ($name in $expectedNames) {
 # Verify the actual release assets against an independently supplied public key.
 $checkDir = Join-Path $repo ('.work/release-check-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $checkDir | Out-Null
-foreach ($name in @('update.json','update.sig','VietnamWar-ru-Setup.exe')) {
+foreach ($name in 'update.json','update.sig') {
+    Copy-Item -LiteralPath (Join-Path $repo "dist/$name") -Destination $checkDir
+}
+foreach ($name in $expectedNames) {
     $id = [long]($assets | Where-Object name -CEQ $name).id
     $downloadHeaders = $headers.Clone()
     $downloadHeaders.Accept = 'application/octet-stream'
@@ -94,8 +97,21 @@ if ($meta.tag -cne $Tag -or $meta.name -cne $exe.Name -or $meta.size -ne $exe.Le
 }
 
 $mainRefspec = "${commit}:refs/heads/main"
-git -C $repo push --dry-run --no-follow-tags origin $mainRefspec
-if ($LASTEXITCODE -ne 0) { throw 'Проверка отправки в main завершилась ошибкой.' }
+$refs = @($mainRefspec)
+if (!$Prerelease) {
+    $remote = git -C $repo ls-remote origin refs/heads/updates
+    if ($LASTEXITCODE) { throw 'Не удалось проверить ветку updates.' }
+    $parent = ''
+    if ($remote) {
+        $parent = ($remote -split "`t")[0]
+        git -C $repo fetch --no-tags origin refs/heads/updates
+        if ($LASTEXITCODE) { throw 'Не удалось получить историю updates.' }
+    }
+    $feed = & "$PSScriptRoot/New-UpdateCommit.ps1" -Directory $checkDir -Parent $parent -Tag $Tag
+    $refs += "${feed}:refs/heads/updates"
+}
+git -C $repo push --atomic --dry-run --no-follow-tags origin @refs
+if ($LASTEXITCODE -ne 0) { throw 'Проверка отправки веток завершилась ошибкой.' }
 
 if ($release.draft) {
     $body = @{ draft = $false } | ConvertTo-Json -Compress
@@ -103,8 +119,8 @@ if ($release.draft) {
     if ($release.draft -ne $false -or $release.tag_name -cne $Tag) { throw 'GitHub не подтвердил публикацию релиза.' }
 }
 
-git -C $repo push --no-follow-tags origin $mainRefspec
+git -C $repo push --atomic --no-follow-tags origin @refs
 if ($LASTEXITCODE -ne 0) {
-    throw "Релиз $Tag опубликован, обновление main не удалось. Устраните причину ошибки Git и повторите запуск с теми же параметрами."
+    throw "Релиз $Tag опубликован, обновление веток не удалось. Устраните причину ошибки Git и повторите запуск с теми же параметрами."
 }
 $release.html_url

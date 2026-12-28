@@ -6,7 +6,8 @@ param(
     [string]$Destination,
     [Security.Cryptography.RSA]$SigningKey,
     [string]$Notes = '',
-    [string]$Python = 'python'
+    [string]$Python = 'python',
+    [string]$PreviousRelease
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,6 +15,25 @@ $ErrorActionPreference = 'Stop'
 if (!$Destination) { $Destination = "$PSScriptRoot/../dist/VietnamWar-ru-v$releaseVersion.zip" }
 if ([Reflection.AssemblyName]::GetAssemblyName([IO.Path]::GetFullPath($Plugin)).Version.ToString(3) -ne $releaseVersion) { throw 'Версия DLL не совпадает с исходниками.' }
 if ([IO.Path]::GetFileName($Destination) -match '^VietnamWar-ru-v(.+)\.zip$' -and $Matches[1] -ne $releaseVersion) { throw 'Неверная версия архива.' }
+$history = @()
+if ($SigningKey) {
+    if (!$PreviousRelease -and [version]$releaseVersion -gt [version]'0.10.0') {
+        throw 'Укажите каталог предыдущего подписанного выпуска через -PreviousRelease.'
+    }
+    if ($PreviousRelease) {
+        $data = [IO.File]::ReadAllBytes((Join-Path $PreviousRelease 'update.json'))
+        $sig = [IO.File]::ReadAllBytes((Join-Path $PreviousRelease 'update.sig'))
+        if (!$SigningKey.VerifyData($data, $sig, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)) {
+            throw 'Неверная подпись предыдущего выпуска.'
+        }
+        $prior = [Text.Encoding]::UTF8.GetString($data) | ConvertFrom-Json
+        if ($prior.schema -ne 1 -or $prior.tag -cnotmatch '^v(\d+\.\d+\.\d+)$' -or [version]$Matches[1] -ge [version]$releaseVersion) {
+            throw 'Ожидался более ранний выпуск.'
+        }
+        $history += [ordered]@{ tag = $prior.tag; notes = $prior.notes }
+        if ($prior.history) { $history += $prior.history }
+    }
+}
 $repo = Split-Path -Parent $PSScriptRoot
 if ((Get-FileHash -LiteralPath $LoaderZip -Algorithm SHA256).Hash -ne
     '616EC7EB06CF11B2A0000E8FCEF04D1B12BB58E84A2E0BDAC9523234FC193CEB') {
@@ -77,18 +97,28 @@ New-Item -ItemType Directory -Force -Path $targetDirectory | Out-Null
 $setupTarget = Join-Path $targetDirectory $setupName
 $manualTarget = Join-Path $targetDirectory ([IO.Path]::GetFileNameWithoutExtension($target) + '-Manual.zip')
 Copy-Item -LiteralPath $setup -Destination $setupTarget -Force
-Copy-Item -LiteralPath $payloadZip -Destination $manualTarget -Force
+# The EXE already embeds the original payload and handles Unity libraries itself.
+$bootstrap = Join-Path $payload 'BepInEx/core/VietnamWar.Manual.dll'
+& $compiler /nologo /target:library /platform:x64 /optimize+ "/out:$bootstrap" (Join-Path $repo 'package/Manual/Entrypoint.cs')
+if ($LASTEXITCODE) { throw 'Не удалось собрать модуль ручной установки.' }
+$originalTarget = 'target_assembly = BepInEx\core\BepInEx.Unity.IL2CPP.dll'
+if (!$config.Contains($originalTarget)) { throw 'Не найден путь запуска BepInEx.' }
+[IO.File]::WriteAllText($doorstopConfig, $config.Replace($originalTarget, 'target_assembly = BepInEx\core\VietnamWar.Manual.dll'))
+$manualZip = Join-Path $stage 'manual.zip'
+[IO.Compression.ZipFile]::CreateFromDirectory($payload, $manualZip, [IO.Compression.CompressionLevel]::Optimal, $false)
+Copy-Item -LiteralPath $manualZip -Destination $manualTarget -Force
 Move-Item -LiteralPath $archive -Destination $target -Force
 Get-Item -LiteralPath $setupTarget, $target, $manualTarget
 if ($SigningKey) {
     $metadata = [ordered]@{
         schema = 1; minimumClient = 1; tag = "v$releaseVersion"; name = $setupName
-        size = (Get-Item $setupTarget).Length; sha256 = (Get-FileHash $setupTarget).Hash; notes = $Notes
+        size = (Get-Item $setupTarget).Length; sha256 = (Get-FileHash $setupTarget).Hash; notes = $Notes; history = $history
     }
-    $bytes = [Text.Encoding]::UTF8.GetBytes(($metadata | ConvertTo-Json -Compress))
+    $bytes = [Text.Encoding]::UTF8.GetBytes(($metadata | ConvertTo-Json -Depth 5 -Compress))
+    if ($bytes.Length -gt 1048576) { throw 'История превышает 1 МиБ.' }
     $signature = $SigningKey.SignData($bytes, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
     [IO.File]::WriteAllBytes((Join-Path $targetDirectory 'update.json'), $bytes)
     [IO.File]::WriteAllBytes((Join-Path $targetDirectory 'update.sig'), $signature)
-    & $updater --verify $targetDirectory 0.0.0
+    & $updater --verify $targetDirectory 0.0.0 | Out-Null
     if ($LASTEXITCODE) { throw 'Ошибка проверки подписи пакета.' }
 }

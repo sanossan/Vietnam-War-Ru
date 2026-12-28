@@ -35,7 +35,9 @@ internal static class Updater
                 var r = Release.Parse(File.ReadAllBytes(Path.Combine(args[1], "update.json")),
                     File.ReadAllBytes(Path.Combine(args[1], "update.sig")));
                 using (var file = File.OpenRead(Path.Combine(args[1], Release.Setup))) r.Verify(file);
-                return r.Newer(args[2]) ? 0 : 2;
+                if (!r.Newer(args[2])) return 2;
+                Console.WriteLine(r.EncodeChanges(args[2]));
+                return 0;
             }
             if (args.Length != 1) return 2;
             using (var game = Process.GetProcessById(Int32.Parse(args[0])))
@@ -51,7 +53,7 @@ internal static class Updater
                 if (release == null || !release.Newer(ReleaseVersion.Current)) return 0;
                 // Keep the pipe ASCII even on systems with a legacy console code page.
                 Console.WriteLine("offer " + release.tag.Substring(1) + " " + release.size + " " +
-                    Convert.ToBase64String(Encoding.UTF8.GetBytes(release.notes)));
+                    release.EncodeChanges(ReleaseVersion.Current, Release.ReadPage));
                 if (Console.ReadLine() != "download" || game.HasExited) return 0;
                 downloaded = true;
                 var command = Task.Run(() => Console.ReadLine());

@@ -51,16 +51,29 @@ $customHash = (Get-FileHash -LiteralPath $custom).Hash
 if ($ManualArchive) {
     $originalFiles = @(Get-ChildItem -LiteralPath $copy -File -Force -Recurse | Select-Object -ExpandProperty FullName)
     Expand-Archive -LiteralPath $ManualArchive -DestinationPath $copy
-    $unityTarget = Join-Path $copy 'BepInEx/unity-libs'
-    New-Item -ItemType Directory -Path $unityTarget | Out-Null
-    Get-ChildItem -LiteralPath $libraries -Filter 'UnityEngine*.dll' -File | Copy-Item -Destination $unityTarget
-
+    $manualEntry = 'BepInEx/core/VietnamWar.Manual.dll'
+    $manualConfig = Get-Content -LiteralPath (Join-Path $copy 'doorstop_config.ini') -Raw
+    if (!$manualConfig.Contains('target_assembly = BepInEx\core\VietnamWar.Manual.dll')) {
+        throw 'В ручном архиве не подключён модуль подготовки библиотек.'
+    }
+    $assembly = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $copy $manualEntry)))
+    $prepare = $assembly.GetType('Doorstop.Entrypoint', $true).GetMethod('Prepare', [Reflection.BindingFlags]'Static,NonPublic')
+    $loaderDirectory = Join-Path $copy 'BepInEx'
+    $prepare.Invoke($null, [string[]]@($loaderDirectory))
+    $coreLibrary = Join-Path $loaderDirectory 'unity-libs/UnityEngine.CoreModule.dll'
+    [IO.File]::WriteAllBytes($coreLibrary, [byte[]]::new(1))
+    $prepare.Invoke($null, [string[]]@($loaderDirectory))
     $manualFiles = Get-ChildItem -LiteralPath $copy -File -Force -Recurse |
         Where-Object { $_.FullName -notin $originalFiles }
     $manualHashes = @{}
     foreach ($file in $manualFiles) {
         $relative = [IO.Path]::GetRelativePath($copy, $file.FullName).Replace('\', '/')
-        $manualHashes[$relative] = (Get-FileHash -LiteralPath $file.FullName).Hash
+        if ($relative -eq 'doorstop_config.ini') {
+            $normalConfig = $manualConfig.Replace('VietnamWar.Manual.dll', 'BepInEx.Unity.IL2CPP.dll')
+            $manualHashes[$relative] = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($normalConfig)))
+        } elseif ($relative -ne $manualEntry) {
+            $manualHashes[$relative] = (Get-FileHash -LiteralPath $file.FullName).Hash
+        }
         Remove-Item -LiteralPath $file.FullName -Force
     }
 }
@@ -130,7 +143,7 @@ foreach ($file in $ledger.files) {
     }
 }
 if ($ManualArchive) {
-    Write-Output "Ручная установка проверена на изолированной копии. Совпали все $($manualHashes.Count) файлов."
+    Write-Output "Ручная установка проверена на изолированной копии. С учётом точки запуска совпали $($manualHashes.Count) файлов."
 }
 Invoke-Setup --check
 if ((Invoke-Setup --install) -notmatch 'Русификатор обновлён') { throw 'Повторная установка не распознана.' }
