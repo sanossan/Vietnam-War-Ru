@@ -291,3 +291,43 @@ VietnamMain	SoldierDeathInjuryText	W.I.A.	Ранен
 		Pop.: Unknown	Жителей: нет данных
 		Activating Region...(Lag)	Загрузка региона… Возможны задержки
 		A Shau SF Camp	Лагерь спецназа Ашау
+
+# Предметы и взаимодействие
+		Cage	Клетка
+		Cell Door	Дверь камеры
+		Church	Церковь
+		Crate	Ящик
+		Destroy Propaganda	Уничтожить агитматериалы
+		Detonate (1)	Взорвать (1)
+		Detonate (2)	Взорвать (2)
+		Detonate (3)	Взорвать (3)
+		Detonate (4)	Взорвать (4)
+		Door	Дверь
+		Private Door	Посторонним вход запрещён
+		Trap Door	Люк
+		Yard Door	Дверь во двор
+		Dugout Shelter	Блиндаж
+		Eat slop	Съесть баланду
+		Elevator	Лифт
+		Elevator Door	Дверь лифта
+		Farm	Ферма
+		Film Projector	Кинопроектор
+		Gate	Ворота
+		Main gate	Главные ворота
+		Go Down	Спуститься
+		Go Up	Подняться
+	DeviceTextFloorUp	Up	Вверх
+		Light Switch	Выключатель света
+		Plant\nSeeds	Посеять\nсемена
+		Power Switch	Выключатель питания
+		Remove Carpet	Убрать ковёр
+		Safe	Сейф
+		Sleep	Спать
+		Stove	Плита
+		Suitcase	Чемодан
+		Touch 2KV capacitor	Коснуться конденсатора (2 кВ)
+		Washer	Стиральная машина
+		Your cell	Ваша камера
+		Employee of the Month:	Сотрудник месяца:
+		Someone should\nclean the toilets.\nIt won't be me.\n\nThe Boss.	Кому-то надо\nпомыть туалеты.\nИ это буду не я.\n\nБосс.
+	SpyJobApplicationDisclaimer	Note:\nLoading / Change of scene is required	Примечание:\nзагрузите игру или смените локацию
