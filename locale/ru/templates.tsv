@@ -90,10 +90,10 @@
 # Радиосвязь и поддержка
 ^PRR9 Battery: (\d+)%$	Заряд PRR-9: $1 %
 ^PRR9: dist (\d+)m, elev (-?\d+)m$	PRR-9: до базы $1 м, высота $2 м
-^BirdDog FAC: (\d+) enemy squads spotted nearby \(see Map\)\.$	«Бёрд-Дог»: обнаружено отделений противника: $1. Смотрите карту.
-^(.+?): Affirmative!?$	$1: принято
+^BirdDog FAC: (\d+) enemy squads spotted nearby \(see Map\)\.$	«Бёрд-Дог»: рядом замечены вражеские отделения ($1). См. карту.
+^(?#target)(.+?): Affirmative!?$	$1: принято
 ^(?#target)(.+?): [Oo]ut of range$	$1: цель вне дальности огня
-^(.+?): Negative$	$1: отказано
+^(?#target)(.+?): Negative$	$1: отказано
 ^Reinforcement points -(\d+)$	Очки подкрепления: −$1
 
 # Оружие. Уведомления оружейника и магазина

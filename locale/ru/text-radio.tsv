@@ -17,9 +17,9 @@
 		FAC Recon : N	Возд. разведка: N
 		Infantry Platoon : N	Пехотный взвод: N
 		M102 Beehive strike : B	M102, стреловидный снаряд: B
-		M102 Fire Support : F	Поддержка M102: F
+		M102 Fire Support : F	Огневая поддержка M102: F
 		M102 Howitzer : H	Гаубица M102: H
-		M107 Fire Support : H	Поддержка M107: H
+		M107 Fire Support : H	Огневая поддержка M107: H
 		M113a1ACAV : L	M113A1 ACAV: L
 		M131A2 Jeep : J	Джип M131A2: J
 		M50A1 Ontos : O	M50A1 «Онтос»: O
@@ -71,16 +71,18 @@
 		Ambulance called	Скорая вызвана
 		Ammo Resupply incoming...	Боеприпасы в пути…
 		Artillery Barrage Starting!	Начинается артобстрел!
-		Artillery out of range	Цель вне дальности артиллерии
+		Artillery out of range	Артиллерия не достаёт до цели
 		Artillery: Affirmative	Артиллерия: принято
 		Backup Requested	Запрошено подкрепление
 		Backup Unit dispatched	Группа подкрепления выехала
-		BirdDog FAC: An enemy squad spotted nearby (see Map).	«Бёрд-Дог»: рядом замечено вражеское отделение. Смотрите карту.
+		BirdDog FAC: An enemy squad spotted nearby (see Map).	«Бёрд-Дог»: рядом замечено вражеское отделение. См. карту.
 		BirdDog FAC: No enemies spotted nearby.	«Бёрд-Дог»: противник поблизости не обнаружен.
 		Cobra inbound...	«Кобра» в пути…
 		Dispatch info Requested	Запрошена сводка диспетчера
 		Extraction requested...	Запрошена эвакуация…
 		F4s incoming!	F-4 на подходе!
+		FAC: Affirmative	Авианаводчик: принято
+		FAC: Negative	Авианаводчик: отказано
 		Helicopter inbound...	Вертолёт в пути…
 		Medevac inbound...	Санитарный вертолёт в пути…
 		Mi8: Airlift inbound...	Ми-8 в пути…
@@ -107,6 +109,7 @@
 		Request granted	Запрос одобрен
 		Requested helicopter has arrived	Запрошенный вертолёт прибыл
 		Requested vehicle has arrived	Запрошенная техника прибыла
+		USS New Jersey: Affirmative	«Нью-Джерси»: принято
 		Vehicle is inbound...	Техника в пути…
 		Waiting for supplies...	Ожидание припасов…
 		Rally your squad : T	Собрать отделение: T
