@@ -59,14 +59,21 @@ public sealed partial class QaStep
         Inspect(id);
     }
 
-    private bool OrdersMessage(string id, params string[] expected)
+    [HideFromIl2Cpp]
+    private static IEnumerable<string> ActiveReplies()
     {
         var q = QuickTextUI.Instance;
         foreach (var label in new[] { q.QuickTextDisplay, q.QuickTextLine2Display, q.QuickTextLine3Display,
             q.QuickTextLine4Display, q.QuickTextLine5Display, q.QuickTextColorDisplay })
-            if (label && label.isActiveAndEnabled && expected.Contains(label.text))
+            if (label && label.isActiveAndEnabled) yield return label.text;
+    }
+
+    private bool OrdersMessage(string id, params string[] expected)
+    {
+        foreach (var reply in ActiveReplies())
+            if (expected.Contains(reply))
             {
-                Note(id + " — " + label.text);
+                Note(id + " — " + reply);
                 return true;
             }
         Gap(id, "Не найдена активная строка ответа «" + string.Join("» / «", expected) + "».");
@@ -237,6 +244,7 @@ public sealed partial class QaStep
                 yield break;
             }
             // Same X transitions as PlayerUI.Radio / RadioSquadNVA, after the game's own proximity check.
+            AirplaneAI? delivery = null;
             try
             {
                 manager.UsingRadio = true;
@@ -255,7 +263,39 @@ public sealed partial class QaStep
                 if (Vc)
                 {
                     var strategy = StrategyManagerVC.Instance;
-                    // Some Update 63 scenes lack one of the two objects instantiated by F.
+                    var guns = FirebaseArtilleryManagerVC.Instance;
+                    if (!strategy || !UnitPrefabsVC.Instance)
+                    {
+                        Gap("combat.live.resupply", "Нет управления снабжением ВК в этой сцене.");
+                        yield break;
+                    }
+                    // B does not depend on the porters or the supply trail used by F.
+                    if (guns && UnitPrefabsVC.Instance.ArtilleryShell122mm && !GameManager.Instance.Paused &&
+                        !PlayerStats.Instance.PlayerIsDead && strategy.RadioReqCooldown_Artillery <= 0)
+                    {
+                        var previous = guns.projectile;
+                        strategy.RadioRequestArtillerySquad();
+                        Inspect("combat.live.artillery");
+                        Note($"Артиллерия ВК, B. Таймер {strategy.RadioReqCooldown_Artillery}, снарядов {guns.shellAmount}.");
+                        OrdersMessage("combat.live.artillery", "Артиллерия: принято", "Артиллерия не достаёт до цели");
+                        float until = Time.realtimeSinceStartup + 12;
+                        while (Time.realtimeSinceStartup < until && (!guns.projectile || guns.projectile == previous))
+                            yield return .15f;
+                        if (guns.projectile && guns.projectile != previous && !guns.rocketStrike)
+                        {
+                            Note("После запроса ВК появился снаряд " + guns.projectile.name);
+                            Inspect("combat.live.fire");
+                        }
+                        else Gap("combat.live.fire", "После ответа артиллерии ВК не замечено нового снаряда.");
+                    }
+                    else Gap("combat.live.artillery", "Нет доступной артиллерии ВК или идёт перезарядка.");
+                    if (!LiveRadioReady() || manager.ActiveSquadRadio != station || !panel.activeInHierarchy ||
+                        GameManager.Instance.Paused || PlayerStats.Instance.PlayerIsDead)
+                    {
+                        Gap("combat.live.resupply", "Перед запросом F потерян доступ к рации.");
+                        yield break;
+                    }
+                    // The marker is unassigned in both Vietnam scenes of Update 63.
                     if (!strategy.SupplyTrailWaypointPrefab || !UnitPrefabsVC.Instance.SoldierPorterNVAT1)
                     {
                         Gap("combat.live.resupply", $"В сцене нет объекта для запроса F. Маркер пути {strategy.SupplyTrailWaypointPrefab != null}, носильщик {UnitPrefabsVC.Instance.SoldierPorterNVAT1 != null}.");
@@ -277,7 +317,7 @@ public sealed partial class QaStep
                         Gap("combat.live.channels", "Нет доступа к сетке частот США.");
                         yield break;
                     }
-                    // Finish on Base Command. No calls are made on the other channels.
+                    // Visit the full dial before making requests.
                     int startChannel = manager.ActiveRadioChannel;
                     for (int i = 0; i < startChannel; i++) r.FrequencyDownButtonClick();
                     for (int i = 0; i <= 8; i++)
@@ -286,22 +326,55 @@ public sealed partial class QaStep
                         Require(manager.ActiveRadioChannel == i, "Не выбран канал " + i);
                         WorldPanel("combat.live.tune" + i, panel);
                     }
-                    for (int i = 0; i < 3; i++) r.FrequencyDownButtonClick();
                     var air = AirForceManagerUSA.Instance;
-                    if (!air || manager.ActiveRadioChannel != 5 || air.AmmoResupplyCooldownTime > 0 || !LiveRadioReady())
+                    var units = UnitPrefabsUSA.Instance;
+                    for (int i = 0; i < 5; i++) r.FrequencyDownButtonClick();
+                    if (air && units && units.O1A_BirdDogT1 && manager.ActiveRadioChannel == 3 &&
+                        LiveRadioReady() && manager.ActiveSquadRadio == station && panel.activeInHierarchy &&
+                        air.O1ABirdDogFACCooldownTime <= 0 && !GameManager.Instance.Paused && !PlayerStats.Instance.PlayerIsDead)
+                    {
+                        air.RequestForwardAirControlO1ABirdDog();
+                        Inspect("combat.live.fac");
+                        OrdersMessage("combat.live.fac", "Авианаводчик: принято");
+                        Note($"Запрос воздушной разведки F, таймер {air.O1ABirdDogFACCooldownTime} с.");
+                        if (r.IncomingRadioMsgText.isActiveAndEnabled && r.IncomingRadioMsgText.text.StartsWith("«Бёрд-Дог»"))
+                            Note("Донесение: " + r.IncomingRadioMsgText.text);
+                        else Gap("combat.live.fac", "Не видно входящего донесения авианаводчика.");
+                        if (air.O1ABirdDogFACCooldownTime > 0)
+                        {
+                            air.RequestForwardAirControlO1ABirdDog();
+                            Inspect("combat.live.facRetry");
+                            OrdersMessage("combat.live.facRetry", "Авианаводчик: отказано");
+                        }
+                        else Gap("combat.live.facRetry", "У вызова разведки не запустился таймер.");
+                    }
+                    else Gap("combat.live.fac", "Воздушная разведка недоступна на частоте 46 МГц.");
+                    r.FrequencyUpButtonClick();
+                    if (air && manager.ActiveRadioChannel == 4 && LiveRadioReady() &&
+                        manager.ActiveSquadRadio == station && panel.activeInHierarchy)
+                        CheckFireSupport(air);
+                    r.FrequencyUpButtonClick();
+                    // Allow the fire mission and FAC acknowledgements to leave the five-line queue.
+                    yield return 2.8f;
+                    if (!air || manager.ActiveRadioChannel != 5 || air.AmmoResupplyCooldownTime > 0 || !LiveRadioReady() ||
+                        manager.ActiveSquadRadio != station || !panel.activeInHierarchy || GameManager.Instance.Paused ||
+                        PlayerStats.Instance.PlayerIsDead || !units || !units.UH1H_HueyT1 || !units.AmmoCrateMainAirdropped ||
+                        !units.AmmoCrateSecondaryAirdropped || !units.M18SmokeGrenadeYellow)
                     {
                         Gap("combat.live.resupply", "Занят канал снабжения или действует перезарядка.");
                         yield break;
                     }
                     // Squad radio uses no PRR-9 battery. Skip the separate Steam usage counter.
                     air.RequestAmmoResupply();
+                    if (air.Helicopter1) delivery = air.Helicopter1.GetComponent<AirplaneAI>();
                     Inspect("combat.live.resupply");
                     OrdersMessage("combat.live.resupply", "Боеприпасы в пути…");
                     Note($"Запрос боеприпасов США, задержка следующего вызова: {air.AmmoResupplyCooldownTime} с.");
                     if (air.AmmoResupplyCooldownTime <= 0) Gap("combat.live.resupply", "Не подтверждено принятие запроса США.");
+                    // The aircraft share a spawn point. Give the first helicopter time to depart.
+                    yield return 6f;
                     // K, J and G are separate requests on the same accessible channel.
                     // Keep the receiver open. Never reset a cooldown or inject an answer.
-                    var units = UnitPrefabsUSA.Instance;
                     bool CanCall() => units && LiveRadioReady() && manager.ActiveSquadRadio == station &&
                         manager.ActiveRadioChannel == 5 && panel.activeInHierarchy &&
                         !GameManager.Instance.Paused && !PlayerStats.Instance.PlayerIsDead;
@@ -357,11 +430,93 @@ public sealed partial class QaStep
                 }
                 PlayerTools.Instance.RadioHandset.SetActive(false);
             }
+            if (!Vc) foreach (float t in ObserveDelivery(delivery)) yield return t;
         }
         finally
         {
             if (moved && player) { player.position = start; Note("Возврат от рации в " + start); }
         }
+    }
+
+    private void CheckFireSupport(AirForceManagerUSA air)
+    {
+        const string id = "combat.live.artillery";
+        var guns = FirebaseArtilleryManager.Instance;
+        var bases = BaseManagerUSA.Instance;
+        int region = GameManager.Instance.Region;
+        if (!guns || !bases || !air.StrikePosMarker || guns.UseMapCoords || guns.FireSupportCooldownTime > 0 ||
+            GameManager.Instance.Paused || PlayerStats.Instance.PlayerIsDead)
+        {
+            Gap(id, "Запрос M102 сейчас недоступен.");
+            return;
+        }
+        var stations = region switch
+        {
+            1 => bases.MekongFireBases, 2 => bases.SaigonFireBases,
+            3 => bases.HighlandsFireBases, 4 => bases.DMZFireBases, _ => null
+        };
+        if (stations == null || stations.Count == 0 || stations.ToArray().Any(b => !b || !b.RefStrongholdControl))
+        {
+            Gap(id, "Нет готовых баз огневой поддержки в регионе " + region);
+            return;
+        }
+        // Look for visible terrain rather than reusing a stale marker or setting target coordinates.
+        var head = PlayerMotor.Instance.Head.transform;
+        var rotation = head.rotation;
+        try
+        {
+            foreach (float pitch in new[] { .5f, 1f, 2f, 5f, -2f })
+            for (int i = 0; i < 36; i++)
+            {
+                var direction = Quaternion.Euler(pitch, 10 * i, 0) * Vector3.forward;
+                if (!Physics.Raycast(head.position + direction, direction, out RaycastHit hit, 500f) ||
+                    hit.distance < 150 || !hit.transform.CompareTag("Terrain") || hit.point.y < 1) continue;
+                head.rotation = Quaternion.LookRotation(direction);
+                guns.BeehiveFlachettesUseStop();
+                GameMainUI.Instance.MarkTarget();
+                Inspect(id);
+                var name = guns.FirebaseNearest?.RefStrongholdControl?.StrongholdName;
+                var reply = ActiveReplies().FirstOrDefault(s => !s.StartsWith("Авианаводчик:") &&
+                    (s.EndsWith(": принято") || s.EndsWith(": цель вне дальности огня")));
+                Note($"Запрос M102, регион {region}, цель {air.RayStrikePos}, база {name}, ответ «{reply}».");
+                if (!air.StrikePosSetByRay || string.IsNullOrEmpty(reply) || reply.StartsWith("FSB ") ||
+                    reply.Contains("Firebase") || reply.Contains("UnityEngine."))
+                    Gap(id, "Проверить отметку цели и название базы в ответе на запрос огня M102.");
+                return;
+            }
+            Gap(id, "В поле зрения нет цели для M102 на расстоянии от 150 м.");
+        }
+        finally { head.rotation = rotation; }
+    }
+
+    [HideFromIl2Cpp]
+    private IEnumerable<float> ObserveDelivery(AirplaneAI? delivery)
+    {
+        const string id = "combat.live.ammoDrop";
+        if (!delivery || !delivery!.AmmoResupplying)
+        {
+            Gap(id, "Не найден вертолёт с боеприпасами после запроса F.");
+            yield break;
+        }
+        float stop = Time.realtimeSinceStartup + 90;
+        float next = 0;
+        while (Time.realtimeSinceStartup < stop && delivery && delivery.AmmoResupplying &&
+            !PlayerStats.Instance.PlayerIsDead && !GameManager.Instance.Paused)
+        {
+            if (Time.realtimeSinceStartup >= next)
+            {
+                Note($"Вертолёт снабжения {delivery.name}, до игрока {(delivery.transform.position - PlayerMotor.Instance.transform.position).magnitude:0.0} м.");
+                next = Time.realtimeSinceStartup + 15;
+            }
+            yield return .25f;
+        }
+        if (delivery && !delivery.AmmoResupplying && delivery.AmmoCrate)
+        {
+            Note($"Сброс боеприпасов: {delivery.name}, {delivery.AmmoCrate.name}, расстояние до игрока " +
+                $"{(delivery.AmmoCrate.transform.position - PlayerMotor.Instance.transform.position).magnitude:0.0} м.");
+            Inspect(id);
+        }
+        else Gap(id, "Не удалось подтвердить сброс ящика с вызванного вертолёта.");
     }
 
     [HideFromIl2Cpp]

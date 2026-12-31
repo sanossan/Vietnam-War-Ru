@@ -137,10 +137,63 @@ public sealed partial class QaStep
                     "Khe Sanh: out of range", "Zeta-7: Out of range", "Radioman called in artillery support" };
             for (int i = 0; i < messages.Length; i++)
                 Preview("combat.reply" + i, q.QuickTextDisplayUI, (q.QuickTextDisplay, messages[i]));
+            RadioSamples("combat.fire", q.QuickTextDisplayUI, q.QuickTextDisplay,
+                ("Artillery: Affirmative", "Артиллерия: принято"),
+                ("Artillery: Negative", "Артиллерия: отказано"),
+                ("Artillery Barrage Starting!", "Начинается артобстрел!"),
+                ("Artillery out of range", "Артиллерия не достаёт до цели"),
+                ("Khe Sanh: Affirmative", "Кхешань: принято"),
+                ("Firebase A2: Affirmative!", "БОП A2: принято"),
+                ("A Shau SF Camp: Negative", "Лагерь спецназа Ашау: отказано"),
+                ("Khe Sanh: Out of range", "Кхешань: цель вне дальности огня"),
+                ("Zeta-7: Negative", "Zeta-7: отказано"),
+                ("Reinforcements arrived", "Подкрепление прибыло"));
+            if (!Vc)
+                RadioSamples("combat.airNaval", q.QuickTextDisplayUI, q.QuickTextDisplay,
+                    ("FAC: Affirmative", "Авианаводчик: принято"),
+                    ("FAC: Negative", "Авианаводчик: отказано"),
+                    ("No FAC BirdDog near", "Поблизости нет авианаводчика «Бёрд-Дог»"),
+                    ("Pilot: Affirmative", "Лётчик: принято"),
+                    ("USS New Jersey: Affirmative", "«Нью-Джерси»: принято"));
         }
-        if (!Vc && r && r.IncomingRadioMsgText)
-            Preview("combat.recon", r.OperateAirplaneIncomingRadioMsgUI,
-                (r.IncomingRadioMsgText, "BirdDog FAC: 5 enemy squads spotted nearby (see Map)."));
+        else Gap("combat.reply", "Нет панели ответов по рации.");
+        if (!Vc && r)
+            RadioSamples("combat.recon", r.OperateAirplaneIncomingRadioMsgUI, r.IncomingRadioMsgText,
+                ("BirdDog FAC: No enemies spotted nearby.", "«Бёрд-Дог»: противник поблизости не обнаружен."),
+                ("BirdDog FAC: An enemy squad spotted nearby (see Map).", "«Бёрд-Дог»: рядом замечено вражеское отделение. См. карту."),
+                ("BirdDog FAC: 5 enemy squads spotted nearby (see Map).", "«Бёрд-Дог»: рядом замечены вражеские отделения (5). См. карту."),
+                ("Khe Sanh is under attack! Request air supprt!", "Кхешань под ударом! Запрашиваем поддержку с воздуха!"),
+                ("Pilot Downed! Request rescue!", "Лётчик сбит! Срочно нужна эвакуация!"),
+                ("Request urgent close air support!", "Срочно нужна поддержка с воздуха!"),
+                ("You are leaving the province, get back to your AO now!", "Вы покидаете провинцию. Вернитесь в район операции!"),
+                ("Get back to your base now! AWOL won't be tolerated!", "Немедленно на базу! Самоволка запрещена!"),
+                ("I'm reporting you to the commanding officer. Deserters will be court martialed!", "Я доложу командиру! За дезертирство вас ждёт трибунал!"));
+    }
+
+    // Cyrillic alone does not catch an untranslated sender followed by a Russian reply.
+    [HideFromIl2Cpp]
+    private void RadioSamples(string id, GameObject panel, Text label, params (string source, string expected)[] cases)
+    {
+        if (!panel || !label) { Gap(id, "Нет поля радиосообщения."); return; }
+        bool active = panel.activeSelf;
+        string saved = label.text;
+        try
+        {
+            if (!active) panel.SetActive(true);
+            if (!label.isActiveAndEnabled) { Gap(id, "Поле радиосообщения скрыто."); return; }
+            for (int i = 0; i < cases.Length; i++)
+            {
+                var (source, expected) = cases[i];
+                label.text = source;
+                Require(label.text == expected, $"{id}: «{source}» → «{label.text}», ожидалось «{expected}».");
+                WorldPanel(id + i, panel, true);
+            }
+        }
+        finally
+        {
+            label.text = saved;
+            if (!active) panel.SetActive(false);
+        }
     }
 
     private void CheckBroadcastHint(bool construction = false)
