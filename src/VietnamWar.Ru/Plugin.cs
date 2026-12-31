@@ -153,6 +153,25 @@ public sealed class Plugin : BasePlugin
 
     private static string? TranslateLabel(string scene, string context, string source)
     {
+        // Some food stalls omit the product name. Resolve it before the
+        // catalogue caches identical prices for different foods.
+        if (context == "ShopkeeperText" && source.StartsWith("Buy  ", StringComparison.Ordinal))
+        {
+            var shop = ShopkeeperUI.Instance?.activeShopVietnam;
+            if (shop && string.IsNullOrWhiteSpace(shop!.ProductOrServiceName) && source == $"Buy  {shop.Price}$")
+            {
+                var product = shop.ShopType switch
+                {
+                    18 => "Chicken",
+                    19 => "Pizza slice",
+                    20 => "Taco",
+                    21 => "Donuts",
+                    _ => null
+                };
+                if (product is not null)
+                    source = $"Buy {product} {shop.Price}$";
+            }
+        }
         // RetakeFallenBaseMission appends the TextMesh object instead of its
         // text. Resolve the real base before caching two otherwise equal orders.
         const string mesh = "BaseName (UnityEngine.TextMesh)";
