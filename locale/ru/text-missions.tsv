@@ -86,8 +86,16 @@
 		Op Pilots: Dropping bombs...	Лётчики сбрасывают бомбы…
 	MapIconMissionDIst	m	м
 	MapIconMissionDIst	km	км
+# В этом приказе вместо названия района игра повторяет тип цели.
+	MissionText	Locate and conquer Vietcong base in Vietcong Base.	Найдите и захватите базу Вьетконга в отмеченном на карте районе.
 # Если игра не передала название потерянной базы, цель остаётся отмеченной на карте.
 	MissionText	BaseName (UnityEngine.TextMesh) has fallen to the enemy. It must be retaken!	База в руках противника! Отбейте её!
 	MissionText	The enemy has captured BaseName (UnityEngine.TextMesh). You must retake it.	Противник захватил базу. Верните её под наш контроль.
 	MissionText	 has fallen to the enemy. It must be retaken!	База в руках противника! Отбейте её!
 	MissionText	The enemy has captured . You must retake it.	Противник захватил базу. Верните её под наш контроль.
+
+# Записки об испытаниях реактивного ранца
+		Jetpack (Experimental):\n\nInitial test analysis:\n\nCost: F\nWeight: F\nCombat eff.: F-\nReliability: D\nSurvivability: F\nFlighttime: F--\nFun factor: B\n\nConclusion:\nAdding this to game\nwould be madness, just\nfix the damn bugs.	  Реактивный ранец\n  (опытный образец):\n\n  Первые испытания:\n  Цена: F\n  Вес: F\n  В бою: F−\n  Надёжность: D\n  Живучесть: F\n  Время полёта: F−−\n  Удовольствие: B\n\n  Вывод: добавить это\n  в игру — безумие.\n  Лучше исправьте\n  чёртовы баги.
+		Rocketstrap\n(Experimental):\n\nInitial test analysis:\n\nCost: F\nWeight: F\nCombat eff.: F-\nReliability: D\nSurvivability: F\nFlight time: F--\nFun factor: B\n\nConclusion:\nAdding this to game\nwould be madness, just\nfix the damn bugs.	Реактивный ранец\n(опытный образец):\n\nПервые испытания:\n\nЦена: F\nВес: F\nВ бою: F−\nНадёжность: D\nЖивучесть: F\nВремя полёта: F−−\nУдовольствие: B\n\nВывод:\nдобавлять это в игру —\nбезумие. Лучше исправьте\nчёртовы баги.
+		Rocketstrap\n(Experimental):\n\nInitial test analysis:\n\nCost: F\nWeight: F\nCombat eff.: F-\nReliability: D\nSurvivability: F\nFlight time: F--\nFun factor: B\n\nConclusion:\nUsing hand weapons while\nflying is the only\nreason to add this.	Реактивный ранец\n(опытный образец):\n\nПервые испытания:\n\nЦена: F\nВес: F\nВ бою: F−\nНадёжность: D\nЖивучесть: F\nВремя полёта: F−−\nУдовольствие: B\n\nВывод:\nдобавить это стоит\nтолько ради стрельбы\nв полёте.
+		Rocketstrap\n(Experimental):\n\nInitial test analysis:\n\nCost: F-\nWeight: F\nCombat eff.: D-\nReliability: D+\nSurvivability: F\nFlight time: F--\nFun factor: B+\n\nConclusion:\nAdding this to game\nwould be madness, just\nfix the damn bugs.	Реактивный ранец\n(опытный образец):\n\nПервые испытания:\n\nЦена: F−\nВес: F\nВ бою: D−\nНадёжность: D+\nЖивучесть: F\nВремя полёта: F−−\nУдовольствие: B+\n\nВывод:\nдобавлять это в игру —\nбезумие. Лучше исправьте\nчёртовы баги.
