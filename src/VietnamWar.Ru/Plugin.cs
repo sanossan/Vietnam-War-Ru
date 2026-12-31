@@ -200,6 +200,11 @@ public sealed class Plugin : BasePlugin
 
     private static string TextContext(Text label, string name, string source)
     {
+        // A FAC report opens while the receiver still lists commands on the right.
+        // Keep the entire message, including both reply keys, together on the left.
+        if (name == "IncomingMessageText" && label.transform.parent is { } incoming &&
+            incoming.name == "OperateAircraftIncomingMsgUI")
+            PlaceHud(label, incoming.Cast<RectTransform>(), x: 550, y: 680, reference: label.rectTransform);
         // Aircraft designations can be unchanged by translation. The queue of radio
         // replies occupies the band above the aircraft title.
         if (name == "AircraftNameText" && label.transform.parent?.name == "NearAircraftUI_Off")
