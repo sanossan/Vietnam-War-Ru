@@ -4,7 +4,7 @@
 ^Rank: (\d+) Xp: (\S+) (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d)$	Звание: $1  Опыт: $2  $4.$3.$5 $6:0$7
 ^Rank: (\d+) Xp: (\S+) (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}:\d{1,2})$	Звание: $1  Опыт: $2  $4.$3.$5 $6
 ^Rank: (\d+) Xp: (\S+)$	Звание: $1  Опыт: $2
-^Unlocked \((\d+)\)$	Без ограничения ($1)
+^Unlocked \((\d+)\)$	Без лимита ($1)
 ^(\d+) mins?$	$1 мин.
 ^(\d+) minutes$	$1 мин.
 ^Friendly Kills:\s*(\d+)$	Убито своих: $1
@@ -12,7 +12,9 @@
 ^Kill streak:\s*(\d+)$	Серия убийств: $1
 ^Kills:\s*(\d+)$	Убито: $1
 ^Page (\d+)$	Страница $1
+^(?#target)Press E to equip (.+)$	Нажмите E, чтобы взять: $1
 ^Press ([A-Za-z0-9]+) to equip (.+)$	Нажмите $1, чтобы взять: $2
+^(?#target)Press E to unequip\s*(.+)$	Нажмите E, чтобы убрать: $1
 ^Press ([A-Za-z0-9]+) to unequip (.+)$	Нажмите $1, чтобы убрать: $2
 ^Press ([A-Za-z0-9]+) to Buy \((.+)\)$	Нажмите $1, чтобы купить ($2)
 ^Press ([A-Za-z0-9]+) to use$	Нажмите $1, чтобы использовать
@@ -90,7 +92,7 @@
 ^PRR9: dist (\d+)m, elev (-?\d+)m$	PRR-9: до базы $1 м, высота $2 м
 ^BirdDog FAC: (\d+) enemy squads spotted nearby \(see Map\)\.$	«Бёрд-Дог»: обнаружено отделений противника: $1. Смотрите карту.
 ^(.+?): Affirmative!?$	$1: принято
-^(.+?): [Oo]ut of range$	$1: цель вне дальности огня
+^(?#target)(.+?): [Oo]ut of range$	$1: цель вне дальности огня
 ^(.+?): Negative$	$1: отказано
 ^Reinforcement points -(\d+)$	Очки подкрепления: −$1
 
@@ -150,6 +152,7 @@
 ^Buy (?:Buy )?Hamburger (\d+)\$$	Купить гамбургер за $1 $
 ^Buy (?:Buy )?Pizza slice (\d+)\$$	Купить кусок пиццы за $1 $
 ^Buy (?:Buy )?Taco (\d+)\$$	Купить тако за $1 $
+^Buy  (\d+)\$$	Купить за $1 $
 ^Buy (?:Buy )?Groceries (\d+)\$$	Купить продукты за $1 $
 ^Buy (?:Buy )?constrution mats\. (\d+)\$$	Купить стройматериалы за $1 $
 ^Buy (?:Buy )?Medicine (\d+)\$$	Купить лекарство за $1 $
@@ -169,11 +172,12 @@
 ^Special Cigs: (\d+)$	Особые сигареты: $1
 ^Buy Airline Ticket: (\d+)\$$	Купить авиабилет за $1 $
 ^Bus Ticket: -(\d+)\$$	Билет на автобус: −$1 $
-^Bus to (.+) departs in (\d+) minutes$	Автобус до $1 отправится через $2 мин.
-^Bus to (.+) departs in (\d+) seconds$	Автобус до $1 отправится через $2 с.
-^Bus to (.+) has been cancelled$	Рейс до $1 отменён
+^(?#target)Bus to (.+) departs in (\d+) minutes$	Автобус до остановки «$1» через $2 мин.
+^(?#target)Bus to (.+) departs in (\d+) seconds$	Автобус до остановки «$1» через $2 с.
+^(?#target)Bus to (.+) has been cancelled$	Рейс до остановки «$1» отменён
 
 # Банковские операции и расчёты
+^\+(\d+)\$$	+$1 $
 ^You deposited: ([\d.,]+)\$$	Внесено: $1 $
 ^You Withdrew: ([\d.,]+)\$$	Снято: $1 $
 ^Account Ballance: ([\d.,]+)\$$	На счёте: $1 $
@@ -191,7 +195,8 @@
 # Жители, бойцы и собака
 ^Papers checked \+(\d+)XP$	Проверка документов. Опыт +$1
 ^\+([\d.,]+) Rice added to nearest base$	Рис на ближайшей базе: +$1
-^(-?[\d.,]+) needed for mission$	Осталось собрать риса: $1
+^-\d+(?:[.,]\d+)? needed for mission$	Риса собрано достаточно
+^([\d.,]+) needed for mission$	Осталось собрать риса: $1
 ^XP \+(\d+)$	Опыт +$1
 ^Kills: (\d+)$	Убито: $1
 ^XP: ([\d.,]+)$	Опыт: $1
@@ -201,6 +206,20 @@
 ^Strength:\s*(\d+)$	Сила: $1
 ^Combat:\s*(\d+)$	Бой: $1
 ^Intelli\.:\s*(\d+)$	Ум: $1
+
+# Смена месяца
+^January,\s*(\d{4})$	Январь $1 г.
+^February,\s*(\d{4})$	Февраль $1 г.
+^March,\s*(\d{4})$	Март $1 г.
+^April,\s*(\d{4})$	Апрель $1 г.
+^May,\s*(\d{4})$	Май $1 г.
+^June,\s*(\d{4})$	Июнь $1 г.
+^July,\s*(\d{4})$	Июль $1 г.
+^August,\s*(\d{4})$	Август $1 г.
+^September,\s*(\d{4})$	Сентябрь $1 г.
+^October,\s*(\d{4})$	Октябрь $1 г.
+^November,\s*(\d{4})$	Ноябрь $1 г.
+^December,\s*(\d{4})$	Декабрь $1 г.
 
 # Ежемесячное жалованье
 ^Paycheck for January: (\d+)\$$	Жалованье за январь: $1 $
@@ -223,6 +242,9 @@
 ^Lawyer prevented prison\. Cost: (\d+)\$$	Адвокат избавил вас от тюрьмы за $1 $
 ^The police confiscated ([\d.,]+)\$ of your stolen valuables!$	Полиция изъяла краденое на сумму $1 $!
 ^Police Wage: \+(\d+)\$$	Зарплата в полиции: +$1 $
+^(?#target)Demonstration at (.+)$	Антивоенный митинг — $1
+^(?#target)Religious Demo at (.+)$	Религиозный митинг — $1
+^(?#target)Land Back demo at (.+)!$	Митинг за возврат земель — $1
 ^Gang income: \+(\d+)\$$	Доход банды: +$1 $
 ^Corn Crop: (\d+)\$$	Урожай кукурузы: $1 $
 ^Farm job: (\d+)\$$	Работа на ферме: $1 $
@@ -239,6 +261,7 @@
 ^Agent Orange\s*\+?(\d+)\s*XP$	Agent Orange. Опыт +$1
 ^All VPs taken\s*\+?(\d+)\s*XP$	Все точки. Опыт +$1
 ^Alpha Monkey Killed\s*\+?(\d+)\s*XP$	Убит вожак обезьян. Опыт +$1
+^Monkey Killed\s*\+?(\d+)\s*XP$	Убита обезьяна. Опыт +$1
 ^Artillery Destroyed\s*\+?(\d+)\s*XP$	Артиллерия уничтожена. Опыт +$1
 ^Artillery Hit\s*\+?(\d+)\s*XP$	Артиллерия поражена. Опыт +$1
 ^Artillery Kill\s*\+?(\d+)\s*XP$	Убит артогнём. Опыт +$1
@@ -372,17 +395,122 @@
 ^1 month service \+(\d+)XP$	Месяц службы. Опыт +$1
 ^(MAS36|MAS49|XM148) Handling\s*\+(\d*)$	Владение $1 +$2
 ^(MAS36|MAS49|XM148) Mastery\+$	Мастерство $1 +
+^Rocketstrap operator (\d+)XP$	Полёт на реактивном ранце. Опыт +$1
 ^(.+?) operator (\d+)XP$	Оператор $1. Опыт +$2
 ^(?#target)(.+?) has fallen!$	$1 в руках противника!
-^(.+?) has been refueled$	Заправлено: $1
-^(.+?) already carried$	У вас уже есть $1
-^(.+?) picked up$	Подобрано: $1
-^(.+?) dropped!$	Выброшено: $1!
-^(.+?) not equipped$	Не экипировано: $1
-^(.+?) equipped$	Экипировано: $1
-^(.+?) lvl 10 reached$	$1: достигнут 10-й уровень
-^(.+?) skill lvl 10 required$	Нужен навык «$1» 10-го уровня
+^(?#target)(.+?) has been refueled$	Заправлено: $1
+^(?#target)(.+?) already carried$	Уже есть: $1
+^(?#target)(.+?) picked up$	Подобрано: $1
+^(?#target)(.+?) dropped!$	Выброшено: $1!
+^(?#target)(.+?) not equipped$	Не экипировано: $1
+^(?#target)(.+?) equipped$	Экипировано: $1
+^(?#target)(.+?) lvl 10 reached$	$1: достигнут 10-й уровень
+^(?#target)(.+?) skill lvl 10 required$	Нужен навык «$1» 10-го уровня
 # Карточка деревни
 ^Pop\.:\s*(\d+)$	Жителей: $1
 ^Population:\s*(\d+)$	Население: $1
 ^Loyalty:\s*([+-]?\d+(?:[.,]\d+)?%?)$	Лояльность: $1
+
+# Разрушение объектов и награды
+^AB Wall Destroyed\s*\+?(\d+)\s*XP$	Стена авиабазы разрушена. Опыт +$1
+^Agent O\. destroyed\s*\+?(\d+)\s*XP$	Запас Agent Orange уничтожен. Опыт +$1
+^Ammo Storage Destr\s*XP\s*\+?(\d+)$	Склад боеприпасов уничтожен. Опыт +$1
+^Antenna Destroyed\s*\+?(\d+)\s*XP$	Антенна уничтожена. Опыт +$1
+^Barbed Wire Destroyed\s*\+?(\d+)\s*XP$	Колючая проволока уничтожена. Опыт +$1
+^Barracks Destroyed\s*\+?(\d+)\s*XP$	Казармы уничтожены. Опыт +$1
+^Billboard Destroyed\s*\+?(\d+)\s*XP$	Рекламный щит уничтожен. Опыт +$1
+^Bridge Damaged\s*\+?(\d+)\s*XP$	Мост повреждён. Опыт +$1
+^Bridge Destroyed\s*\+?(\d+)\s*XP$	Мост разрушен. Опыт +$1
+^Building Destroyed\s*\+?(\d+)\s*XP$	Здание разрушено. Опыт +$1
+^Bunker Destroyed\s*\+?(\d+)\s*XP$	Бункер уничтожен. Опыт +$1
+^(C123|C130) Destroyed\s*\+?(\d+)\s*XP$	Самолёт $1 уничтожен. Опыт +$2
+^Control Tower Destr\s*\+?(\d+)\s*XP$	Диспетчерская вышка уничтожена. Опыт +$1
+^Crates destroyed\s*\+?(\d+)\s*XP$	Ящики уничтожены. Опыт +$1
+^Fuel pumps destroyed\s*\+?(\d+)\s*XP$	Топливные колонки уничтожены. Опыт +$1
+^Gas station destroyed\s*\+?(\d+)\s*XP$	Заправка уничтожена. Опыт +$1
+^Guard ?[Tt]ower Destroyed\s*\+?(\d+)\s*XP$	Сторожевая вышка уничтожена. Опыт +$1
+^Hangar Destroyed\s*\+?(\d+)\s*XP$	Ангар уничтожен. Опыт +$1
+^Latrine Destroyed\s*\+?(\d+)\s*XP$	Уборная уничтожена. Опыт +$1
+^Oil Tank Destroyed\s*\+?(\d+)\s*XP$	Цистерна уничтожена. Опыт +$1
+^Oil drums destroyed\s*\+?(\d+)\s*XP$	Бочки с топливом уничтожены. Опыт +$1
+^Radar [Dd]estroyed\s*\+?(\d+)\s*XP$	РЛС уничтожена. Опыт +$1
+^Rail Depot Destroyed\s*\+?(\d+)\s*XP$	Депо уничтожено. Опыт +$1
+^Rice Destroyed\s*\+?(\d+)\s*XP$	Рис уничтожен. Опыт +$1
+^[RS]pecial Rice Destr\s*\+?(\d+)\s*XP$	Особый рис уничтожен. Опыт +$1
+^Sensor Destroyed\s*\+?(\d+)\s*XP$	Датчик уничтожен. Опыт +$1
+^Speaker Destroyed\s*\+?(\d+)\s*XP$	Громкоговоритель уничтожен. Опыт +$1
+^Tent Destroyed\s*\+?(\d+)\s*XP$	Палатка уничтожена. Опыт +$1
+^Tower Destroyed\s*\+?(\d+)\s*XP$	Вышка уничтожена. Опыт +$1
+^Tower Destroyed\s*XP\s*\+?(\d+)$	Вышка уничтожена. Опыт +$1
+^Tunnel Entrance Blocked\s*\+?(\d+)\s*XP$	Вход в тоннель завален. Опыт +$1
+^Unexploded ordnance\s*\+?(\d+)\s*XP$	Неразорвавшийся боеприпас. Опыт +$1
+^Warehouse Destroyed\s*\+?(\d+)\s*X[Pp]$	Склад уничтожен. Опыт +$1
+^Water Tower Destroyed\s*\+?(\d+)\s*XP$	Водонапорная башня уничтожена. Опыт +$1
+^Wire Com Destr\s*\+?(\d+)\s*XP$	Проводная связь прервана. Опыт +$1
+^Workshop destroyed\s*\+?(\d+)\s*XP$	Мастерская уничтожена. Опыт +$1
+^Spider Killed\s*\+?(\d+)\s*XP$	Убит паук. Опыт +$1
+^Body locations reported\s*\+?(\d+)\s*XP$	Координаты тел переданы. Опыт +$1
+^Workshop supplied\s*\+?(\d+)\s*XP$	Припасы доставлены в мастерскую. Опыт +$1
+
+# Припасы, материалы и предметы
+^Criminals Killed:\s*(\d+)$	Убито преступников: $1
+^Crocodile skin:\s*\+(\d+)\$$	Крокодилья кожа: +$1 $
+^Stealing:\s*([\d.,]+)\s*\$$	Украдено: $1 $
+^Supplies in province:\s*([\d.,]+)\s*%$	Припасы в провинции: $1%
+^Supplies destr:\s*([\d.,]+)\s*%$	Уничтожено припасов: $1%
+^Supplies\s*-\s*([\d.,]+)$	Припасы −$1
+^Fuel\s*-\s*([\d.,]+)$	Топливо −$1
+^\+\s*([\d.,]+)\s+Wood$	Древесина +$1
+^\+\s*([\d.,]+)\s+Iron$	Железо +$1
+^Materials picked up:\s*(\d+)$	Собрано материалов: $1
+^Mags \+1, Ammo box:\s*([\d.,]+)$	Магазины +1. В ящике: $1
+^Mags \+1, M113 Ammo:\s*([\d.,]+)$	Магазины +1. Боезапас M113: $1
+^M79 shells \+\s*(\d+)$	Выстрелы для M79 +$1
+^Seeds left total:\s*(\d+)$	Осталось семян: $1
+^Soil PH:\s*([\d.,]+)$	pH почвы: $1
+^Dextro Amp\. Pills:\s*(\d+)$	Декстроамфетамин: $1
+^Ketamoan\. Pills:\s*(\d+)$	Кетамоан: $1
+
+# Захват точки и приборы
+^Taking Victory Point[ \t]*\n\s*(.+)$	Захват точки\n$1
+^Superelevation:\s*(-?[\d.,]+)$	Угол возвышения: $1
+^Range Correction:\s*(-?[\d.,]+)$	Поправка по дальности: $1
+^Range set:\s*(-?[\d.,]+)$	Дальность: $1
+^Elevation:\s*(-?[\d.,]+)$	Угол возвышения: $1
+^Direction\s*:\s*(-?[\d.,]+)$	Направление: $1
+^Calibr\. =\s*(-?[\d.,]+)$	Калибровка: $1
+^Fuse Timer:\s*(\d+)[.,](\d+)$	Взрыватель: $1,$2 с
+^Fuse Timer:\s*(\d+)$	Взрыватель: $1 с
+^(\d+(?:[.,]\d+)?) Kg -frag dmg\.$	$1 кг · защита от осколков
+^(\d+(?:[.,]\d+)?) Kg extra supplies$	$1 кг · доп. припасы
+^(\d+(?:[.,]\d+)?) Kg lightweight$	$1 кг · малый вес
+^Gear:\s*(-?\d+)$	Передача: $1
+
+# Этажи, результаты и показатели
+^Floor:\s*(-?\w+)$	Этаж: $1
+^Points:\s*(\d+)$	Очки: $1
+^Score:\s*(-?[\d.,]+)$	Счёт: $1
+^New High Score:\s*(-?[\d.,]+)!$	Новый рекорд: $1!
+^Targets Hit:\s*(\d+)$	Поражено целей: $1
+^Time left of Sim\.:\s*(.+)$	До конца тренировки: $1
+^Wanted [Ll]vl:\s*(\d+)$	Уровень розыска: $1
+^Nights left in Prison:\s*(\d+)$	Осталось ночей в тюрьме: $1
+^Big rocks turned into little rocks:\s*(\d+)$	Раздроблено камней: $1
+^Tours of duty completed:\s*(\d+)$	Сроков службы завершено: $1
+^Movement Factor:\s*(\d+)%$	Передвижение: $1%
+^Swim Factor:\s*(\d+)%$	Плавание: $1%
+^Recoil Factor:\s*(\d+)%$	Отдача: $1%
+^Expl\.:\s*(.+?), Camo:\s*(.+)$	Защита от взрывов: $1, маскировка: $2
+^Can't change already\. Wait ([\d.,]+)\s*s$	Сейчас сменить нельзя. Подождите $1 с
+^(\d+(?:[.,]\d+)?) ?mm$	$1 мм
+
+# Находки, перемещение и техника
+^(?#target)(.+?) found!$	Найдено: $1!
+^(?#target)Destination:\s*(.+)$	Пункт назначения: $1
+^(?#target)Entering (.+?) Region$	Вы прибыли в регион «$1»
+^(?#target)Equipping (.+?)\s*\.\.\.$	Экипировка: $1…
+^(?#target)Unequipping (.+?)\s*\.\.\.$	Снятие: $1…
+^(?#target)You can't carry mines in (.+)$	$1: перевозить мины нельзя
+^(?#target)(.+?): Low fuel$	$1: мало топлива
+^(?#target)(.+?): No fuel left$	$1: топливо закончилось
+^(?#target)(.+?)\s*out of fuel\. Come back later$	$1: нет топлива. Вернитесь позже
