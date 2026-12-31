@@ -1,0 +1,77 @@
+import tempfile
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import lab
+import run
+
+
+class LabTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.game = self.root / "common/VietnamWar"
+        (self.game / lab.DATA).mkdir(parents=True)
+        (self.game / lab.INFO).write_text("ThoriumGameLab\nVietnam War")
+        self.manifest = self.root / f"appmanifest_{lab.APP}.acf"
+        self.original = f'"appid" "{lab.APP}"\n"installdir" "VietnamWar"\n"buildid" "{lab.BUILD}"\n"StateFlags" "4"'
+        self.manifest.write_text(self.original)
+
+    def test_incomplete_or_wrong_build(self):
+        self.assertEqual(lab.steam_game(self.game),self.game.resolve())
+        for wrong in [self.original.replace(lab.BUILD,"000"),self.original.replace(lab.APP,"000"),
+                      self.original.replace('"4"','"6"'),self.original.replace("VietnamWar","Other")]:
+            self.manifest.write_text(wrong)
+            with self.assertRaises(RuntimeError):
+                lab.steam_game(self.game)
+
+    def test_no_copy_from_another_lab(self):
+        (self.game / lab.INFO).write_text("\n".join(lab.PROFILE))
+        with self.assertRaises(RuntimeError):
+            lab.steam_game(self.game)
+
+    def test_refuse_non_workspace_lab(self):
+        with self.assertRaises(RuntimeError):
+            lab.local_dir(lab.ROOT/"src")
+
+    def test_field_deployment_cannot_substitute_for_loading(self):
+        args = run.argparse.Namespace(game=self.game)
+        for selected, screens, checked, deferred in (
+                (["combat"], ["field.deployment","combat.hud"], ["combat"], False),
+                (["save","combat"], ["field.deployment","combat.hud"], ["combat"], True),
+                (["save","equipment"], ["save.loaded","equipment.tank"], ["save","equipment"], False)):
+            with self.subTest(selected=selected), patch.object(lab,"launch",return_value=False), \
+                    patch.object(run,"analyze",return_value=dict(screens=screens,diagnostic=[],labels=1,
+                                                             errors=[],warnings=[],gaps=[])), \
+                    patch.object(run,"validate_session") as validate:
+                report = run.session(args,self.root,"us","us",selected,100)
+                self.assertEqual(validate.call_args.args[1],checked)
+                self.assertEqual(report["groups"],checked)
+                self.assertEqual(report["deferred_save"],deferred)
+                self.assertFalse(report["seeded"])
+
+    def test_coverage_cache_and_invalidation(self):
+        src = self.root / "locale"
+        src.mkdir()
+        (src/"templates.tsv").write_text("",encoding="utf-8")
+        text = src/"text-menu.tsv"
+        text.write_text("\t\tTest\tТест\n",encoding="utf-8")
+        for name in ("scenes","scene-text","asset-candidates","literals"):
+            (self.root/(name+".jsonl")).write_text('{"file":"level0","source":"Test","path":"StartMenu"}\n')
+        args = run.argparse.Namespace(inventory=self.root,force_coverage=False)
+        with patch.object(run,"QA",self.root/"qa"), patch.object(run,"LOCALE",src):
+            first = run.coverage(args,self.root)
+            self.assertFalse(first["cached"])
+            self.assertTrue(run.coverage(args,self.root)["cached"])
+            text.write_text("\t\tTest\tПроверка\n",encoding="utf-8")
+            changed = run.coverage(args,self.root)
+            self.assertFalse(changed["cached"])
+            self.assertNotEqual(first["file"],changed["file"])
+            args.force_coverage = True
+            self.assertFalse(run.coverage(args,self.root)["cached"])
+
+
+if __name__=="__main__":
+    unittest.main()
