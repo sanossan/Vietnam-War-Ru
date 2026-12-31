@@ -1,2 +1,3 @@
 # В файлах перевода TSV используем окончания строк LF.
 locale/**/*.tsv text eol=lf
+package/licenses/*.txt text eol=lf
