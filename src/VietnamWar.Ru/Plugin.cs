@@ -118,6 +118,8 @@ public sealed class Plugin : BasePlugin
         if (string.IsNullOrWhiteSpace(source))
             return;
         var name = label.name;
+        if (HandleChatInput(label, name, source))
+            return;
         var context = TextContext(label, name, source);
         var replacement = TranslateLabel(scene, context, source);
         if (replacement is not null)
@@ -137,8 +139,10 @@ public sealed class Plugin : BasePlugin
     {
         if (!Russian || !__instance || string.IsNullOrEmpty(__0))
             return;
-        var scene = SceneName;
         var name = __instance.name;
+        if (HandleChatInput(__instance, name, __0))
+            return;
+        var scene = SceneName;
         var context = TextContext(__instance, name, __0);
         var translation = TranslateLabel(scene, context, __0);
         if (translation is not null)
@@ -149,6 +153,16 @@ public sealed class Plugin : BasePlugin
         }
         else
             ObserveText(scene, name, __0);
+    }
+
+    private static bool HandleChatInput(Text label, string name, string source)
+    {
+        // The game reads the original prompt. Keep player input out of the
+        // translation cache and survey log, including when the UI is reopened.
+        if (name != "ChatInputField")
+            return false;
+        EnsureCyrillic(label, source);
+        return true;
     }
 
     private static string? TranslateLabel(string scene, string context, string source)
