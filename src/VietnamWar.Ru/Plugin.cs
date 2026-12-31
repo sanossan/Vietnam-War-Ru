@@ -553,9 +553,16 @@ public sealed class Plugin : BasePlugin
             FitTextWidth(label, translated, Math.Min(rect.rect.width, visibleWidth) - 24, 60);
             return;
         }
+        if (name == "NoRegionUnloadRAMdisclaimerText" && label.transform.parent?.parent?.name == "SettingsGeneralPage2")
+        {
+            // Leave room for descenders in both region settings above the RAM notes.
+            var rect = label.rectTransform;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -338);
+        }
         if (name is "TerrainCratersText" or "TreeDestructionText" or "DayNightText" or "PreLoadRegions"
             or "FullScreenSettingText" or "ViewDistModifier" or "NonStopMusicText" or "LessArtilleryText"
-            or "InvertedFlightControlsText" or "InvertedInfantryControlsText" or "YawRollFlightControlsText" &&
+            or "InvertedFlightControlsText" or "InvertedYaxisFlightControlsText"
+            or "InvertedInfantryControlsText" or "YawRollFlightControlsText" &&
             label.transform.parent?.parent?.name is "SettingsGeneralSettings" or "SettingsGeneralPage2"
                 or "SettingsGraphics" or "SettingsAudio" or "SettingsControlsMenu")
         {
@@ -571,6 +578,15 @@ public sealed class Plugin : BasePlugin
             button.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
             label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
             FitTextWidth(label, translated, buttonWidth - 10, 40);
+            return;
+        }
+        if (name == "Text" && source == "Guidebook" && label.transform.parent?.name == "VietnamGameGuidebookButton")
+        {
+            // Reserve the bottom of the button for «(в разработке)».
+            label.resizeTextForBestFit = false;
+            label.fontSize = 29;
+            var rect = label.rectTransform;
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, 9);
             return;
         }
         if (!label.resizeTextForBestFit && label.fontSize >= 12 && label.verticalOverflow == VerticalWrapMode.Truncate)
