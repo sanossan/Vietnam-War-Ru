@@ -52,6 +52,8 @@ public sealed class Plugin : BasePlugin
             Newspapers.Install(harmony, directory);
         Patch(harmony, AccessTools.PropertySetter(typeof(Text), nameof(Text.text)), nameof(TranslateText));
         Patch(harmony, AccessTools.PropertySetter(typeof(TextMesh), nameof(TextMesh.text)), nameof(TranslateMesh));
+        Patch(harmony, AccessTools.DeclaredMethod(typeof(GameMainUI), nameof(GameMainUI.MapButtonClick)),
+            nameof(TranslateMap), postfix: true);
         LocalizationBehaviour.ScanUiPeriodically = !Patch(harmony,
             AccessTools.DeclaredMethod(typeof(Text), "OnEnable"), nameof(TranslateEnabledText), postfix: true);
         AddComponent<LocalizationBehaviour>();
@@ -83,6 +85,30 @@ public sealed class Plugin : BasePlugin
     }
 
     private static void TranslateEnabledText(Text __instance) => CheckText(__instance, SceneName);
+
+    private static void TranslateMap(GameMainUI __instance)
+    {
+        if (!Russian || !__instance)
+            return;
+        try
+        {
+            // Serialized map labels become visible together, without calling the text setter.
+            // Finish before the camera renders, independently of the world scan's cursor.
+            var map = __instance.Map;
+            if (!map || !map.activeInHierarchy)
+                return;
+            var labels = new Il2CppSystem.Collections.Generic.List<TextMesh>();
+            map.GetComponentsInChildren<TextMesh>(false, labels);
+            string scene = SceneName;
+            int count = labels.Count;
+            for (int i = 0; i < count; i++)
+                CheckMesh(labels[i], scene);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning($"Карта будет переведена при общем обходе сцены: {ex.Message}");
+        }
+    }
 
     internal static void CheckText(Text? label, string scene)
     {
@@ -171,6 +197,21 @@ public sealed class Plugin : BasePlugin
             label.transform.parent?.name is "SkillsUI" or "SkillsUIpage2" or "SkillsUIpage3")
             return Catalog.CharacterSkills;
         return name;
+    }
+
+    internal static void CheckMesh(TextMesh? label, string scene)
+    {
+        if (!label || !label!.gameObject.activeInHierarchy)
+            return;
+        var source = NativeUnity.MeshText(label);
+        if (string.IsNullOrWhiteSpace(source))
+            return;
+        var replacement = Locale.Translate(scene, label.name, source);
+        if (replacement is not null && replacement != source)
+        {
+            NativeUnity.EnsureMeshFont(label, replacement);
+            label.text = replacement;
+        }
     }
 
     private static void TranslateMesh(TextMesh __instance, ref string __0)
@@ -465,7 +506,7 @@ public sealed class LocalizationBehaviour : MonoBehaviour
             if (scanUi)
                 Plugin.CheckText(item?.TryCast<Text>(), scanScene);
             else
-                CheckMesh(item?.TryCast<TextMesh>());
+                Plugin.CheckMesh(item?.TryCast<TextMesh>(), scanScene);
             if (Stopwatch.GetTimestamp() >= deadline)
                 break;
         }
@@ -477,18 +518,4 @@ public sealed class LocalizationBehaviour : MonoBehaviour
         }
     }
 
-    private void CheckMesh(TextMesh? label)
-    {
-        if (!label || !label!.gameObject.activeInHierarchy)
-            return;
-        var source = NativeUnity.MeshText(label);
-        if (string.IsNullOrWhiteSpace(source))
-            return;
-        var replacement = Plugin.Locale.Translate(scanScene, label.name, source);
-        if (replacement is not null && replacement != source)
-        {
-            NativeUnity.EnsureMeshFont(label, replacement);
-            label.text = replacement;
-        }
-    }
 }
