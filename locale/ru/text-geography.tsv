@@ -99,6 +99,22 @@
 		Entering U.S.A.	Вход в США
 		Entering U.S.S.R.	Вход в СССР
 
+# Предварительная загрузка регионов
+		Loading Mekong...(1/5)	Загрузка дельты Меконга… (1/5)
+		Loading Saigon...(2/5)	Загрузка Сайгона… (2/5)
+		Loading C.Highlands...(3/5)	Загрузка Центрального нагорья… (3/5)
+		Loading DMZ...(4/5)	Загрузка ДМЗ… (4/5)
+		Loading S.Highlands...(5/5)	Загрузка Южного нагорья… (5/5)
+		Loading Mekong...(1/9)	Загрузка дельты Меконга… (1/9)
+		Loading Saigon...(2/9)	Загрузка Сайгона… (2/9)
+		Loading C.Highlands...(3/9)	Загрузка Центрального нагорья… (3/9)
+		Loading DMZ...(4/9)	Загрузка ДМЗ… (4/9)
+		Loading S.Highlands...(5/9)	Загрузка Южного нагорья… (5/9)
+		Loading Laos...(6/9)	Загрузка Лаоса… (6/9)
+		Loading N. Vietnam...(7/9)	Загрузка Северного Вьетнама… (7/9)
+		Loading Cambodia...(8/9)	Загрузка Камбоджи… (8/9)
+		Loading Laos S...(9/9)	Загрузка юга Лаоса… (9/9)
+
 # Краткие названия провинций
 		An Giang	Анзянг
 		An Xuyen	Ансюен
@@ -483,14 +499,33 @@
 		Zelenyi Yar	Зелёный Яр
 
 # США
+		Department Store C.	Центральный универмаг
+		Kansota Highschool	Старшая школа Кансоты
+		KCPD East	Восточный участок полиции
+		KCPD South	Южный участок полиции
+		KCPD West	Западный участок полиции
+		South Road	Южная дорога
+		State Capitol Building	Капитолий штата
+		E. Church	Восточная церковь
+		N. Church	Северная церковь
+		S. Church	Южная церковь
+		W. Church	Западная церковь
+		7 Banners Theme Park	Парк семи знамён
+		7 Banners Themepark	Парк семи знамён
 		Asspen	Аспен
 		Bear Creek	Бэр-Крик
 		Big Rock City	Биг-Рок-Сити
 		Big RockCity	Биг-Рок-Сити
+		Big Rock Intl. Airport	Международный аэропорт Биг-Рока
 		Bogtown	Богтаун
+		Bus Terminal	Автовокзал
+		Canadian Border	Граница с Канадой
+		Candadian Border	Граница с Канадой
 		Coloradaho Springs	Колорадахо-Спрингс
 		Coloradaho Srpings	Колорадахо-Спрингс
+		Container Port	Контейнерный порт
 		Cornville	Корнвилл
+		Downtown	Центр города
 		Elkhorn	Элкхорн
 		Fort Yellowrock	Форт-Йеллоурок
 		Grand Junction	Гранд-Джанкшен
@@ -498,6 +533,12 @@
 		Hoghaven	Хогхейвен
 		Hope	Хоуп
 		Hope, W. Ashington	Хоуп, Зап. Ашингтон
+		K.C. Bus Terminal	Автовокзал Кансота-Сити
+		K.C. Intl. Airport	Международный аэропорт Кансота-Сити
+		Kansota Downtown	Центр Кансота-Сити
+		Kansota Field	Кансота-Филд
+		Kansota Speedway	Автодром Кансоты
+		Kansota State Penitentiary	Тюрьма штата Кансота
 		La Puerta	Ла-Пуэрта
 		Meadow Junction	Медоу-Джанкшен
 		Montsilvia	Монтсильвия
@@ -508,6 +549,7 @@
 		Ruby Beach	Руби-Бич
 		San Caliente	Сан-Кальенте
 		Seaportle	Сипортл
+		Seaportle Intl. Airport	Международный аэропорт Сипортла
 		Silbercup	Зильберкап
 		Silver Creek	Силвер-Крик
 		South Hood	Саут-Худ
@@ -516,6 +558,7 @@
 		Southside Estates	Саутсайд-Эстейтс
 		Timber Town	Тимбер-Таун
 		Twin Lakes	Твин-Лейкс
+		U.S. Border	Граница с США
 		West Palestine	Уэст-Палестайн
 		Westhood	Уэстхуд
 
@@ -705,3 +748,114 @@
 		Graystone\nNational Park	Национальный парк\nГрейстоун
 		Fort Cheyenne	Форт Шайенн
 		Pine Creek Hippie\nAutonomous Zone\n(PCHAZ)	Автономная зона\nхиппи Пайн-Крика\n(PCHAZ)
+
+# Карта США
+		Airfield	Аэродром
+		7 BANNERS\nTHEME PARK	ПАРК СЕМИ\nЗНАМЁН
+		?\n(Rumours)	?\n(Слухи)
+		Battle of\nKansota City\nCivil War\nMemorial Park	Мемориальный парк\nбитвы за Кансота-Сити\nв годы Гражданской\nвойны
+		Big Rock\nBreweries	Пивоварни\nБиг-Рока
+		Big Rock\nInternational\nAirport	Международный\nаэропорт\nБиг-Рока
+		Big Rock Bar	Бар «Биг-Рок»
+		Bus\n(Hope)	Автобус\n(Хоуп)
+		Bus\nTerminal	Автобусный\nвокзал
+		Central\nStation	Центральный\nвокзал
+		CONFEDERACY	КОНФЕДЕРАЦИЯ
+		Civil War Train Museum	Музей поездов времён Гражданской войны
+		Entrence	Вход
+		FORT	ФОРТ
+		FORT BAGUETTE	ФОРТ БАГЕТ
+		FORT FROMAGE	ФОРТ ФРОМАЖ
+		FORT GRENOUILLE	ФОРТ ГРЕНУЙ
+		FORT SAN SIESTA	ФОРТ САН-СИЕСТА
+		FORT YANKEE	ФОРТ ЯНКИ
+		FRANCE	ФРАНЦИЯ
+		SPAIN	ИСПАНИЯ
+		UNION	СОЮЗ
+		INDIANS	ИНДЕЙЦЫ
+		WILD WEST	ДИКИЙ ЗАПАД
+		OIL DERRICK	НЕФТЯНАЯ ВЫШКА
+		MAIN BUILDING	ГЛАВНОЕ ЗДАНИЕ
+		PARKING E.	P (В)
+		PARKING W.	P (З)
+		Federal Building	Федеральное здание
+		Kansota City\nFederal Building	Федеральное здание\nКансота-Сити
+		Frontier Fort	Пограничный форт
+		Frontier Fort Ruin	Руины пограничного форта
+		Greensburg Road	Гринсбург-Роуд
+		Hippie\nFestival	Фестиваль\nхиппи
+		W. Hoodstock\nFestival	Фестиваль\n«Уэст-Худсток»
+		Indian Camp	Лагерь индейцев
+		Kansota City\nInternational\nAirport	Международный\nаэропорт\nКансота-Сити
+		Kansota State\nPenitentiary	Тюрьма штата\nКансота
+		New Texico State\nPenitentiary	Тюрьма штата\nНью-Тексико
+		State\nPenitentiary	Тюрьма\nштата
+		Learingstone Law	Адвокатское бюро «Лирингстон»
+		Schlomberg,\nGoldbein and\nSchuldenstein	Шломберг,\nГольдбейн и\nШульденштейн
+		Schlomberg, Goldbein and Schuldenstein	Шломберг, Гольдбейн и Шульденштейн
+		Northdale Station	Станция Нортдейл
+		Westhood Depot	Депо Уэстхуд
+		Oil Refinary	НПЗ
+		Parents' Farm	Ферма родителей
+		Penal Pine Plantation	Сосновая плантация при тюрьме
+		Pig Farm	Свиноферма
+		Restricted\nMilitary\nArea	Закрытая\nвоенная\nзона
+		Road Tunnel	Автомобильный тоннель
+		Seaportle\nInternational\nAirport	Международный\nаэропорт\nСипортла
+		Spanish Hilltop\nRuins	Испанские руины\nна холме
+		Spanish Mission\nRuin	Руины\nиспанской миссии
+		Spanish Village\nRuin	Руины\nиспанской деревни
+		Town	Городок
+		U.S. Border Patrol	Пограничная служба США
+	MRF_Base	MRF	Речная флотилия
+	AB	AB	Авиабаза
+	PoliceDispatchMarker	Police Dispatch	Вызов полиции
+
+# Аэропорты и карта Гавайев
+		Airport	Аэропорт
+		International Airport	Международный аэропорт
+		Army\nNational Guard\nArmory	Арсенал\nНациональной\nгвардии
+		Bank of Hawaii	Банк Гавайев
+		Bellows\nAir Force Station	База ВВС\nБеллоуз
+		Bradshaw Army Base	Армейская база Брэдшоу
+		Coast Guard\nStation Maui	Пост береговой охраны\nна Мауи
+		Dole Plantation	Плантация Доул
+		Hawaii State\nCapitol	Капитолий\nштата Гавайи
+		Hawaii State\nPenitentiary	Тюрьма штата\nГавайи
+		Hickam\nAir Force Base	Авиабаза\nХикам
+		Kara Village \n(Training)	Деревня Кара\n(обучение)
+		Kona International Airport	Международный аэропорт Кона
+		Lanai\nAirport	Аэропорт\nЛанаи
+		Molokai\nAirport	Аэропорт\nМолокаи
+		Lualualei\nWeapons Depot	Склад вооружений\nЛуалуалеи
+		West Loch\nWeapons Depot	Склад вооружений\nУэст-Лок
+		Makaha Ridge PMRF	Ракетный полигон Макаха-Ридж
+		Pacific Missile Range Facility,\nBarking Sands	Тихоокеанский ракетный полигон\nБаркинг-Сэндс
+		Marine Corps\nAir Station Kaneohe Bay	Авиабаза морской пехоты\nКанеохе-Бей
+		Mauna Kea\nBeach Hotel	Отель\n«Мауна-Кеа-Бич»
+		The Loyal\nHawaiian Hotel	Отель\n«Лоял Гавайан»
+		The Reef	Отель «Риф»
+		The Waikikikian	Отель «Вайкикикиан»
+		National\nHistoric\nSite	Национальный\nисторический\nпамятник
+		Night\nClub	Ночной\nклуб
+		Patriot\nArsenal	Оружейная лавка\n«Патриот»
+		Patriot Arsenal	Оружейная лавка «Патриот»
+
+# Карта Сибири
+		(Vorkutlag Correctional\nLabor Camp)	(Исправительно-трудовой\nлагерь Воркутлаг)
+		140th Km\nCorrectional\nLabor Camp	Исправительно-\nтрудовой лагерь\n140-й километр
+		Idyakha\nCorrectional\nLabor Camp	Исправительно-\nтрудовой лагерь\nИдьяха
+		Limbyayakha\nCorrectional\nLabor Camp	Исправительно-\nтрудовой лагерь\nЛимбяяха
+		Ob\nCorrectional\nLabor Camp	Исправительно-\nтрудовой лагерь\nОбь
+		Coal Mine	Угольная шахта
+		Coal Plant	Угольная фабрика
+		Komi Republic / Yamalo-Nenets Autonomous Okrug	Республика Коми / Ямало-Ненецкий автономный округ
+
+# Подписи на карте
+		DOCKS	ДОКИ
+		MIG17	МиГ-17
+		MIG21	МиГ-21
+		POTENTIAL U.S. CITIZEN	КАНДИДАТ НА ГРАЖДАНСТВО США
+		POWER PLANT	ЭЛЕКТРОСТАНЦИЯ
+		RADAR	РЛС
+		WAREHOUSE	СКЛАД
