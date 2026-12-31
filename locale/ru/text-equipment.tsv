@@ -181,6 +181,18 @@
 		Ammo: 10	Боезапас: 10
 		anti pers	противопехотный
 		Anti Tank	Противотанковое
+		AK47	АК-47
+		DP27	ДП-27
+		PTRD-41	ПТРД-41
+		RPK	РПК
+		Owen Gun	ПП Оуэна
+		AK-47	АК-47
+		AKM	АКМ
+		RPG2	РПГ-2
+		PPSh	ППШ
+		PPSh-41	ППШ-41
+		SG-43	СГ-43
+		DShK	ДШК
 		anti tank	противотанковый
 		AP\nMine	Противопехотная\nмина
 		Artillery	Артиллерия
@@ -401,3 +413,146 @@
 		Win. M70	Винчестер M70
 	CharacterInfoUI/Equipment	XM202 FLASH	Реактивный огнемёт XM202 FLASH
 	CharacterInfoUI/Equipment	XM41E2 Redeye	ПЗРК XM41E2 Redeye
+
+# Особые предметы и полевые наставления
+		Ammo Pouch	Подсумок
+		Amulet of the Clouds	Амулет облаков
+		Amulet of the Moon	Амулет луны
+		Amulet of the Sky	Амулет неба
+		Amulet of the Sun	Амулет солнца
+		Amulet of the Tiger	Амулет тигра
+		Buddha Statue	Статуэтка Будды
+		Champa Ruin Fragment	Обломок из руин Тямпы
+		Coloradaho Postcard	Открытка из Колорадахо
+		Hawaii Postcard	Открытка с Гавайев
+		Kansota Postcard	Открытка из Кансоты
+		New Texico Postcard	Открытка из Нью-Тексико
+		Ohiowa Postcard	Открытка из Огайовы
+		Cross Silver	Серебряный крест
+		Cross, silver	Серебряный крест
+		Cross Wood	Деревянный крест
+		Cross, Wood	Деревянный крест
+		Dextroamp Pills	Декстроамфетамин
+		DextroAmp Pills	Декстроамфетамин
+		Face Paint Stick	Грим
+		FIeld Manual 11-22	Наставление 11-22
+		FIeld Manual 21-150	Наставление 21-150
+		FIeld Manual 21-75	Наставление 21-75
+		FIeld Manual 21-76	Наставление 21-76
+		FIeld Manual 22-10	Наставление 22-10
+		FIeld Manual 23-30	Наставление 23-30
+		FIeld Manual 23-31	Наставление 23-31
+		FIeld Manual 23-35	Наставление 23-35
+		FIeld Manual 23-85	Наставление 23-85
+		FIeld Manual 24-18	Наставление 24-18
+		FIeld Manual 31-16	Наставление 31-16
+		FIeld Manual 4-25	Наставление 4-25
+		FIeld Manual 5-15	Наставление 5-15
+		FIeld Manual 5-25	Наставление 5-25
+		Field Manual 10-412	Наставление 10-412
+		Field Manual 23-9	Наставление 23-9
+		Field Manual 31-21	Наставление 31-21
+		Field Manual 7-15	Наставление 7-15
+		Field Manual 9-6	Наставление 9-6
+		Field Manual AH1G	Наставление AH1G
+		Field Manual H13	Наставление H13
+		Field Manual OH6	Наставление OH6
+		French Cookbook	Французская кухня
+		Game Manual	Руководство по игре
+		Hand Grenade Pouch	Подсумок для гранат
+		Imp. Jungle Boots	Улучшенные ботинки
+		Khmer Artifact	Кхмерский артефакт
+		M79 Ammo Pouch	Подсумок для M79
+		Mosquito Spray	Спрей от комаров
+		NVA Propaganda Book	Агитброшюра ВНА
+		NVA Training Manual	Учебник ВНА
+		Painkillers	Обезболивающее
+		Playboob Magazine	Журнал Playboob
+		Rabbits Foot	Кроличья лапка
+		Running Shoes	Беговые кроссовки
+		Sharpening Stone	Точильный камень
+		Shiva Statue	Статуэтка Шивы
+		Snake Bite Kit	Набор от укусов змей
+		Super Glue Spray	Клей-спрей
+		Thors Hammer chain	Подвеска «Молот Тора»
+		Thors Hammer	Молот Тора
+		Toolbox	Ящик с инструментами
+		Tourniquet	Жгут
+		Viet. Phrase Book	Вьетнамский разговорник
+		Vietnamese Phrase Book	Вьетнамский разговорник
+		Vitamin Pills	Витамины
+		Rocketstrap	Реактивный ранец
+		Field Manual AH1G Cobra	Наставление «AH1G Cobra»
+		Field Manual Ammo Supply	Наставление «Снабжение боеприпасами»
+		Field Manual Army Recipes	Наставление «Армейские рецепты»
+		Field Manual Counter Guerrilla	Наставление «Борьба с партизанами»
+		Field Manual Explosives	Наставление «Взрывчатые вещества»
+		Field Manual Field Fortifications	Наставление «Полевые укрепления»
+		Field Manual First Aid	Наставление «Первая помощь»
+		Field Manual Grenades	Наставление «Гранаты»
+		Field Manual Guerrilla Warfare	Наставление «Партизанская война»
+		Field Manual H13 Sioux	Наставление «H13 Sioux»
+		Field Manual Hand Combat	Наставление «Рукопашный бой»
+		Field Manual Leadership	Наставление «Лидерство»
+		Field Manual M2 Mortar	Наставление «Миномёт M2»
+		Field Manual M79	Наставление «Гранатомёт M79»
+		Field Manual Marksmanship	Наставление «Меткая стрельба»
+		Field Manual OH6A Little bird	Наставление «OH6A Little Bird»
+		Field Manual Radio Comms.	Наставление «Радиосвязь»
+		Field Manual Rocketstrap	Наставление «Реактивный ранец»
+		Field Manual Scouting	Наставление «Разведка»
+		Field Manual Signal Ops.	Наставление «Служба связи»
+		Field Manual Squads	Наставление «Действия отделения»
+		Field Manual Survival	Наставление «Выживание»
+		Field Manual XM148	Наставление «XM148»
+
+# Сокращения и названия снаряжения
+		Barb.	Штанга
+		Cam	Фотоап.
+		Crossb.	Арбалет
+		Dyna	Динам.
+		Ham.	Молоток
+		Mach.	Мачете
+		Molot.	Кокт. М.
+		Picka	Кирка
+		Pickaxe	Кирка
+		Sap.C.	Подр. зар.
+		Sens	Датчик
+		Weld	Сварка
+		Hoe	Мотыга
+		Barbell	Штанга
+		Backpack	Рюкзак
+		Civ. clothes	Гражд. одежда
+		Straw hat	Соломенная шляпа
+		-frag dmg.	−Урон от осколков
+		extra supplies	доп. припасы
+		lightweight	облегчённый
+		M1 Carb	Карабин M1
+		M1 Carbine	Карабин M1
+		RPD	РПД
+		SKS	СКС
+		SVD	СВД
+		TT-33	ТТ-33
+		Mosin	Винтовка Мосина
+		SuprGlue	Клей
+		Syringe	Шприц
+		TM46 Mine	Мина ТМ-46
+	NameText	IR	ИК
+	EffectHint	General purpose	Универсальный
+	EmptyText	Empty	Пусто
+	WeaponNameText (1)	Deploy	Развернуть
+
+# Подсказки к оружию и бронежилетам
+		(Owned)	(Куплено)
+		(MCLOS) ATGM	ПТУР (ручное наведение)
+		40mm HE	40 мм (Ф)
+		66mm HEAT	66 мм (Кум.)
+		90mm HE	90 мм (Ф)
+		LMB:\nDetonate	ЛКМ:\nвзорвать
+		Cut Grass:\nLook down +LMB	Срезать траву:\nвзгляд вниз + ЛКМ
+		Cut Trees:\nAlt +LMB	Рубить деревья:\nAlt + ЛКМ
+		Jacket, 1 Lbs\nNo Effect	Куртка, 1 фнт.\nБез эффекта
+		M1 Helmet, 3 Lbs\n-Explosive. Dmg	Каска M1, 3 фнт.\n−Урон от взрывов
+		Trousers, 1 Lbs\nNo Effect	Брюки, 1 фнт.\nБез эффекта
+		Absorbs full bullet dmg until it has decayed to 0% condition.\nAfter that it absorbs 25% of bullet dmg.\nIt also provides partial leg coverage.\n\nProtection against explosive dmg is half that of M55 Flak Jacket,\nincluding at 0% condition.\n\n\nIf already owned, pressing G\nwill repair it for 40$	До полного износа поглощает весь урон от пуль.\nЗатем поглощает 25% урона от пуль.\nЧастично прикрывает ноги.\n\nОт взрывов защищает вдвое слабее бронежилета M55,\nв том числе при состоянии 0%.\n\n\nЕсли бронежилет уже куплен, нажмите G,\nчтобы починить его за 40 $
+		Absorbs full bullet dmg until it has decayed to 0% condition.\nAfter that it absorbs 25% of bullet dmg.\nIt has 2x HP durability compared to T61-5.\nIt also provides partial leg coverage.\n\nProtection against explosive dmg is 25% of M55 Flak Jacket,\nincluding at 0% condition.\n\n\nIf already owned, pressing G\nwill repair it for 100$	До полного износа поглощает весь урон от пуль.\nЗатем поглощает 25% урона от пуль.\nВдвое прочнее бронежилета T61-5.\nЧастично прикрывает ноги.\n\nОт взрывов защищает вчетверо слабее бронежилета M55,\nв том числе при состоянии 0%.\n\n\nЕсли бронежилет уже куплен, нажмите G,\nчтобы починить его за 100 $
