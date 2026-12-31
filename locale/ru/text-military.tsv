@@ -90,8 +90,8 @@ StartMenu		N.V.A.F.	ВВС ДРВ
 	GeneralInfo/MainText	Cam Ranh Port Facility	Порт Камрань
 	GeneralInfo/MainText	Chu Lai Base Camp	База Чулай
 		Command Outpost	Командный пост
-	GeneralInfo/MainText	Con Thien Combat Base	Боевая база Контхиен
-	GeneralInfo/MainText	Con Tien Combat Base A4	Боевая база Контхиен A4
+	GeneralInfo/MainText	Con Thien Combat Base	Боевая база Контхьен
+	GeneralInfo/MainText	Con Tien Combat Base A4	Боевая база Контхьен A4
 	GeneralInfo/MainText	Cu Chi Base Camp	База Кути
 	GeneralInfo/MainText	Danang Base Camp	База Дананг
 	GeneralInfo/MainText	Danang Basecamp	База Дананг
@@ -203,3 +203,25 @@ StartMenu	DeploymentBaseDisplayText	Tay Ninh	Тэйнинь
 		U.S. Army, Armored Cav. M113ACAV deployment, South Vietnam:	Армия США. Бронекавалерийские части на M113 ACAV в Южном Вьетнаме:
 		U.S. Army, Infantry deployment, South Vietnam:	Армия США. Пехотные части в Южном Вьетнаме:
 		U.S. Marine Corps, deployment, South Vietnam:	Корпус морской пехоты США в Южном Вьетнаме:
+
+# Звания ВВС и морской пехоты
+		Airman	Рядовой ВВС
+	CommanderNameText	Airman	Рядовой ВВС
+		Airman First Class	Рядовой ВВС первого класса
+	CommanderNameText	Airman First Class	Рядовой ВВС первого класса
+		Senior Airman	Старший рядовой ВВС
+	CommanderNameText	Senior Airman	Старший рядовой ВВС
+		Technical Sergeant	Техник-сержант
+	CommanderNameText	Technical Sergeant	Техник-сержант
+		Senior Master Sergeant	Старший мастер-сержант
+	CommanderNameText	Senior Master Sergeant	Старший мастер-сержант
+		Chief Master Sergeant	Главный мастер-сержант
+	CommanderNameText	Chief Master Sergeant	Главный мастер-сержант
+		Command Chief Master Sergeant	Главный мастер-сержант командования
+	CommanderNameText	Command Chief Master Sergeant	Главный мастер-сержант командования
+		Lance Corporal	Младший капрал
+	CommanderNameText	Lance Corporal	Младший капрал
+		Gunnery Sergeant	Комендор-сержант
+	CommanderNameText	Gunnery Sergeant	Комендор-сержант
+		Master Gunnery Sergeant	Мастер-комендор-сержант
+	CommanderNameText	Master Gunnery Sergeant	Мастер-комендор-сержант
