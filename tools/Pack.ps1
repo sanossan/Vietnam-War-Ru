@@ -39,7 +39,8 @@ $licenseFiles = & "$PSScriptRoot/Get-LicenseFiles.ps1" -LoaderZip $LoaderZip
 
 $stage = Join-Path $repo ('.work/package-' + [guid]::NewGuid().ToString('N'))
 $payload = Join-Path $stage 'payload'
-$pluginDirectory = Join-Path $payload 'BepInEx/plugins/VietnamWar.Ru'
+$pluginPath = 'BepInEx/plugins/VietnamWar.Ru'
+$pluginDirectory = Join-Path $payload $pluginPath
 Expand-Archive -LiteralPath $LoaderZip -DestinationPath $payload
 $licenseDirectory = Join-Path $payload 'VietnamWar.Ru.Licenses'
 New-Item -ItemType Directory -Path "$licenseDirectory/sources" | Out-Null
@@ -60,6 +61,21 @@ Copy-Item -LiteralPath $Plugin -Destination (Join-Path $pluginDirectory 'Vietnam
 Copy-Item -Recurse -LiteralPath (Join-Path $repo 'locale/ru') -Destination $pluginDirectory
 & $Python (Join-Path $PSScriptRoot 'Newspapers.py') (Join-Path $pluginDirectory 'ru/newspapers')
 if ($LASTEXITCODE) { throw 'Не удалось сверстать газетные полосы.' }
+
+# Existing BepInEx installations only need our plugin. Snapshot it before adding Update.exe.
+$pluginRoot = Join-Path $stage 'plugin-only'
+$standalone = Join-Path $pluginRoot $pluginPath
+New-Item -ItemType Directory -Path $standalone | Out-Null
+foreach ($name in 'VietnamWar.Ru.dll', 'ru') {
+    Copy-Item -LiteralPath (Join-Path $pluginDirectory $name) -Destination $standalone -Recurse
+}
+foreach ($name in 'LICENSE', 'LICENSE.ru.md') {
+    Copy-Item -LiteralPath (Join-Path $licenseDirectory $name) -Destination $standalone
+}
+Copy-Item -LiteralPath (Join-Path $repo 'package/Manual/Plugin.txt') -Destination (Join-Path $standalone 'README.txt')
+$pluginZip = Join-Path $stage 'plugin.zip'
+[IO.Compression.ZipFile]::CreateFromDirectory($pluginRoot, $pluginZip, [IO.Compression.CompressionLevel]::Optimal, $false)
+
 $configDirectory = Join-Path $payload 'BepInEx/config'
 New-Item -ItemType Directory -Force -Path $configDirectory | Out-Null
 @('[IL2CPP]', 'UnityBaseLibrariesSource =', '', '[Logging.Console]', 'Enabled = false') |
@@ -100,8 +116,9 @@ $target = [IO.Path]::GetFullPath($Destination)
 $targetDirectory = Split-Path -Parent $target
 New-Item -ItemType Directory -Force -Path $targetDirectory | Out-Null
 $setupTarget = Join-Path $targetDirectory $setupName
-$manualTarget = Join-Path $targetDirectory ([IO.Path]::GetFileNameWithoutExtension($target) + '-Manual.zip')
-Copy-Item -LiteralPath $setup -Destination $setupTarget -Force
+$baseName = [IO.Path]::GetFileNameWithoutExtension($target)
+$manualTarget = Join-Path $targetDirectory "$baseName-Manual.zip"
+$pluginTarget = Join-Path $targetDirectory "$baseName-Plugin.zip"
 # The EXE already embeds the original payload and handles Unity libraries itself.
 $bootstrap = Join-Path $payload 'BepInEx/core/VietnamWar.Manual.dll'
 & $compiler /nologo /target:library /platform:x64 /optimize+ "/out:$bootstrap" (Join-Path $repo 'package/Manual/Entrypoint.cs')
@@ -111,9 +128,12 @@ if (!$config.Contains($originalTarget)) { throw 'Не найден путь за
 [IO.File]::WriteAllText($doorstopConfig, $config.Replace($originalTarget, 'target_assembly = BepInEx\core\VietnamWar.Manual.dll'))
 $manualZip = Join-Path $stage 'manual.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($payload, $manualZip, [IO.Compression.CompressionLevel]::Optimal, $false)
+& "$PSScriptRoot/Test-PluginArchive.ps1" -ManualArchive $manualZip -PluginArchive $pluginZip
+Copy-Item -LiteralPath $setup -Destination $setupTarget -Force
 Copy-Item -LiteralPath $manualZip -Destination $manualTarget -Force
+Copy-Item -LiteralPath $pluginZip -Destination $pluginTarget -Force
 Move-Item -LiteralPath $archive -Destination $target -Force
-Get-Item -LiteralPath $setupTarget, $target, $manualTarget
+Get-Item -LiteralPath $setupTarget, $target, $manualTarget, $pluginTarget
 if ($SigningKey) {
     $metadata = [ordered]@{
         schema = 1; minimumClient = 1; tag = "v$releaseVersion"; name = $setupName
