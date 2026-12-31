@@ -46,8 +46,8 @@ internal sealed class Catalog
             var pattern = new Regex(row[0], RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(25));
             // Regex comments are understood by both .NET and tools/Coverage.py.
             bool hasTarget = row[0].StartsWith("^(?#target)", StringComparison.Ordinal);
-            if (hasTarget && (pattern.GetGroupNumbers().Length != 2 || !row[1].Contains("$1")))
-                throw new FormatException($"templates.tsv: expected a single target in {row[0]}");
+            if (hasTarget && (!pattern.GetGroupNumbers().Contains(1) || !row[1].Contains("$1")))
+                throw new FormatException($"templates.tsv: expected a target in group 1 in {row[0]}");
             templates.Add((pattern, row[1], hasTarget));
         }
 
@@ -147,7 +147,13 @@ internal sealed class Catalog
             if (!match.Success)
                 continue;
             if (hasTarget)
-                return translated.Replace("$1", MissionTarget(match.Groups[1].Value.Trim()));
+            {
+                var name = MissionTarget(match.Groups[1].Value.Trim());
+                if (match.Groups.Count == 2)
+                    return translated.Replace("$1", name);
+                // Preserve literal dollar signs in names while expanding the other captures.
+                return match.Result(translated.Replace("$1", name.Replace("$", "$$")));
+            }
             return match.Result(translated);
         }
         if (objectName is "InventoryMainText" or CharacterSummary or CharacterSkills ||
