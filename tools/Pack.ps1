@@ -35,15 +35,17 @@ if ($SigningKey) {
     }
 }
 $repo = Split-Path -Parent $PSScriptRoot
-if ((Get-FileHash -LiteralPath $LoaderZip -Algorithm SHA256).Hash -ne
-    '616EC7EB06CF11B2A0000E8FCEF04D1B12BB58E84A2E0BDAC9523234FC193CEB') {
-    throw 'Не совпала контрольная сумма BepInEx 6.0.0-pre.2 для IL2CPP x64.'
-}
+$licenseFiles = & "$PSScriptRoot/Get-LicenseFiles.ps1" -LoaderZip $LoaderZip
 
 $stage = Join-Path $repo ('.work/package-' + [guid]::NewGuid().ToString('N'))
 $payload = Join-Path $stage 'payload'
 $pluginDirectory = Join-Path $payload 'BepInEx/plugins/VietnamWar.Ru'
 Expand-Archive -LiteralPath $LoaderZip -DestinationPath $payload
+$licenseDirectory = Join-Path $payload 'VietnamWar.Ru.Licenses'
+New-Item -ItemType Directory -Path "$licenseDirectory/sources" | Out-Null
+foreach ($file in $licenseFiles) {
+    Copy-Item -LiteralPath $file.Path -Destination (Join-Path $licenseDirectory $file.Name)
+}
 # Steam can inherit DOORSTOP_DISABLE when the game starts the Steam client.
 $doorstopConfig = Join-Path $payload 'doorstop_config.ini'
 $config = [IO.File]::ReadAllText($doorstopConfig)
@@ -89,6 +91,9 @@ $source = @(Get-ChildItem -LiteralPath (Join-Path $repo 'package') -Filter '*.cs
 if ($LASTEXITCODE) { throw "Не удалось собрать установщик. Код компилятора $LASTEXITCODE." }
 
 Copy-Item -LiteralPath (Join-Path $repo 'README.md') -Destination $release
+foreach ($name in 'LICENSE', 'LICENSE.ru.md') {
+    Copy-Item -LiteralPath (Join-Path $repo $name) -Destination $release
+}
 $archive = Join-Path $stage 'release.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($release, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)
 $target = [IO.Path]::GetFullPath($Destination)
