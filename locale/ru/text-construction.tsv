@@ -16,7 +16,7 @@
 		Destr	Снести
 		Destroy Building!	Снести здание!
 		Dig	Копать
-		Drop\nConstr.\nSupplies	Выложить\nстройматериалы
+		Drop\nConstr.\nSupplies	Выложить\nприпасы
 		Electricity	Электричество
 		Electricity:	Электричество:
 		Enter\nTunnel	Войти в\nтоннель
@@ -300,3 +300,9 @@
 		Too low to level	Участок слишком низкий для выравнивания
 		Refueling completed	Заправка завершена
 		No more Claymores	Мины «Клеймор» закончились
+
+# Программа защищённых деревень и развёртывание базы
+		Strategic\nHamlet\nProgram	Программа\nзащищённых\nдеревень
+		#Defensive Perimeter\n#Guard Towers\n#Radio Station\n\n#Max. 1 per Province\n#Less VC subversion\n#Loyalty decrease in province	#Оборонительный периметр\n#Сторожевые вышки\n#Радиостанция\n\n#Не более 1 на провинцию\n#Меньше диверсий ВК\n#Снижается поддержка населения
+		G: Setup as Base	G: развернуть базу
+		H: Setup as Base	H: развернуть базу
