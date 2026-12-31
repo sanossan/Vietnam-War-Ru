@@ -524,3 +524,37 @@
 	HanoiHilton	Hoa Lo Prison\nPOW camp	Тюрьма Хоало\nЛагерь военнопленных
 	COSVN_HQHint	Central Office for South Vietnam	Центральное управление Южного Вьетнама
 	BaseName	Tank Base	Танковая база
+
+# Объекты на карте
+		108 Factory	Завод № 108
+		ABANDONED\nGOLD MINE	ЗАБРОШЕННЫЙ\nЗОЛОТОЙ РУДНИК
+		Cat Bi Airfield	Аэродром Катби
+		Dong Hoi Air Base	Авиабаза Донгхой
+		Gia Lam Air Base	Авиабаза Зялам
+		Tho Xuan Air Base	Авиабаза Тхосуан
+		Vinh Air Base	Авиабаза Винь
+		Factory	Завод
+		Hon Gai\nCoal Mine	Угольная шахта\nХонгай
+		Mao Khe\nCoal Mine	Угольная шахта\nМаокхе
+		Khmer R. Camp	Лагерь красных кхмеров
+		Khmer R. re-education Camp	Лагерь перевоспитания красных кхмеров
+		Kinh Mon\nIron And Steel\nComplex	Металлургический\nкомбинат\nКиньмон
+		Long\nBien\nArsenal	Арсенал\nЛонгбьен
+		Long Bien Bridge	Мост Лонгбьен
+		Than Hoa Bridge	Мост Тханьхоа
+		Navy\nBase	Военно-морская\nбаза
+VietnamMain	NavyBaseHaiphong	Navy\nBase	База\nВМС
+		Oil\nTerminal	Нефтяной\nтерминал
+		Port	Порт
+		Power Plant	Электростанция
+		Rail Yard	Сортировочная станция
+VietnamMain	RailYardS	Rail Yard	Сорт. ст.
+		SA2\nSAM site	Позиция ЗРК\nSA-2
+		T R A I N I N G\nV I L L A G E (US)	У Ч Е Б Н А Я\nД Е Р Е В Н Я (США)
+		Textile\nFactory	Текстильная\nфабрика
+		Thành Công Barracks	Казармы Тханьконг
+		REPUBLIC OF	РЕСПУБЛИКА
+# На карте название разбито на три объекта. В русском предлог не нужен, вместо Of оставлена пустая строка.
+VietnamMain	Republic	REPUBLIC	РЕСПУБЛИКА
+VietnamMain	Of	OF	\n
+		VIETNAM	ВЬЕТНАМ
