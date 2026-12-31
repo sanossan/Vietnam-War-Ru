@@ -131,6 +131,15 @@ $markerBytes = [IO.File]::ReadAllBytes($marker)
 $ledger = Get-Content -LiteralPath $ledgerPath -Raw | ConvertFrom-Json
 if ($ledger.version -ne $releaseVersion) { throw 'Неверная версия в манифесте установки.' }
 if ($ledger.files.path -notcontains 'BepInEx/plugins/VietnamWar.Ru/Update.exe') { throw 'В установке нет программы обновления.' }
+$licenses = & "$PSScriptRoot/Get-LicenseFiles.ps1" -ManifestOnly
+foreach ($document in $licenses) {
+    $relative = "VietnamWar.Ru.Licenses/$($document.Name)"
+    $record = @($ledger.files | Where-Object path -CEQ $relative)
+    if ($record.Count -ne 1 -or $record[0].sha256 -ne $document.Sha256) {
+        throw "Отсутствует или изменён файл лицензий $relative."
+    }
+}
+Write-Output "Проверены лицензии, уведомления и архивы исходников ($($licenses.Count) файлов)."
 if ($ManualArchive -and $manualHashes.Count -ne $ledger.files.Count) {
     throw 'Состав ручной установки отличается от автоматической.'
 }
@@ -201,6 +210,12 @@ if ((Invoke-Setup --install 1) -notmatch 'Файл русификатора из
 }
 $pluginRecord.sha256 = (Get-FileHash -LiteralPath $plugin).Hash
 $oldPluginHash = $pluginRecord.sha256
+# Simulate an older installation that predates the license directory.
+$licensePaths = @($licenses | ForEach-Object { "VietnamWar.Ru.Licenses/$($_.Name)" })
+foreach ($relative in $licensePaths) {
+    Remove-Item -LiteralPath (Join-Path $copy $relative)
+}
+$ledger.files = @($ledger.files | Where-Object path -NotIn $licensePaths)
 $obsoletePath = "$localePath/$($legacyNames[0])"
 $obsolete = Join-Path $copy $obsoletePath
 'old subtitles test' | Set-Content -LiteralPath $obsolete
@@ -223,6 +238,9 @@ if ((Get-FileHash -LiteralPath $plugin).Hash -ne $oldPluginHash -or
     (Get-FileHash -LiteralPath $obsolete).Hash -ne $obsoleteHash -or (Test-Path -LiteralPath $loader)) {
     throw 'После ошибки обновления не восстановлено исходное состояние.'
 }
+foreach ($relative in $licensePaths) {
+    if (Test-Path -LiteralPath (Join-Path $copy $relative)) { throw "После отката остался $relative." }
+}
 
 if ((Invoke-Setup --install) -notmatch 'Русификатор обновлён' -or
     (Get-FileHash -LiteralPath $plugin).Hash -ne $newPluginHash -or
@@ -230,6 +248,13 @@ if ((Invoke-Setup --install) -notmatch 'Русификатор обновлён'
     throw 'Повторная попытка обновления не заменила файлы русификатора.'
 }
 $updatedLedger = Get-Content -LiteralPath $ledgerPath -Raw | ConvertFrom-Json
+foreach ($document in $licenses) {
+    $relative = "VietnamWar.Ru.Licenses/$($document.Name)"
+    if ($relative -cnotin $updatedLedger.files.path -or (Get-FileHash -LiteralPath (Join-Path $copy $relative)).Hash -ne $document.Sha256) {
+        throw "При обновлении не восстановлен $relative."
+    }
+}
+Write-Output 'Проверены откат и обновление тестовой установки без файлов лицензий.'
 if ($updatedLedger.files.path -contains $obsoletePath) { throw 'Устаревший файл остался в манифесте.' }
 if ((Get-FileHash -LiteralPath $foreignSubtitle).Hash -ne $foreignHash) { throw 'Обновление изменило посторонние субтитры.' }
 
