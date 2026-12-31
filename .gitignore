@@ -1,4 +1,5 @@
 .work/
+/tools/LocalizationQA/__pycache__/
 dist/
 **/bin/
 **/obj/
