@@ -541,6 +541,24 @@
 		TexicanaSeeds +12	Семена «Тексикана» +12
 
 # Автосервис
+AmericaMain	Text	Transmission	Коробка передач
+AmericaMain	Text	Y: Transmission	Y: Коробка передач
+AmericaMain	Text	X: Transmission	X: Коробка передач
+# В подменю автосервиса X возвращает назад. Варианты выбираются клавишами K, Y и U.
+AmericaMain	Text	B: Back	X: Назад
+AmericaMain	Text	X: Tune Engine	K: Форсировать двигатель
+AmericaMain	Text	X: Optim. Carburator	K: Настроенный карбюратор
+AmericaMain	Text	X: Short Gearing	K: Короткие передачи
+AmericaMain	Text	X: Standard Gearing	Y: Стандартные передачи
+AmericaMain	Text	X: Long Gearing	U: Длинные передачи
+AmericaMain	Text	X: Imp. Suspension	K: Улучшенная подвеска
+AmericaMain	Text	X: Std. Summer Tires	K: Летние шины
+AmericaMain	Text	X: Std. Winter Tires	Y: Зимние шины
+AmericaMain	Text	X: Racing Tires	U: Гоночные шины
+AmericaMain	Text	X: Imp. Radiator	K: Улучшенный радиатор
+AmericaMain	Text	X: Air Freshener	K: Освежитель воздуха
+AmericaMain	Text	X: Remove Muffler	K: Снять глушитель
+AmericaMain	Text	X: Fake Exhaust Pipe	Y: Муляж выхлопной трубы
 		X: Long Gearing	X: Длинные передачи
 		X: Standard Gearing	X: Стандартные передачи
 		H: Interior	H: Салон
@@ -672,3 +690,148 @@
 		Coffee	Кофе
 		Improved\nJungle Boots	Улучшенные ботинки\nдля джунглей
 		Improved Jungle Boots	Улучшенные ботинки для джунглей
+
+# Короткие ответы над бойцами. В поле ввода те же слова могут быть командами.
+	DisplayText	ok	Ладно.
+	DisplayText	fuck	Твою мать!
+	DisplayText	fucking shit	Вот же дерьмо!
+	DisplayText	shit	Дерьмо!
+	DisplayText	damm	Чёрт!
+	DisplayText	dang	Вот досада!
+	DisplayText	fubar	Всё пошло к чертям!
+	DisplayText	ffs	Да ё-моё!
+	DisplayText	ass	Задница!
+	DisplayText	g**	Г**
+	DisplayText	stop	Хватит!
+
+# Ответы бойцов на вопросы о службе и жизни дома
+		yea this war could drag on for years	Да, эта война может затянуться на годы.
+		well, I just want to go home	А я просто хочу домой.
+		hmm yes the domino thing	Ага, теория домино…
+		roling thunder will bring them back to the stone age	«Раскаты грома» отбросят их в каменный век.
+		hmm those anti war demonstrators tho	Эх, эти демонстранты против войны…
+		#Local News Answer#	Местные новости, говоришь?
+		yea the VC are all over this place	Да тут вьетконговцы на каждом шагу.
+		hmm are the trees talking vietnamese?	Мне кажется, или деревья говорят по-вьетнамски?
+		i think they will try to storm our position	Думаю, они пойдут на штурм наших позиций.
+		yea we lost a few men here lately	Мы тут недавно потеряли несколько человек.
+		charlie lost a lot more than we did	У Чарли потери куда больше наших.
+		I lost many friends here	Я здесь многих друзей потерял.
+		we need to avenge the boys	Надо отомстить за ребят.
+		Politicians just want bodycounts	Политикам лишь бы считать убитых.
+		Well war stocks are booming	Зато акции военных заводов растут.
+		we haven't found any tunnels nearby	Поблизости мы тоннелей не нашли.
+		yea careful there could be traps here	Осторожно, тут могут быть ловушки.
+		watch your step around here	Смотри под ноги.
+		charlie seems to suddenly vanish ye	Да, Чарли будто сквозь землю проваливается.
+		there are elephants sometimes aroudn here	Тут иногда слоны бродят.
+		a tiger has been spotted lurking around here	Говорят, тут поблизости тигр рыщет.
+		ye those monkeys are all over sometimes	Бывает, от обезьян проходу нет.
+		damn those nasty snakes everywhere	Куда ни глянь, везде эти чёртовы змеи.
+		those huge centipedes are so nasty	Здоровенные сколопендры. Ну и мерзость!
+		well i dont mind spiders	А мне пауки не мешают.
+		you should use mosquito nets guys	Ребята, спите под москитными сетками.
+		hmm are you guys licking the frogs?	Вы что, лягушек нализались?
+		i just miss the farm back in Kansota	Скучаю по нашей ферме в Кансоте.
+		keep an eye out for tigers!	Смотрите в оба, тут тигры!
+		well I'm a M16 kinda guy	Лично я за M16.
+		tbh I like M14 better	А мне M14 больше нравится.
+		the M16 feels like a toy to me	По мне, M16 как игрушечная.
+		tbh i want to find myself an AK	Вот бы раздобыть себе АК.
+		i want to fire that M202 flash thing	Хочу пальнуть из этой штуки, M202 FLASH.
+		do you guys clean your rifle?	Парни, вы вообще винтовки чистите?
+		well rainy season sucks	Терпеть не могу сезон дождей.
+		yeah this humidity is killing me	Эта сырость меня доконает.
+		hopefully it'l stay dry	Хоть бы без дождя обошлось.
+		its always too damn hot here	Здесь вечно адская жара.
+		hmm those clouds	Что-то мне эти тучи не нравятся…
+		i miss winter in Kansota	Скучаю по зиме в Кансоте.
+		yea it could be worse though	А ведь могло быть и хуже.
+		weather is fine, stop complaining	Нормальная погода, хватит ныть.
+		yeah	Ага.
+		sure	Конечно.
+		i have only been stationed here	Я только здесь и служил.
+		we haven't been around much yet	Мы пока мало где побывали.
+		hmm plain of reeds	Хм… Тростниковая равнина.
+		I heard U Minh Forest is crawling with VC	Слышал, лес Уминь кишит вьетконговцами.
+		Iron Triangle should just be nuked	Сбросили бы атомную бомбу на Железный треугольник.
+		they should just spray the whole area	Опрыскали бы тут всё с воздуха.
+		i don't trust those villagers	Не доверяю я этим деревенским.
+		well they all VC to me	Как по мне, они все вьетконговцы.
+		don't trust those villagers	Не доверяй жителям деревни.
+		it seems mostly women there	Там, похоже, почти одни женщины.
+		they will be loyal to VC soon	Скоро они переметнутся к Вьетконгу.
+		villagers look at me weird	Местные на меня как-то странно смотрят.
+		they probably hiding weapons	Они наверняка прячут оружие.
+		I'm sure they all charlies	Уверен, они все за Чарли.
+		some are loyal to the south tho	Хотя кое-кто всё ещё за Юг.
+		we should just burn it all down	Сжечь бы тут всё дотла.
+		I'm so hungry	Есть хочу, сил нет.
+		hmm  ham and lima beans again?	Что, опять ветчина с лимской фасолью?
+		is it the meat and potato ones? 	Это те, где мясо с картошкой?
+		damn those c-rations	Чёртовы пайки типа C…
+		that vegy stew is horrible	Это овощное рагу просто ужасно.
+		hmm ham and beans again?	Опять ветчина с фасолью?
+		stop talking about food	Хватит о еде.
+		can we stop and eat soon?	Мы скоро встанем на привал и поедим?
+		I miss burgers and fries	Скучаю по гамбургерам с картошкой фри.
+		I'm so sick of those rations	Меня уже тошнит от этих пайков.
+		i want beefsteak	Хочу бифштекс.
+		spaghetti with beef is ok	Спагетти с говядиной ещё ничего.
+		do we have fried ham?	Жареная ветчина у нас есть?
+		yea i have a girlfriend 	Да, у меня есть девушка.
+		none of your business	Не твоё дело.
+		no she sent me a letter	Нет, она прислала мне письмо.
+		yea she said she would wait for me	Да, она сказала, что дождётся меня.
+		she stopped writing letters	Она перестала мне писать.
+		I miss her so much	Я так по ней скучаю.
+		nope i haven't met the right one	Нет, пока не встретил ту самую.
+		nah I'm a bit shy	Да нет, я стесняюсь немного.
+		no, but I met someone the village	Нет, но в деревне я кое с кем познакомился.
+		it seems my friend helps her a lot now	Похоже, мой приятель ей теперь во всём помогает.
+		I'm from Kansota	Я из Кансоты.
+		New Texico	Нью-Тексико
+		me? Coloradaho	Я? Из Колорадахо.
+		I'm from Florida	Я из Флориды.
+		Virginia	Виргиния
+		I live in New York	Я живу в Нью-Йорке.
+		Illinois	Иллинойс
+		California	Калифорния
+		I am from Michigan	Я из Мичигана.
+		I am from Missisippi	Я из Миссисипи.
+		we should patrol near the village	Надо бы пройти дозором у деревни.
+		I think we should req. FAC to recon the AO	Пусть авианаводчик разведает район.
+		let's not try to be heroes	Не будем строить из себя героев.
+		I'd say patrol the perimeter first	Я бы сперва обошёл периметр.
+		we need to keep charlie out of the village	Нельзя пускать Чарли в деревню.
+		just call in napalm when we spot them	Увидим их — сразу вызывай удар напалмом.
+		ask the nearby squads to assist us	Попроси соседние отделения помочь.
+		just light up the jungle already	Да подожгите уже эти джунгли!
+		nothing Willie Pete can't handle	Белый фосфор со всем справится.
+		they seem to get a lot of supplies down the trail	Похоже, по тропе им везут уйму припасов.
+		why don't we req. firesupport more?	Почему мы так редко просим огневую поддержку?
+		chinooks could drop us some hardware	«Чинуки» могли бы подбросить нам технику.
+		don't forget to search bodies for maps	Не забудь обыскать убитых. Вдруг у них карты.
+
+# Вызовы полиции
+		[10-100] Civil disturbance	[10-100] Нарушение общественного порядка
+		[10-44] Riot	[10-44] Беспорядки
+		[10-999] Officer Down	[10-999] Полицейский ранен
+		[11-80] Traffic accident	[11-80] ДТП
+		[187] Murder	[187] Убийство
+		[211] Theft/Robbery	[211] Кража или грабёж
+		[415] Demonstration	[415] Демонстрация
+		[503] Grand Theft Auto	[503] Угон автомобиля
+		[Police] Assault	[Полиция] Нападение
+		[Police] Speed limit violation	[Полиция] Превышение скорости
+
+# Персонажи и товары
+		Colonel Kirtz	Полковник Кирц
+		Construction Worker	Строитель
+		Police Officer	Полицейский
+		PeaceKeeper	Миротворец
+		Scientist	Учёный
+		Soldier	Солдат
+		Aspirin	Аспирин
+		Hershey Bar	Шоколадный батончик Hershey
+		Malaria Pills	Таблетки от малярии
