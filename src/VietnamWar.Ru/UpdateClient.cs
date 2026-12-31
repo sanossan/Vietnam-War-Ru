@@ -10,7 +10,8 @@ internal static class UpdateClient
 {
     private static Process? worker;
     private static Task<string?>? reply;
-    private static bool started, downloading, cancelling, visible;
+    private static bool started, downloading, cancelling;
+    private static GameObject? menuButton;
     private static float next;
     private static string? directory;
     private static string? version;
@@ -25,11 +26,13 @@ internal static class UpdateClient
             if (Time.realtimeSinceStartup >= next)
             {
                 next = Time.realtimeSinceStartup + 0.2f;
-                visible = MainMenu();
-                if (!visible && downloading) Cancel();
+                menuButton = FindMenuButton();
+                if (!menuButton && downloading) Cancel();
             }
             if (!started) Start();
             if (worker != null) ReadWorker();
+            // Loading a save can destroy the menu between two visibility checks.
+            bool visible = menuButton && menuButton!.activeInHierarchy;
             UpdateMenu.Show(visible, version, notes, downloading, percent, failed, cancelling);
         }
         catch (Exception ex)
@@ -149,9 +152,12 @@ internal static class UpdateClient
         });
     }
 
-    private static bool MainMenu() =>
-        Plugin.SceneName == "StartMenu" &&
-        GameObject.Find("Canvas/MainMenuOn/QuitButton") != null &&
-        GameObject.Find("Canvas/MainMenuOn/SettingsButton") != null &&
-        GameObject.Find("Canvas/SettingsMenu") == null;
+    private static bool MainMenu() => FindMenuButton() != null;
+
+    private static GameObject? FindMenuButton()
+    {
+        if (Plugin.SceneName != "StartMenu" || !GameObject.Find("Canvas/MainMenuOn/QuitButton") ||
+            GameObject.Find("Canvas/SettingsMenu")) return null;
+        return GameObject.Find("Canvas/MainMenuOn/SettingsButton");
+    }
 }
