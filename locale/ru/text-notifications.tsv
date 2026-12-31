@@ -64,6 +64,8 @@
 		No rations left	Пайки закончились
 		Rainy Season begins...	Начинается сезон дождей…
 		Rainy Season ended.	Сезон дождей закончился.
+		Summer season	Летний сезон
+		Winter season	Зимний сезон
 		Rested	Отдохнул
 		Special Ops+	Спецоперации+
 		Squad: Flak vest too hot!	Отделение: в бронежилетах слишком жарко!
@@ -272,7 +274,7 @@
 		Grenades resupplied	Запас гранат пополнен
 		Incendiary Ammo Mag bought	Куплен магазин с зажигательными патронами
 		Modification in progress...	Оружейник дорабатывает оружие…
-		Modified weapon received!	Доработанное оружие получено!
+		Modified weapon received!	Оружие получено!
 		No Main Weapon to mod!	У вас нет основного оружия!
 		No weapons to retrieve	Здесь нет вашего оружия
 		Press G to retrive weapons	Нажмите G, чтобы забрать оружие
@@ -772,3 +774,186 @@
 		Astronomy+	Астрономия+
 		Geology+	Геология+
 		Metallurgy+	Металлургия+
+# Дополнительные сообщения об изменении навыков
+		Criminal XP+	Опыт в преступном мире +
+		Faith -10 (Chaplain)	Вера −10 (капеллан)
+		GuerillaGrower+	Выращивание конопли+
+		HeartsAndMinds-	«Сердца и умы» −
+		LawAndOrder-	Закон и порядок −
+		Lore+	Знания+
+		Luck-	Удача −
+		Patriotism-	Патриотизм −
+		Patriotism- (bodybags)	Патриотизм − (мешки с телами)
+		PoliticalReputationUSA-	Политическая репутация в США −
+		Reputaion-	Репутация −
+		Reputation -5 (Commander)	Репутация −5 (командир)
+		Reputation--	Репутация −−
+		Stamina- (smoking)	Выносливость − (курение)
+		SteamEngine+	Управление паровой машиной+
+		Vigilante+	Самосуд+
+		WarCrimes-	Военные преступления −
+		XP+	Опыт +
+# В этих полях одно название навыка обозначает его повышение.
+	SkillGainLine1	Perception	Внимательность+
+	SkillGainLine1	Strength	Сила+
+	SkillGainLine2	Perception	Внимательность+
+	SkillGainLine2	Strength	Сила+
+	SkillGainLine3	Perception	Внимательность+
+	SkillGainLine3	Strength	Сила+
+	SkillGainLine4	Perception	Внимательность+
+	SkillGainLine4	Strength	Сила+
+# Варианты исходных сообщений со смешением языков и разным регистром
+		Винтовка Навык+	Стрельба из винтовки+
+		Винтовка умение+	Стрельба из винтовки+
+		Патриотизм-	Патриотизм −
+		Целиться навык+	Прицеливание+
+		инженерия+	Инженерное дело+
+		металлургия+	Металлургия+
+		патриотизм skill+	Патриотизм+
+		патриотизм+	Патриотизм+
+		репутации+	Репутация +
+		репутации-	Репутация −
+		руководство+	Лидерство+
+		снайпер+	Снайперская стрельба+
+# Состояние персонажа, лечение и снаряжение
+		(Equip on Inventory page 2)	(Экипируйте на второй странице снаряжения)
+		...You're discharged from the hospital.	Вас выписали из госпиталя.
+		Alternate Deployment	Запасное место высадки
+		Deployment issues	Проблема с местом высадки
+		Drinking...	Пью…
+		Eating...	Ем…
+		Healing...	Лечусь…
+		It is not enemy propaganda	Это не вражеская пропаганда
+		Laundry ready	Стирка закончена
+		Machine stopped	Стиральная машина остановлена
+		T61-5 Repaired	Бронежилет T61-5 отремонтирован
+		VBA Repaired	Бронежилет VBA отремонтирован
+		You're feeling tired...	Вы чувствуете усталость…
+		You're losing consciousness..	Вы теряете сознание…
+		You're not tired.	Вы не устали.
+		[Low mental health induced flashback]	[Вспышка воспоминаний из-за стресса]
+# Тир, оружие и поддержка
+		(Use W,A,S,D to control)	(Управление клавишами W, A, S, D)
+		(units detected appears on map)	(Обнаруженные отряды отмечены на карте)
+		10 Points!	10 очков!
+		6 Points	6 очков
+		7 Points	7 очков
+		8 Points	8 очков
+		9 Points	9 очков
+		Affirmative	Вас понял
+		Loading Flechette ammo...	Заряжаю гранату со стреловидными элементами…
+		Loading marking smoke ammo...	Заряжаю дымовую сигнальную гранату…
+		Loading standard ammo...	Заряжаю обычную гранату…
+		Look at terrain to set landing point	Смотрите на землю, чтобы указать место посадки
+		M79 shells +4	Выстрелы для M79 +4
+		Missile ramp is not placed	Пусковая установка не размещена
+		No 50cal	Нет пулемёта «Браунинг M2»
+		No Fougasse connected	Фугас не подключён
+		No I.R. Lock	Нет захвата ИК-головкой
+		No standard arrows left	Обычные стрелы закончились
+		No strikes available	Удары недоступны
+		Radar Transponder IFF system disabled	Система опознавания «свой — чужой» отключена
+		Reloading Mk18...	Перезаряжаю Mk 18…
+		Repairing artillery...	Ремонтирую орудие…
+		SG43 deployed nearby	Рядом установлен СГ-43
+		USS New Jersey: Guns reloading...	«Нью-Джерси» перезаряжает орудия…
+# Тоннели, мастерские и снабжение
+		(+3 from workshop buff)	(+3 за счёт мастерской)
+		Ammunition production in process...	Идёт производство боеприпасов…
+		FLOODING!	Тоннель затапливает!
+		Fuel - 8	Топливо −8
+		Materials picked up: 200	Собрано материалов: 200
+		Materials picked up: 50	Собрано материалов: 50
+		Materials supplied to workshop	Материалы доставлены в мастерскую
+		PBR mkII docked	Катер PBR Mk II у причала
+		Storage Required!	Нужен склад!
+		Workers are dead	Рабочие погибли
+		Workshop ran out of materials	В мастерской закончились материалы
+		and stopped supplying additional ammo	Дополнительных боеприпасов больше не будет
+# Техника, освещение и ремонт
+		Back into any trailer to attach	Для сцепки сдайте к прицепу задним ходом
+		Ballistic Computer: Reset	Настройки баллистического вычислителя сброшены
+		Driving Lights: HiBeam	Фары: дальний свет
+		Driving Lights: IR	Фары: ИК-свет
+		Driving Lights: Off	Фары выключены
+		Driving Lights: On	Фары включены
+		Front Repaired	Лобовая часть отремонтирована
+		Gear: 1	Первая передача
+		Gear: 2	Вторая передача
+		Going to Int. Airport...	Едем в международный аэропорт…
+		Hook fell off	Крюк сорвался
+		Horn is broken	Звуковой сигнал сломан
+		Hydraulics Repaired	Гидравлика отремонтирована
+		Left side (fwd) Repaired	Левый борт спереди отремонтирован
+		Left side (rear) Repaired	Левый борт сзади отремонтирован
+		Master Searchlight Power: OFF	Питание прожектора отключено
+		Master Searchlight Power: ON	Питание прожектора включено
+		Only works in snorkel models!	Только для моделей со шноркелем!
+		Plow Angle: Normal	Отвал в обычном положении
+		Plow Angle: Trench Mode	Отвал в положении для рытья траншей
+		Rear Repaired	Корма отремонтирована
+		Repairing...	Ремонтирую…
+		Repairing: Front	Ремонтирую лобовую часть
+		Repairing: Left side (fwd)	Ремонтирую левый борт спереди
+		Repairing: Left side (rear)	Ремонтирую левый борт сзади
+		Repairing: Rear	Ремонтирую корму
+		Repairing: Right side (fwd)	Ремонтирую правый борт спереди
+		Repairing: Right side (rear)	Ремонтирую правый борт сзади
+		Right side (fwd) Repaired	Правый борт спереди отремонтирован
+		Right side (rear) Repaired	Правый борт сзади отремонтирован
+		Searchlight Bulb Exploded!	Лампа прожектора лопнула!
+		Searchlight Mode: IR	Прожектор: ИК-свет
+		Searchlight Mode: OFF	Прожектор выключен
+		Searchlight Mode: VIS	Прожектор: видимый свет
+		Searchlight Overdrive: OFF	Усиленный режим прожектора выключен
+		Searchlight Overdrive: ON!	Усиленный режим прожектора включён!
+		Set Master Switch On first	Сначала включите главное питание
+# Жители, работа, торговля и происшествия
+		1lb fertilizer added to soil	В почву внесён 1 фунт удобрений
+		Attempting to open...	Пытаюсь открыть…
+		Capacitor is discharged	Конденсатор разряжен
+		Car bomb Exploded!	Заминированная машина взорвалась!
+		Car of criminals destroyed!	Машина преступников уничтожена!
+		Convict Killed	Заключённый убит
+		Criminal Killed	Преступник убит
+		Criminal sent to Kansota State Penitentiary	Преступника отправили в тюрьму штата Кансота
+		Criminals stole weapons and money!	Преступники украли оружие и деньги!
+		Crocodile skin: +40$	Крокодиловая кожа: +40 $
+		Destroying Weed...	Уничтожаю коноплю…
+		Failure	Не удалось открыть сейф
+		It may have big impact on the night club	Это может серьёзно повлиять на ночной клуб
+		Mexican gang hired assasin in revenge!	Мексиканская банда наняла убийцу, чтобы отомстить!
+		No seeds left	Семена закончились
+		Police Bonus: +10$	Премия за службу в полиции: +10 $
+		Police Officer Killed!	Полицейский убит!
+		Stealing...	Краду…
+		Thors Hammer in effect...	Действует «Молот Тора»…
+		Traffic Kill!	Под колёсами погиб мирный житель!
+		Vault Locked	Хранилище заперто
+# Перемещение и доставка припасов
+		Close elevator door first	Сначала закройте дверь лифта
+		Go Down button pressed	Нажата кнопка «Вниз»
+		Go Up button pressed	Нажата кнопка «Вверх»
+		Horse Control+	Управление лошадью+
+		Locomotive+	Управление паровозом+
+		Oil +100	Нефть +100
+		Porters reached base: Supplies+	Носильщики прибыли на базу. Запасы пополнены.
+		Redeploying...	Меняю место высадки…
+		Riding Speed+	Скорость верховой езды+
+		Rocketstrap refueled	Реактивный ранец заправлен
+		Terrains > Max!	Превышен лимит участков местности!
+
+# События и ранения
+		Tunnel Entrance Blocked	Вход в тоннель завален
+		Rocketstrap+	Реактивный ранец+
+		MentalHealth+ Rocketstrap	Психика + (реактивный ранец)
+		Left arm is badly wounded!	Тяжёлое ранение левой руки!
+		Right arm is badly wounded!	Тяжёлое ранение правой руки!
+		Left leg is badly wounded!	Тяжёлое ранение левой ноги!
+		right leg is badly wounded!	Тяжёлое ранение правой ноги!
+		Head is badly wounded!	Тяжёлое ранение головы!
+		Torso is badly wounded!	Тяжёлое ранение туловища!
+		Foreign Civilian Killed!	Убит мирный житель другой страны!
+		Oh yes, this was used in nam	Да, во Вьетнаме и такое было
+		Restart game from menu	Перезапустите игру из меню
+		CODE ONLY WORKS IN AMERICA	КОД РАБОТАЕТ ТОЛЬКО В США
