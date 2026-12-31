@@ -123,7 +123,7 @@
 		Control Settings:	Настройки управления:
 		Control Tips:	Советы по управлению:
 		Corps:	Рода войск:
-		D.M.Z. Region:\nDanang Basecamp, Quang Nam Province.\nQuang Tri Combat Base, Quang Tri Province.\nKhe Sanh Combat Base, Quang Tri Province.\nCon Thien Combat Base, Quang Tri Province.\nPhu Bai Combat Base, Thua Thien Province.\n\nVarious FSBs, LZs.	Район демилитаризованной зоны:\nбаза Дананг, провинция Куангнам.\nБоевая база Куангчи, провинция Куангчи.\nБоевая база Кхешань, провинция Куангчи.\nБоевая база Контхиен, провинция Куангчи.\nБоевая база Фубай, провинция Тхыатхьен.\n\nТакже доступны базы огневой поддержки и площадки высадки.
+		D.M.Z. Region:\nDanang Basecamp, Quang Nam Province.\nQuang Tri Combat Base, Quang Tri Province.\nKhe Sanh Combat Base, Quang Tri Province.\nCon Thien Combat Base, Quang Tri Province.\nPhu Bai Combat Base, Thua Thien Province.\n\nVarious FSBs, LZs.	Район демилитаризованной зоны:\nбаза Дананг, провинция Куангнам.\nБоевая база Куангчи, провинция Куангчи.\nБоевая база Кхешань, провинция Куангчи.\nБоевая база Контхьен, провинция Куангчи.\nБоевая база Фубай, провинция Тхыатхьен.\n\nТакже доступны базы огневой поддержки и площадки высадки.
 		Defenses:	Укрепления:
 		Deployment:	Развёртывание:
 		Digging / Bulldozer:	Земляные работы:
@@ -254,3 +254,6 @@ StartMenu	Content0HeaderText	Headline8:	Справка
 VietnamMain	Content0HeaderText	Headline8:	Справка
 StartMenu	Content0HeaderText	Headline:	Справка
 VietnamMain	Content0HeaderText	Headline:	Справка
+
+# Руководство по игре
+		Game Manual:\n\n\nKill Enemies.\nDon't Die too much.\nRepeat for 2h.\nAlso, accept the fact\nmanuals are for:\nwomen\ngay dudes.	Руководство по игре:\n\n\nУбивайте врагов.\nУмирайте пореже.\nПовторяйте два часа.\nИ смиритесь с тем,\nчто инструкции читают\nтолько женщины\nи геи.
