@@ -40,20 +40,20 @@
 		Loadout:	Вооружение:
 		M61 Vulcan 20mm	20-мм пушка M61 Vulcan
 		Machine Gun:	Пулемёт:
-		Rockets / Missiles:	Ракеты (НАР / УР):
+		Rockets / Missiles:	Ракеты:
 		SA-2\nRadar	РЛС\nС-75
 		Standard	Стандартный
 		Total Payload:	Общая нагрузка:
 
 # Экипаж, показания и управление
 		Altitude:	Высота:
-		B: Board	B: Сесть
-		B:Board	B: Сесть
+		B: Board	B: посадка
+		B:Board	B: посадка
 		BE READY TO\nTAKE CONTROL!	ПРИГОТОВЬТЕСЬ\nПРИНЯТЬ УПРАВЛЕНИЕ!
 		Board\nPlane	Посадка\nна самолёт
 		Board\nTroops	Посадить\nвойска
 		Brake	Тормоз
-		C:Freelook	C: свободный обзор
+		C:Freelook	C: обзор
 		Copilot	Второй пилот
 		Depth: XXXXm	Глубина: XXXX м
 		Disembark\nSoldiers	Высадить\nбойцов
@@ -63,7 +63,7 @@
 		E: Pilot	E: за штурвал
 		E:Exit	E: выйти
 		Engine	Двигатель
-		F: DoorGun	F: бортовой пулемёт
+		F: DoorGun	F: пулемёт
 		F:Pilot	F: за штурвал
 		F:Turret	F: в башню
 		Flaps	Закрылки
@@ -79,13 +79,13 @@
 		Helis Return : B	Вертолётам вернуться: B
 		J: Carry	J: нести
 		J: Drop	J: бросить
-		J:DoorGun	J: бортовой пулемёт
+		J:DoorGun	J: пулемёт
 		L:Land	L: посадка
 		Landing Gear	Шасси
 		Loader	Заряжающий
 		Mount	Занять место
-		N: Deploy	N: развернуть
-		N:Deploy	N: развернуть
+		N: Deploy	N: высадка
+		N:Deploy	N: высадка
 		Passengers	Пассажиры
 		Pickup\nTroops	Забрать\nбойцов
 		Pilot	Лётчик
@@ -203,7 +203,7 @@
 		Fuel :	Топливо:
 		Fuel: X.X	Топливо: X.X
 		GROUND RADAR LOCK!!	ЗАХВАТ РЛС!
-		I: Tires	I: шины
+		I: Tires	I: Шины
 		IR Seeker: Off	ИК ГСН выкл.
 		IR Seeker: On	ИК ГСН вкл.
 	LMB_WeaponName	Main	Орудие
@@ -211,8 +211,8 @@
 		Master Switch	Главный выключатель
 	Space_WeaponName	MG	Пулемёт
 		MG Power	Питание пулемёта
-		N: Engine	N: двигатель
-		O: Radiator	O: радиатор
+		N: Engine	N: Двигатель
+		O: Radiator	O: Радиатор
 		Radiator	Радиатор
 		Radio Power Switch	Питание рации
 		Request Heli	Запросить вертолёт
@@ -274,6 +274,7 @@
 		AGM-45 Shrike (anti Radar)	AGM-45 Shrike (против РЛС)
 		AGM-62 Walleye 1100lb	AGM-62 Walleye (1100 фнт.)
 		Anti Infantry	Против пехоты
+	LoadoutNameText	Anti Tank	Против танков
 	AmmoNameDownTextL	APDS	БПС
 	AmmoNameUpTextR	APDS	БПС
 	AmmoNameDownTextL	BEE	Стр.
@@ -290,7 +291,7 @@
 	AmmoNameDownTextL	HEAT	Кум.
 	AmmoNameUpTextR	HEAT	Кум.
 		Hydra 70 WP	Hydra 70 (белый фосфор)
-		Hydra WP	Hydra (белый фосфор)
+		Hydra WP	Hydra БФ
 		M197 20mm	20-мм M197
 		M3 20mm HEI	20-мм M3 (ОЗ)
 		M5 40mm	40-мм M5
@@ -386,3 +387,90 @@
 		X: Std. Summer Tires	X: летние шины
 		X: Std. Winter Tires	X: зимние шины
 		X: Tune Engine	X: форсировать мотор
+
+# Обозначения техники
+		ACPC	КШМ
+		AMEV	Санитарный БТР
+		APC	БТР
+		ARV	БРЭМ
+		Border Patrol	Пограничная служба
+		Car	Легковая машина
+		Combine Harvester	Комбайн
+		FBI	ФБР
+		SWAT	Полицейский спецназ
+		Scooter	Мотороллер
+		Tuc Tuc	Тук-тук
+		Van	Фургон
+		Fishingboat	Рыбацкая лодка
+		Sampan	Сампан
+		Gunboat	Канонерская лодка
+		Zhuk Class	Катер типа «Жук»
+		Transport	Транспортный самолёт
+		BM21 Grad	БМ-21 «Град»
+		BM-21	БМ-21
+		BTR-60	БТР-60
+		GAZ-69	ГАЗ-69
+		Gaz69 Jeep	ГАЗ-69
+		ZIS-151	ЗИС-151
+		ZIS-151+ZU23	ЗИС-151 + ЗУ-23
+		ZSU-57	ЗСУ-57
+		ZU-23-2	ЗУ-23-2
+		PT76	ПТ-76
+		PT-76	ПТ-76
+		MIG-17	МиГ-17
+		MIG-21	МиГ-21
+		Mi-8	Ми-8
+		M106 Mortar	Самоходный миномёт M106
+		M113 AMEV	M113, санитарный
+		M557 ACPC	M557, КШМ
+		M577Com	M577, КШМ
+		M577MedEvac	M577, медэвакуация
+		M151A1 Jeep	Джип M151A1
+		M151A2 Jeep	Джип M151A2
+		M54 Truck	Грузовик M54
+		M54 Quad .50	M54 (4 × 12,7 мм)
+		UH-1H (M)	UH-1H, санитарный
+		UH-1H Agent O.	UH-1H, Agent Orange
+
+# Вооружение и приборы
+		D20 Gun-Howitzer	Пушка-гаубица Д-20
+		D74 Field Gun	Полевая пушка Д-74
+		M102 Howitzer	Гаубица M102
+		M40 Recoilless Rifle	Безоткатное орудие M40
+		Type 63 MRL	РСЗО Type 63
+		D-20\n152mm	Д-20\n152 мм
+		D-74\n122mm	Д-74\n122 мм
+		M2\n.50cal	M2\n12,7 мм
+		14.5 mm	14,5 мм
+		Bomb	Бомба
+		Hawk Launcher	Пусковая установка Hawk
+		Hawk Radar	РЛС Hawk
+		SA-2 Launcher	Пусковая установка SA-2
+		SA-2 Radar	РЛС SA-2
+		SA-2 CTRL	Пост управления SA-2
+		SA-2  CTRL	Пост управления SA-2
+		Launcher(s) Connected	Пусковые установки подключены
+		Radar Connected	РЛС подключена
+	Ammo_Text	HE	Ф
+
+# Управление техникой
+		+Range Correcttion	Поправка по дальности +
+		-Range Correcttion	Поправка по дальности −
+		Range +	Дальность +
+		Range -	Дальность −
+		Breach Lever	Рычаг затвора
+		Firing Lever	Спусковой рычаг
+		Horn	Звуковой сигнал
+		Interior Light	Внутреннее освещение
+		Interior Lights	Внутреннее освещение
+		Use M55 Quad 50Cal	Сесть за M55 (4 × 12,7 мм)
+		Use ZU-23-2	Сесть за ЗУ-23-2
+		?: Drive	?: за руль
+		E:Anker	E: якорь
+		F: Lift	F: поднять
+		M: Destination	M: пункт назначения
+		RMB: Agent Orange	ПКМ: Agent Orange
+		V: 50cal	V: 12,7 мм
+		Z:Flare	Z: тепловая ловушка
+		[space]:Parachute	[Пробел]: парашют
+		Overheat!	Перегрев!
