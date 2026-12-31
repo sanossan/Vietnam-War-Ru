@@ -6,3 +6,40 @@
 	GeneralInfo/MainText	Rice Farmer	Рисовод
 	GeneralInfo/MainText	set using base radio	Укажите по рации на базе
 	GeneralInfo/MainText	Unauthorized Area!	Запретная зона!
+
+# Состояние персонажа
+		Head	Голова
+		Torso	Туловище
+		Left arm	Левая рука
+		Right arm	Правая рука
+		Left leg	Левая нога
+		right leg	Правая нога
+		Effects of body part damage:	Последствия ранений:
+	BloodLossText	Blood loss:         0HP/min	Кровопотеря: 0 ед. здоровья/мин.
+	EffectText	Blood loss:         0 HP/min\n\nMovement:  100%\n\nSwim:      100%\n\nRecoil:    100%\n\nMelee, throw:        100%	Кровопотеря: 0 ед. здоровья/мин.\n\nПередвижение: 100%\n\nПлавание: 100%\n\nОтдача: 100%\n\nБлижний бой, броски: 100%
+	HealthTextDisplay	Good	Хорошее
+	MoraleDisplay	Good	Хороший
+		Energy:	Энергия:
+		Temp:	Температура:
+		Name:	Имя:
+		Rank:	Звание:
+		XP:	Опыт:
+	MagnificationKeyText	Scroll	Колесо мыши
+		Complete 1 Tour of Duty first!	Сначала завершите один срок службы!
+		Recoil-	Отдача −
+
+# Дерево навыков
+		`Commander`	«Командир»
+		`Darts`	«Метание дротиков»
+		`Engineer´	«Инженер»
+		`Extra Ammo`	«Доп. боезапас»
+		`Grenadier`	«Гранатомётчик»
+		`Language Course´	«Языковой курс»
+		`Machete Master`	«Мастер мачете»
+		`Medical`	«Медицина»
+		`Squad Training`	«Подготовка отделения»
+		`Support`	«Поддержка»
+		`Weapons Handling`	«Владение оружием»
+		`Weight Lifting´	«Поднятие тяжестей»
+		`Well Fed`	«Сытый боец»
+		´Cardio´	«Кардиотренировка»
