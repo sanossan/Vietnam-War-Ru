@@ -47,13 +47,15 @@ if ($release.tag_name -cne $Tag -or $release.prerelease -ne $Prerelease.IsPresen
     throw 'Тег или тип выпуска на GitHub отличается от ожидаемого.'
 }
 
-$expectedNames = @('VietnamWar-ru-Setup.exe', "VietnamWar-ru-$Tag-Manual.zip")
+$manualName = "VietnamWar-ru-$Tag-Manual.zip"
+$pluginName = "VietnamWar-ru-$Tag-Plugin.zip"
+$expectedNames = @('VietnamWar-ru-Setup.exe', $manualName, $pluginName)
 . "$PSScriptRoot/ReleaseVersion.ps1"
 if ($Tag -cne "v$releaseVersion") { throw 'Версия исходников не совпадает с тегом.' }
 
 $assets = @($release.assets)
 if ($assets.Count -ne $expectedNames.Count) {
-    throw 'Ожидаются только установщик и ручной ZIP.'
+    throw "В выпуске должны быть ровно три вложения — $($expectedNames -join ', ')."
 }
 foreach ($name in $expectedNames) {
     $local = Get-Item -LiteralPath (Join-Path $repo "dist/$name")
@@ -80,6 +82,7 @@ foreach ($name in $expectedNames) {
         throw "Полученный файл $name отличается от локального."
     }
 }
+& "$PSScriptRoot/Test-PluginArchive.ps1" -ManualArchive (Join-Path $checkDir $manualName) -PluginArchive (Join-Path $checkDir $pluginName)
 $rsa = [Security.Cryptography.RSA]::Create()
 try {
     $rsa.FromXmlString([IO.File]::ReadAllText((Resolve-Path $PublicKey).Path))
