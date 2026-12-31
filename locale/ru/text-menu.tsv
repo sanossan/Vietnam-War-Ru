@@ -137,6 +137,9 @@ StartMenu	InvertedInfantryControlsDisplayText	Normal	Выкл.
 StartMenu	LessArtilleryTextDisplay	Normal	Обычный
 StartMenu	ModeDifficultyDisplayText	Normal	Обычный
 StartMenu	QualityLevel/DifficultyDisplayText	Normal	Обычное
+StartMenu	QualityLevelText	Graphics:	Качество графики:
+StartMenu	QualityDisplayText	Normal	Обычное
+StartMenu	LandVehiclesDisplayText	Medium	Умеренно
 		Normal speed	Обычная скорость
 		Note: Higher FOV decreases performance	Широкий угол обзора снижает производительность.
 		Nov	нояб.
@@ -254,3 +257,9 @@ StartMenu	LessAnimalsDisplayText	No animals	Нет
 StartMenu	LessAnimalsDisplayText	Normal	Умеренно
 		Dismemberment:	Расчленение:
 StartMenu	Content0Text	Updated:\n	Обновлено:\n
+
+# Местность и настройки графики
+		Snow	Снег
+		Grassland	Луга
+StartMenu	QualityLevel/DifficultyDisplayText	Highest	Максимальное
+StartMenu	QualityDisplayText	Highest	Максимальное
