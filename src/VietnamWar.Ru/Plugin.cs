@@ -186,6 +186,30 @@ public sealed class Plugin : BasePlugin
 
     private static string TextContext(Text label, string name, string source)
     {
+        // Aircraft designations can be unchanged by translation. The queue of radio
+        // replies occupies the band above the aircraft title.
+        if (name == "AircraftNameText" && label.transform.parent?.name == "NearAircraftUI_Off")
+        {
+            label.alignment = TextAnchor.MiddleCenter;
+            PlaceHud(label, label.rectTransform, y: 765);
+            FitTextWidth(label, source, Math.Min(label.rectTransform.rect.width - 6, 660), 42);
+        }
+        if (name == "ProvinceText" && label.transform.parent?.name == "BaseManageUI")
+            return "ProvinceNameHeaderText";
+        if (name == "ProvinceNameText" && label.transform.parent?.name == "VillageMainUI")
+        {
+            PlaceHud(label, label.transform.parent.Cast<RectTransform>(), x: 376, reference: label.rectTransform);
+            return "ProvinceNameHeaderText";
+        }
+        if (name == "BaseNameText" && label.transform.parent?.name == "BaseManageUI")
+            return "BaseName";
+        // Durability is numeric even in Russian. It shares the row with the magazine counter.
+        if (name == "DurabilityText" && label.transform.parent?.name is "MGTextUI" or "Texts" &&
+            (HudChild(label.transform.parent, "MagsLeftText") ?? HudChild(label.transform.parent, "MagazinesLeftText")) is { } mags &&
+            mags.gameObject.activeSelf)
+            PlaceHud(label, label.rectTransform, y: 18);
+        if (name == "SoldierName1" && label.transform.parent?.parent is { } roster && roster.name == "SquadMembers")
+            PlaceHud(label, roster.Cast<RectTransform>(), y: 775, reference: label.rectTransform);
         if (name == "NameText" && source.Trim() == "Charge" && label.transform.parent?.name == ChargeButton)
             return ChargeCaption;
         if (name == "WaypointText" && source.Trim() == "Waypoint" && label.transform.parent?.name == ChargeButton)
@@ -245,10 +269,207 @@ public sealed class Plugin : BasePlugin
         }
     }
 
+    private static void EnsureCyrillic(Text label, string text)
+    {
+        if (Cyrillic && !HasCyrillic(label.font, text))
+            label.font = Cyrillic;
+    }
+
+    private static RectTransform? HudChild(Transform parent, string name)
+    {
+        for (int i = 0; i < parent.childCount; i++)
+        {
+            var child = parent.GetChild(i);
+            if (child.name == name) return child.TryCast<RectTransform>();
+        }
+        return null;
+    }
+
+    // Positions are given in the 1920 × 1080 reference frame. Recompute from the current
+    // centre instead of accumulating offsets when the game assigns a label repeatedly.
+    private static void PlaceHud(Text label, RectTransform item, float? x = null, float? y = null, RectTransform? reference = null)
+    {
+        var canvas = label.canvas;
+        if (!canvas || canvas.rootCanvas.renderMode == RenderMode.WorldSpace) return;
+        var root = canvas.rootCanvas.transform.Cast<RectTransform>();
+        var area = root.rect;
+        reference ??= item;
+        var center = root.InverseTransformPoint(reference.TransformPoint(reference.rect.center));
+        float dx = x.HasValue ? area.xMin + area.width * x.Value / 1920 - center.x : 0;
+        float dy = y.HasValue ? area.yMin + area.height * y.Value / 1080 - center.y : 0;
+        if (Math.Abs(dx) + Math.Abs(dy) > .1f)
+            item.position += root.TransformPoint(new Vector3(dx, dy, 0)) - root.TransformPoint(Vector3.zero);
+    }
+
     internal static void ApplyFont(Text label, string name, string source, string translated)
     {
-        if (Cyrillic && !HasCyrillic(label.font, translated))
-            label.font = Cyrillic;
+        EnsureCyrillic(label, translated);
+        if (name == "Province" && label.transform.parent?.name == "MapIconMissionDIst")
+        {
+            var rect = label.rectTransform;
+            var parent = rect.parent.Cast<RectTransform>();
+            float dy = parent.rect.center.y + 24 - parent.InverseTransformPoint(rect.TransformPoint(rect.rect.center)).y;
+            if (Math.Abs(dy) > .1f)
+                rect.anchoredPosition += new Vector2(0, dy);
+        }
+        if (name == "ProvinceNameHeaderText" && label.transform.parent?.name == "VillageMainUI")
+        {
+            FitTextWidth(label, translated, Math.Min(label.rectTransform.rect.width - 4, 408), 24);
+            return;
+        }
+        if (name is "BaseName" or "ProvinceNameHeaderText" && label.transform.parent?.name == "BaseManageUI")
+        {
+            label.alignment = TextAnchor.MiddleCenter;
+            PlaceHud(label, label.rectTransform, x: 376, y: name == "BaseName" ? 984 : 951);
+            FitTextWidth(label, translated, Math.Min(label.rectTransform.rect.width - 6, 412),
+                name == "BaseName" ? 29 : 20);
+            return;
+        }
+        if (name == "Base Command" && label.transform.parent?.parent?.name is "BuildUI_USA" or "BuildUI_VC")
+        {
+            label.alignment = TextAnchor.MiddleCenter;
+            label.resizeTextForBestFit = false;
+            label.fontSize = 19;
+            PlaceHud(label, label.rectTransform, x: 1660, y: 134);
+            return;
+        }
+        if (name is "BroadcastHintText" or "RadioVolumeHintText (1)" or "RadioVolumeHintText" &&
+            label.transform.parent?.name == "SpeakerOnOffHint")
+        {
+            // Keep the speaker shortcuts within the margin left of the construction grid.
+            bool chatter = name == "RadioVolumeHintText (1)";
+            var rect = label.rectTransform;
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 148);
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, chatter ? 46 : 26);
+            label.alignment = TextAnchor.MiddleCenter;
+            PlaceHud(label, rect, x: 78, y: name == "BroadcastHintText" ? 231 : chatter ? 195 : 158);
+            if (chatter)
+            {
+                label.resizeTextForBestFit = false;
+                label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                label.fontSize = 17;
+            }
+            else FitTextWidth(label, translated, 144, 18);
+            return;
+        }
+        if (name == "OperationText" && label.transform.parent is { } offer && offer.name == "OperationOfferUI")
+        {
+            // The bottom of the screen is shared by the loadout and the armourer's last row.
+            // Anchor the complete prompt by its Y key, just below the weapon slots.
+            var key = HudChild(offer, "KeyText");
+            if (key)
+            {
+                var panel = offer.Cast<RectTransform>();
+                panel.localScale = new Vector3(.58f, .58f, 1);
+                PlaceHud(label, panel, x: 1340, y: 965, reference: key);
+                FitTextWidth(label, translated, 530, 38);
+            }
+            return;
+        }
+        if (name is "RangeSettingText" or "MagnificationText" && label.transform.parent?.name == "SniperAllVietnamUI")
+        {
+            FitTextWidth(label, translated, Math.Min(label.rectTransform.rect.width - 4, 100), 16);
+            return;
+        }
+        if (name == "SoldierDeathInjuryText" && label.transform.parent?.parent?.name == "SquadMembers")
+        {
+            var health = HudChild(label.transform.parent, "SquadHealth");
+            if (health)
+            {
+                var caption = label.rectTransform;
+                var parent = caption.parent;
+                float current = parent.InverseTransformPoint(caption.TransformPoint(caption.rect.center)).y;
+                float target = parent.InverseTransformPoint(health!.TransformPoint(health.rect.center)).y + 28;
+                if (Math.Abs(target - current) > .1f)
+                    caption.anchoredPosition += new Vector2(0, target - current);
+            }
+        }
+        if (name == "Action" && label.transform.parent is { } level && level.name == "LevelButton" &&
+            level.parent?.name is "ShovelUI_USA" or "ShovelUI_VCUI")
+        {
+            PlaceHud(label, level.Cast<RectTransform>(), x: 1185, y: 65);
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 4, 24);
+            return;
+        }
+        if (name == "ModInfoText" && label.transform.parent?.name is "Mod4" or "Mod5" &&
+            label.transform.parent.parent?.name == "ArmourerMenu_MainUI")
+        {
+            label.alignment = TextAnchor.MiddleCenter;
+            PlaceHud(label, label.rectTransform, x: 1480);
+            return;
+        }
+        if (name == "HealthText" && label.transform.parent?.name == "Personal")
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 22);
+            return;
+        }
+        if (name == "Text" && (label.transform.parent?.parent?.name == "BottomButtonKeys" ||
+            (label.transform.parent?.name is "EnterButton" or "LiftDoorgunEnterButton" &&
+             label.transform.parent.parent?.name is "NearAircraftUI_Off" or "NearShipUI") ||
+            (label.transform.parent?.name is "SoldiersEnterButton" or "SoldiersExitButton" &&
+             label.transform.parent.parent?.name == "OperateTankUI")))
+        {
+            // The boarding and disembarking shortcuts share a single column.
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 26);
+            return;
+        }
+        if (name is "SecArmamentNameText" or "MainArmamentNameText" or "AirToAirArmamentNameText" &&
+            label.transform.parent?.parent?.name == "OperateAirPlaneUI")
+        {
+            FitTextWidth(label, translated, Math.Min(label.rectTransform.rect.width - 4, 98), 18);
+            return;
+        }
+        if ((name == "KeyhintFireText" && label.transform.parent?.name == "AirToAirButton") ||
+            (name == "KeyhintText" && label.transform.parent?.name == "BombButton"))
+        {
+            // Reserve the top row for Ctrl and multi-digit ammunition counts.
+            var rect = label.rectTransform;
+            rect.anchorMin = new Vector2(rect.anchorMin.x, .5f);
+            rect.anchorMax = new Vector2(rect.anchorMax.x, .5f);
+            rect.pivot = new Vector2(rect.pivot.x, .5f);
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, 0);
+            label.alignment = TextAnchor.MiddleLeft;
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 2, 18);
+            return;
+        }
+        if (name is "ChannelNameText" or "FrequencyText" && label.transform.parent?.name == "OperateRadioUI")
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 28);
+            return;
+        }
+        if (name is "DisplayText" or "DisplayTextLine2" or "DisplayTextLine3" or "DisplayTextLine4" or "DisplayTextLine5" or "DisplayColorText")
+        {
+            // Keep the queue between the player stats and the weapon slots.
+            const int width = 700;
+            var rect = label.rectTransform;
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            if (name == "DisplayColorText")
+            {
+                label.alignment = TextAnchor.MiddleCenter;
+                PlaceHud(label, rect, y: 1024);
+            }
+            else
+            {
+                // Reserve the top for the color alert. The parent panels already step down by 30.
+                int row = name == "DisplayText" ? 0 : name[^1] - '1';
+                rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, 406 - 8 * row);
+            }
+            FitTextWidth(label, translated, width - 12, name == "DisplayColorText" ? 28 : 26);
+            return;
+        }
+        if (name is "SkillGainLine1" or "SkillGainLine2" or "SkillGainLine3" or "SkillGainLine4" or "SkillGainLine5"
+            && label.transform.parent?.name == "Reposition")
+        {
+            // Both queues share the same label names. XP starts at 600 px, skills at 320 px.
+            var rect = label.rectTransform;
+            bool xp = rect.rect.width >= 500;
+            int row = name[^1] - '1';
+            if (!xp)
+                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 380);
+            rect.anchoredPosition = xp ? new Vector2(0, 195 - 38 * row) : new Vector2(40, -200 - 36 * row);
+            FitTextWidth(label, translated, rect.rect.width - 12, xp ? 28 : 25);
+            return;
+        }
         if (name == "LoadoutNameText" && label.transform.parent is { } loadoutRow &&
             loadoutRow.parent?.name == "HeliLoadoutMenu")
         {
@@ -344,7 +565,7 @@ public sealed class Plugin : BasePlugin
             label.resizeTextMinSize = Math.Max(10, label.fontSize * 3 / 4);
             label.resizeTextForBestFit = true;
         }
-        if (name is "SkillGainLine1" or "SkillGainLine2" or "SkillGainLine3" or "SkillGainLine4" && label.resizeTextForBestFit)
+        if (name is "SkillGainLine1" or "SkillGainLine2" or "SkillGainLine3" or "SkillGainLine4" or "SkillGainLine5" && label.resizeTextForBestFit)
         {
             int minimum = Math.Max(10, label.resizeTextMaxSize / 2);
             if (label.resizeTextMinSize > minimum)
