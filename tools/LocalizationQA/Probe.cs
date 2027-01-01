@@ -157,7 +157,8 @@ public sealed partial class QaStep
             foreach (var t in Menu()) yield return t;
             foreach (var t in SelectSide()) yield return t;
         }
-        if (!requested.Overlaps(new[]{"save","combat","equipment","player","world","missions","hud"})) yield break;
+        bool transport = Want("river") || Want("air") || Want("service");
+        if (!transport && !requested.Overlaps(new[]{"save","combat","equipment","player","world","missions","hud"})) yield break;
 
         string key = Vc ? "GameSavedUSA" : "GameSavedCSA";
         string date = Vc ? "USaveTime" : "CSAveTime";
@@ -166,13 +167,15 @@ public sealed partial class QaStep
         Require((expected == "") == seed, "Ячейка не соответствует паспорту тестового сохранения");
         if (!seed) Require(PlayerPrefs.GetString(date) == Env("DATE"), "Изменилась дата сохранения");
         // Early fixtures were saved before the game had spawned the squad. Do not overwrite them.
-        bool fresh = !seed && (Want("combat") || Want("equipment")) &&
-            PlayerPrefs.GetInt(Vc ? "USoldiersInPlayerSquad" : "CSoldiersInPlayerSquad") == 0;
+        if (transport) Require(!Vc && !seed, "Для отдельной карьеры нужна готовая ячейка США.");
+        bool fresh = transport || (!seed && (Want("combat") || Want("equipment")) &&
+            PlayerPrefs.GetInt(Vc ? "USoldiersInPlayerSquad" : "CSoldiersInPlayerSquad") == 0);
         if (seed || fresh)
         {
-            if (fresh) Note("В старом сохранении нет отделения. Начинаем кампанию без записи в ячейку.");
+            if (fresh) Note("Начинаем временную кампанию без записи в ячейку.");
+            var branch = Vc ? "VietcongButton" : Want("river") ? "MRFButton" : Want("air") ? "ArmyAviatorButton" : "ArmyButton";
             foreach (var name in new[]{"BattleRetireButton","YesButton", "Canvas/LoyaltySelectMenu/"+(Vc?"NVAButton":"USAButton"),
-                Vc?"VietcongButton":"ArmyButton", "ConfirmButton","PlayJoinArmyButton"})
+                branch, "ConfirmButton","PlayJoinArmyButton"})
             {
                 ClickRequired(name);
                 yield return .35f;
@@ -224,7 +227,12 @@ public sealed partial class QaStep
         }
         else if (fresh)
         {
-            Inspect("field.deployment");
+            if (transport)
+            {
+                Require(GameManager.Instance.ArmyBranchUS == (Want("river") ? 3 : Want("air") ? 4 : 1), "Не совпал род войск США.");
+                if (Want("air")) Require(GameManager.Instance.ArmySubPilotBranchUS == 1, "Не выбрана армейская авиация.");
+            }
+            Inspect(transport ? requested.Single() + ".deployment" : "field.deployment");
         }
         else
         {

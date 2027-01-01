@@ -7,6 +7,50 @@ using UnityEngine;
 
 public sealed partial class QaStep
 {
+    // The game's B and R handlers cycle recursively. Never call them on an empty
+    // or all-disabled list, even when the airfield menu is open.
+    [HideFromIl2Cpp]
+    private static int Choices(AirplaneControl a, bool main)
+    {
+        var allowed = main ? a.MainArmamentAllowed : a.SecArmamentsAllowed;
+        if (allowed == null) return 0;
+        int n = 0;
+        for (int i = 0; i < allowed.Count; i++)
+            if (allowed[i]) n++;
+        return n;
+    }
+
+    [HideFromIl2Cpp]
+    private void CycleAirWeapons(AirplaneControl a, AircraftLoadoutUI ui)
+    {
+        foreach (bool main in new[] { true, false })
+        {
+            int count = Choices(a, main);
+            if (count < 2) continue;
+            int Current() => main ? a.MainArmament : a.SecArmament;
+            var display = main ? ui.MainArmamentDisplay : ui.SecArmamentDisplay;
+            var shadow = main ? ui.MainArmamentDisplayShadow : ui.SecArmamentDisplayShadow;
+            var names = main ? AircraftWeaponManager.Instance.MainArmamentsNames : AircraftWeaponManager.Instance.SecArmamentsNames;
+            var key = main ? "B" : "R";
+            int first = Current();
+            for (int i = 0; i < count; i++)
+            {
+                if (!a.PlayerInPlane || a.flightTimeSecs >= 48 || !AircraftWeaponManager.Instance.NearAirbase ||
+                    !ui.AircraftLoadMainUI.activeInHierarchy || AirplaneManager.Instance.ActiveAirplaneControl != a) break;
+                int before = Current();
+                if (main) ui.MainArmamentChange();
+                else ui.SecArmamentChange();
+                int after = Current();
+                Require(after != before && after >= 0 && after < names.Count, $"Не сменилось вооружение {a.name}, {key}.");
+                WorldPanel($"equipment.live.plane.{key}.{after}", ui.AircraftLoadMainUI);
+                Note($"{a.name}, {key}, {before} → {after}, «{names[after]}» → «{display.text}», БК {(main ? a.MainAmmo : a.SecAmmo)}.");
+                Require(display.text == shadow.text && (string.IsNullOrWhiteSpace(names[after]) ||
+                    !string.IsNullOrWhiteSpace(display.text)), "Текст вооружения самолёта пуст или не совпадает с тенью.");
+                if (after == first) break;
+            }
+        }
+    }
+
     // Test setup only moves the on-foot character. The game has to offer the action
     // itself. Never set ActiveTank, PlayerNear, crew, fuel, HP or a key state.
     [HideFromIl2Cpp]
@@ -71,8 +115,24 @@ public sealed partial class QaStep
             b.RefBoatAI && b.RefBoatAI.Passive && b.RefBoatAI.CrewList.Count == 0 &&
             b.OperateShipPosition && Mathf.Abs(b.EngineThrottle) < .01f && Still(b.ShipRigidbody);
 
-        var tanks = UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<TankControl>(), false)
-            .Select(x => x.Cast<TankControl>()).Where(Near).OrderBy(t => (t.transform.position - start).sqrMagnitude).ToArray();
+        // On a fresh deployment the sector enables its parked equipment over
+        // multiple frames. An early empty list is not proof of an empty base.
+        TankControl[] Ground() => SupplyObjects<TankControl>().Where(Near)
+            .OrderBy(t => (t.transform.position - start).sqrMagnitude).ToArray();
+        var tanks = Ground();
+        if (Want("service") && !tanks.Any(GroundFree))
+        {
+            float since = Time.time, now = Time.realtimeSinceStartup;
+            do
+            {
+                yield return .7f;
+                if (!CanApproach()) { Gap("equipment.live", "Недоступно управление после загрузки базы."); yield break; }
+                tanks = Ground();
+                if (tanks.Any(GroundFree)) break;
+            }
+            while (Waiting(since, now, 18f));
+            Note($"Ожидание техники базы {Time.time - since:F1} с.");
+        }
         var air = UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<AirplaneControl>(), false)
             .Select(x => x.Cast<AirplaneControl>()).Where(Near).OrderBy(a => (a.transform.position - start).sqrMagnitude).ToArray();
         var ships = UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<ShipControl>(), false)
@@ -87,11 +147,26 @@ public sealed partial class QaStep
             Note($"Авиация {a.name}, экипаж {a.Crew}, стоянка {a.Passive}, пилот {a.PilotAI}, двигатель {a.EngineOn}, сторона {a.RefAirplaneAI?.Faction}, счётчик {a.flightTimeSecs}.");
 
         var tu = TankUI.Instance;
-        bool groundDone = false, repairSeen = false;
+        bool groundDone = false, repairSeen = false, refuelSeen = false;
+        if (Want("service"))
+        {
+            var parked = tanks.Where(GroundFree).Where(t => (t.transform.position - start).sqrMagnitude < 290f * 290f)
+                .OrderByDescending(t => t.HP < t.startHP).ThenByDescending(t => t.Tank)
+                .ThenBy(t => Mathf.Abs((t.transform.position - start).magnitude - 90f)).FirstOrDefault();
+            if (parked)
+            {
+                foreach (float step in ServicePad(parked!)) yield return step;
+                ReturnToStart();
+                yield return .5f;
+            }
+            else Gap("equipment.live.workshop", "Нет свободной машины в 290 м от базы.");
+        }
         var pads = UnityEngine.Object.FindObjectsOfType(Il2CppType.Of<RepairPad>(), false)
             .Select(x => x.Cast<RepairPad>()).Where(x => x && x.isActiveAndEnabled).ToArray();
-        foreach (var t in tanks.Where(GroundFree).OrderByDescending(t => pads.Any(p =>
-                     (p.transform.position - t.transform.position).sqrMagnitude < 49f)).ThenByDescending(t => t.Tank).Take(2))
+        float PadDistance(TankControl t) => pads.Where(p => p)
+            .Select(p => (p.transform.position - t.transform.position).magnitude).DefaultIfEmpty(float.PositiveInfinity).Min();
+        foreach (var t in tanks.Where(GroundFree).OrderByDescending(t => PadDistance(t) < 7f)
+                     .ThenByDescending(t => t.HP < t.startHP).ThenByDescending(t => t.Tank).Take(2))
         {
             if (!tu || !CanApproach() || !GroundFree(t)) break;
             try
@@ -103,23 +178,40 @@ public sealed partial class QaStep
                 while (!Offered() && Waiting(begin, real, 2.4f)) yield return .12f;
                 if (!Offered() || !CanApproach() || !GroundFree(t)) continue;
                 WorldPanel("equipment.live.land.enter", tu.NearTankUI);
+                float hp = t.HP, fuel = t.FuelOil;
+                Note($"{t.VehicleName}, класс {t.VehicleType}, прочность {hp}/{t.startHP}, топливо {fuel}, до площадки {PadDistance(t):F1} м.");
                 tu.EnterTankClick();
                 yield return .25f;
                 if (!player.DrivingTank || !t.RefTankMotor.PlayerDriving ||
                     TankManager.Instance.ActiveTank != t.gameObject || !tu.OperateTankUI.activeInHierarchy) continue;
                 WorldPanel("equipment.live.land.drive", tu.OperateTankUI);
                 groundDone = true;
+                if (t.FuelOil > .1f && !GameManager.Instance.Paused)
+                {
+                    if (!t.EngineOn) t.EngineOnOff();
+                    yield return 1f;
+                    if (t && player.DrivingTank && t.EngineOn && TankManager.Instance.ActiveTank == t.gameObject)
+                    {
+                        Inspect("equipment.live.land.engineOn");
+                        fuel = Mathf.Min(fuel, t.FuelOil);
+                        Note($"Мотор {t.VehicleName} запущен, остаток топлива {fuel:F4}.");
+                        t.EngineOnOff();
+                        Inspect("equipment.live.land.engineOff");
+                    }
+                }
                 if (pads.Any(p => p && (p.transform.position - player.transform.position).sqrMagnitude < 49f))
                 {
-                    float hp = t.HP, fuel = t.FuelOil;
                     begin = Time.time;
                     real = Time.realtimeSinceStartup;
-                    while (Waiting(begin, real, 2.3f) && player.DrivingTank) yield return .15f;
-                    Note($"На ремонтной площадке: прочность {hp} → {t.HP}, топливо {fuel} → {t.FuelOil}.");
+                    while (Waiting(begin, real, 12f) && player.DrivingTank && t && t.driverTimeCounter < 48 &&
+                        (Time.time - begin < 3.4f || t.HP < t.startHP || t.FuelOil < 100f)) yield return .15f;
+                    if (!t || !player.DrivingTank || TankManager.Instance.ActiveTank != t.gameObject) continue;
+                    Note($"На ремонтной площадке: прочность {hp} → {t.HP}, топливо {fuel:F4} → {t.FuelOil:F4}, сообщения {string.Join(" / ", ActiveReplies())}.");
                     if (TankLoadoutUI.Instance && TankLoadoutUI.Instance.LoadoutMenu.activeInHierarchy)
                         WorldPanel("equipment.live.land.loadout", TankLoadoutUI.Instance.LoadoutMenu);
                     Inspect("equipment.live.land.pad");
-                    repairSeen = t.HP > hp && t.FuelOil > fuel;
+                    repairSeen = t.HP > hp;
+                    refuelSeen = t.FuelOil > fuel;
                 }
             }
             finally
@@ -134,10 +226,21 @@ public sealed partial class QaStep
             if (groundDone) break;
         }
         if (!groundDone) Gap("equipment.live.land", "Нет доступной свободной машины со штатной подсказкой посадки.");
-        if (!repairSeen) Gap("equipment.live.pad", "Проверить повреждённую машину с неполным баком на ремонтной площадке.");
+        if (!repairSeen) Gap("equipment.live.pad", "Не зафиксирован рост прочности повреждённой машины на площадке.");
+        if (!refuelSeen) Gap("equipment.live.refuel", "Не зафиксирована заправка неполного бака машины.");
 
-        // TankControl checks distance on a timer. Wait for the exit prompt to expire.
+        // The first one-second proximity tick after exiting may reopen the
+        // prompt before the next tick notices that the player has moved away.
+        if (groundDone) yield return 1.15f;
         for (int i = 0; i < 24 && tu && tu.NearTankUI.activeInHierarchy; i++) yield return .15f;
+        if (Want("service"))
+        {
+            if (CanApproach())
+                foreach (float step in CheckWrench()) yield return step;
+            ReturnToStart();
+            Require(CanApproach(), "После обслуживания не удалось вернуться пешком в исходную провинцию.");
+            yield break;
+        }
 
         var au = AirplaneUI.Instance;
         foreach (bool heli in new[] { true, false })
@@ -145,7 +248,8 @@ public sealed partial class QaStep
             string id = heli ? "equipment.live.heli" : "equipment.live.plane";
             bool done = false;
             foreach (var a in air.Where(x => AirFree(x) && x.RefAirplaneMotor.Helicopter == heli)
-                .OrderByDescending(x => x.Cobra || x.UH1C_Gunship).Take(2))
+                .OrderByDescending(x => x.Cobra || x.UH1C_Gunship)
+                .ThenByDescending(x => heli ? 0 : Choices(x, true) + Choices(x, false)).Take(2))
             {
                 if (!au || !CanApproach()) break;
                 try
@@ -161,7 +265,7 @@ public sealed partial class QaStep
                     au.EnterAirplane();
                     begin = Time.time;
                     real = Time.realtimeSinceStartup;
-                    while (Waiting(begin, real, heli && (a.Cobra || a.UH1C_Gunship) ? 10.2f : 4.2f) && player.Flying)
+                    while (Waiting(begin, real, heli && (a.Cobra || a.UH1C_Gunship) ? 10.2f : 5.2f) && player.Flying)
                     {
                         if ((heli && HeliLoadoutUI.Instance.HeliLoadoutKeyHint.activeInHierarchy) ||
                             (!heli && AircraftLoadoutUI.Instance.AircraftLoadButtonKeyUI.activeInHierarchy)) break;
@@ -180,6 +284,27 @@ public sealed partial class QaStep
                         h.HeliLoadoutMenu.SetActive(true);
                         h.HeliLoadoutKeyHint.SetActive(false);
                         WorldPanel(id + ".loadout", h.HeliLoadoutMenu);
+                        if ((a.Cobra || a.UH1C_Gunship) && a.RefHelicopterControl && HeliLoadoutManager.Instance)
+                        {
+                            var control = a.RefHelicopterControl;
+                            int Current() => a.Cobra ? control.CobraLoadout : control.HueyGunshipLoadout;
+                            int count = a.Cobra ? 6 : 5;
+                            int first = Current();
+                            for (int i = 0; i < count && h.HeliLoadoutMenu.activeInHierarchy && a.PlayerInPlane &&
+                                 AirplaneManager.Instance.ActiveAirplaneControl == a && a.flightTimeSecs < 48; i++)
+                            {
+                                int before = Current();
+                                if (a.Cobra) HeliLoadoutManager.Instance.ChangeCobraLoadout();
+                                else HeliLoadoutManager.Instance.ChangeHueyGunshipLoadout();
+                                int after = Current();
+                                WorldPanel(id + ".B." + after, h.HeliLoadoutMenu);
+                                Note($"{a.name}, B, {before} → {after}, «{h.LoadoutName.text}» «{h.LoadoutInfo.text}».");
+                                Require(after == before % count + 1 && h.LoadoutName.text.StartsWith($"({after})") &&
+                                    h.LoadoutInfo.text.Any(c => c >= 'а' && c <= 'я'), "Не подтверждена смена комплекта вертолёта.");
+                                if (after == first) break;
+                                yield return .12f;
+                            }
+                        }
                         h.HeliLoadoutMenu.SetActive(false);
                         h.HeliLoadoutKeyHint.SetActive(true);
                     }
@@ -196,6 +321,7 @@ public sealed partial class QaStep
                             l.AircraftLoadButtonKeyUI.SetActive(false);
                             l.AircraftRearmRefuelButtonKeyUI.SetActive(false);
                             WorldPanel(id + ".loadout", l.AircraftLoadMainUI);
+                            CycleAirWeapons(a, l);
                             l.AircraftLoadMainUI.SetActive(false);
                             l.AircraftLoadButtonKeyUI.SetActive(true);
                             l.AircraftRearmRefuelButtonKeyUI.SetActive(!a.ArmedFully);
@@ -222,8 +348,9 @@ public sealed partial class QaStep
         // The aircraft prompt is cleared by a periodic game check after exiting.
         for (int i = 0; i < 24 && AircraftLoadoutUI.Instance &&
             AircraftLoadoutUI.Instance.AircraftLoadButtonKeyUI.activeInHierarchy; i++) yield return .2f;
-        foreach (var s in ships.Where(ShipFree).Take(1))
+        foreach (var s in ships.Where(ShipFree).OrderByDescending(s => Want("river") && s.ShipType == 3).Take(3))
         {
+            for (int i = 0; i < 20 && sm && sm.ActiveShipControl && sm.ActiveShipControl != s; i++) yield return .2f;
             if (!su || !sm || !CanApproach()) break;
             try
             {
@@ -235,10 +362,12 @@ public sealed partial class QaStep
                 if (!Offered() || !CanApproach() || !ShipFree(s)) continue;
                 WorldPanel("equipment.live.ship.board", su.NearShipUI);
                 su.BoardShip();
-                yield return .2f;
+                yield return .1f;
+                if (s) Note($"На палубе {s.ShipName}, у судна {s.PlayerNear}, выбрано {sm.ActiveShipControl == s}, " +
+                    $"мостик {su.NearBridgeUI.activeInHierarchy}, стоянка {s.Docked}, дистанция {(player.transform.position - s.transform.position).magnitude:F1} м.");
                 // Boarding an ATC takes the player's squad aboard, too. Verify the actual E conditions.
                 if (!s || sm.ActiveShipControl != s || !s.PlayerNear || !su.NearBridgeUI.activeInHierarchy ||
-                    !s.Docked || s.RefShipMotor.PlayerSailingShip || s.PlayerInTurret != 0 ||
+                    s.RefShipMotor.PlayerSailingShip || s.PlayerInTurret != 0 ||
                     WeaponManager.Instance.ReloadingMain || WeaponManager.Instance.ReloadingSecondary ||
                     GameManager.Instance.Paused || PlayerStats.Instance.PlayerIsDead) continue;
                 WorldPanel("equipment.live.ship.bridge", su.NearBridgeUI);
@@ -246,6 +375,7 @@ public sealed partial class QaStep
                 yield return .3f;
                 if (!player.Sailing || !s.RefShipMotor.PlayerSailingShip || !su.ShipInfoUI.activeInHierarchy) continue;
                 WorldPanel("equipment.live.ship.controls", su.ShipInfoUI);
+                Note($"Управление {s.ShipName}, «{su.ShipTypeName.text}», «{su.ShipHP.text}», «{su.ShipThrottle.text}».");
                 sailed = true;
             }
             finally
@@ -253,6 +383,7 @@ public sealed partial class QaStep
                 if (s && player.Sailing && sm.ActiveShipControl == s) su.AnkerDown();
                 ReturnToStart();
             }
+            if (sailed) break;
         }
         if (!sailed)
         {

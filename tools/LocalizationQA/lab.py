@@ -202,6 +202,8 @@ def launch(source, folder, tag, side, groups, timeout=360, *, wait_for_armourer=
     env["RU_QA_WAIT_ARMOURER"] = "1" if wait else "0"
     if wait:
         timeout += 480
+    if "service" in groups:
+        timeout += 480  # Up to three return trips with a 60 s base resupply timer.
     # Batch mode prevents cursor capture. Keep graphics enabled for UI measurements.
     # Unity can still activate a window on resize, so isolate it from the user's desktop.
     args = [GAME/"Vietnam War.exe", "-ru-qa", "-batchmode", "-screen-fullscreen","0","-screen-width","1920",

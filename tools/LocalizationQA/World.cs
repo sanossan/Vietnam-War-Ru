@@ -44,7 +44,8 @@ public sealed partial class QaStep
         {
             foreach (float t in MissionAndMap(main)) yield return t;
         }
-        if (Want("combat") || Want("equipment"))
+        bool transport = Want("river") || Want("air") || Want("service");
+        if (Want("combat") || Want("equipment") || transport)
         {
             // Only the disposable campaign may exercise actions that can grant achievements.
             // Suspend the game's own statistics integration, restore it before normal shutdown.
@@ -56,6 +57,16 @@ public sealed partial class QaStep
                 if (connected) integration.m_bInitialized = false;
                 Require(!SteamManager.Initialized, "Не удалось изолировать игровую статистику.");
                 Note("Действия в тестовой кампании. Запись достижений и статистики игры отключена.");
+                // FolderControl activates the equipment at the spawn point in batches.
+                // Wait for this to settle before the first order or interaction.
+                float until = Time.realtimeSinceStartup + 24f;
+                int stable = 0;
+                while (stable < 3 && Time.realtimeSinceStartup < until)
+                {
+                    yield return .65f;
+                    if (SupplyObjects<FolderControl>().Any(f => f.PlayerInArea && f.toggleRoutine != null)) stable = 0;
+                    else stable++;
+                }
                 if (Want("combat"))
                 {
                     foreach (float t in CheckLiveOrders()) yield return t;
@@ -70,9 +81,10 @@ public sealed partial class QaStep
                     }
                     else Gap("combat.live.support", "Персонажу недоступна рация после приказов.");
                 }
+                if (Want("equipment") || transport)
+                    foreach (float t in CheckLiveTransport()) yield return t;
                 if (Want("equipment"))
                 {
-                    foreach (float t in CheckLiveTransport()) yield return t;
                     // Give delayed game prompts time to clear between unrelated interactions.
                     if (QuickTextUI.Instance.QuickTextLine5DisplayUI.activeSelf ||
                         (ShipUI.Instance && ShipUI.Instance.NearBridgeUI.activeInHierarchy)) yield return 2.8f;

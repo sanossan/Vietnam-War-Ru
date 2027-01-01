@@ -54,11 +54,33 @@ class LabTests(unittest.TestCase):
             self.assertIn("-batchmode", args)
             self.assertNotIn("-nographics", args)
             self.assertEqual(isolated.call_args.args[2]["RU_QA_WAIT_ARMOURER"], "0")
-            for groups, flag, timeout in [(["equipment"], "1", 840), (["save"], "0", 360)]:
+            for groups, flag, timeout in [(["equipment"], "1", 840), (["save"], "0", 360),
+                                          (["service"], "0", 840), (["river"], "0", 360), (["air"], "0", 360)]:
                 with self.assertRaisesRegex(PermissionError, "desktop"):
                     lab.launch(self.game, self.root/".work", "us", "us", groups, wait_for_armourer=True)
                 self.assertEqual(isolated.call_args.args[2]["RU_QA_WAIT_ARMOURER"], flag)
                 self.assertEqual(isolated.call_args.args[3], timeout)
+
+    def test_transport_careers_require_us_equipment(self):
+        for change in ({"groups": "combat"}, {"changed": True}, {"static": True}, {"side": "vc"}):
+            args = run.argparse.Namespace(groups="equipment", side="both", changed=False, static=False,
+                                          wait_for_armourer=False, check_gunshop=False, transport_career=["river"])
+            vars(args).update(change)
+            with self.subTest(change=change), self.assertRaisesRegex(RuntimeError, "TransportCareer"):
+                run.run(args)
+
+    def test_transport_plan_deduplicates_without_switching_sides(self):
+        args = run.argparse.Namespace(groups="equipment", side="both", plan=True, inventory=None,
+                                      changed=False, static=False, wait_for_armourer=False, check_gunshop=False,
+                                      transport_career=["river", "air", "river", "service"])
+        with patch.object(run, "QA", self.root), patch.object(run, "inventory_path", return_value=self.root), \
+                patch.object(run, "signatures", return_value={"equipment":"key"}), \
+                patch.object(run, "session") as session, patch("builtins.print") as output:
+            self.assertEqual(run.run(args), 0)
+            session.assert_not_called()
+            self.assertEqual(output.call_args_list[0].args[0], "us")
+            self.assertEqual(output.call_args_list[1].args[-1], "river, air, service")
+            self.assertEqual(output.call_args_list[2].args[0], "vc")
 
     def test_additional_weapon_checks_require_a_live_equipment_run(self):
         for flag in ("wait_for_armourer", "check_gunshop"):

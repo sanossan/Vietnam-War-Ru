@@ -20,6 +20,10 @@ menu, career, slots, guide, save, player, combat, equipment, world, missions, hu
 .PARAMETER CheckGunshop
 После проверки equipment за США дополнительно проверить магазин в диагностической
 гражданской кампании. В Update 63 кнопка выбора этой кампании скрыта.
+.PARAMETER TransportCareer
+После equipment за США дополнительно проверить технику в речной флотилии
+(river), авиации (air) или построить мастерскую у припаркованной машины (service).
+Можно указать несколько сценариев через запятую.
 .PARAMETER Runtime
 Корень доверенной тестовой копии той же сборки с BepInEx и interop для первого запуска.
 .EXAMPLE
@@ -39,6 +43,7 @@ param(
     [switch]$ForceCoverage,
     [switch]$WaitForArmourer,
     [switch]$CheckGunshop,
+    [ValidateSet('river','air','service')][string[]]$TransportCareer = @(),
     [string]$GamePath = "${env:ProgramFiles(x86)}\Steam\steamapps\common\VietnamWar",
     [string]$Runtime,
     [string]$Inventory,
@@ -60,6 +65,7 @@ if ($StaticOnly) { $parameters += '--static' }
 if ($ForceCoverage) { $parameters += '--force-coverage' }
 if ($WaitForArmourer) { $parameters += '--wait-for-armourer' }
 if ($CheckGunshop) { $parameters += '--check-gunshop' }
+foreach ($career in $TransportCareer) { $parameters += '--transport-career', $career.ToLowerInvariant() }
 if ($Runtime) { $parameters += @('--runtime', $Runtime) }
 if ($Inventory) { $parameters += @('--inventory', $Inventory) }
 & $Python @parameters

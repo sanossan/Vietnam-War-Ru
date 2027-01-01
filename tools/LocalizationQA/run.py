@@ -163,6 +163,10 @@ def run(args):
     if args.check_gunshop:
         check("equipment" in chosen and args.side != "vc" and not args.static and not args.changed,
               "Для -CheckGunshop нужна группа equipment за США без -StaticOnly и -Changed.")
+    careers = list(dict.fromkeys(args.transport_career))
+    if careers:
+        check("equipment" in chosen and args.side != "vc" and not args.static and not args.changed,
+              "Для -TransportCareer нужна группа equipment за США без -StaticOnly и -Changed.")
     sides = ["us","vc"] if args.side=="both" else [args.side]
     start = time.monotonic()
     store = QA/"history.json"
@@ -172,6 +176,8 @@ def run(args):
     if args.plan:
         for side,(pending,prior) in plans.items():
             print(side, "запустить", ", ".join(pending) or "—", "ранее", ", ".join(prior) or "—")
+            if side == "us" and careers:
+                print("Дополнительные карьеры США —", ", ".join(careers))
         print("Инвентарь",inventory_path(args.inventory))
         return 0
     folder = QA/"runs"/datetime.now().strftime("%Y%m%d-%H%M%S-%f")
@@ -209,6 +215,11 @@ def run(args):
                     data["sessions"].append(session(args,folder,side+"-restart",side,["save"],data["coverage"]["entries"]))
                 if first["errors"] and not first["screens"]:
                     raise RuntimeError("Сбой до первой проверки экрана, дальнейшие запуски остановлены")
+                if side == "us":
+                    for career in careers:
+                        if any(s["errors"] for s in data["sessions"]):
+                            break
+                        data["sessions"].append(session(args,folder,"us-"+career,side,[career],data["coverage"]["entries"]))
                 if args.check_gunshop and side == "us" and not any(s["errors"] for s in data["sessions"]):
                     data["sessions"].append(session(args,folder,"us-gunshop",side,["gunshop"],data["coverage"]["entries"]))
             check(signatures()==keys, "Во время прогона изменились исходники. Повторите затронутые группы.")
@@ -243,6 +254,7 @@ if __name__=="__main__":
     parser.add_argument("--force-coverage",action="store_true")
     parser.add_argument("--wait-for-armourer",action="store_true")
     parser.add_argument("--check-gunshop",action="store_true")
+    parser.add_argument("--transport-career",action="append",choices=("river","air","service"),default=[])
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan",action="store_true")
     mode.add_argument("--static",action="store_true")
