@@ -183,6 +183,7 @@ def compile_modules(folder):
 
 def launch(source, folder, tag, side, groups, timeout=360):
     import winreg
+    from desktop import run_isolated
     ensure_idle()
     verify(steam_game(source))
     local_dir(folder)
@@ -197,22 +198,17 @@ def launch(source, folder, tag, side, groups, timeout=360):
     check("Russian = true" in (GAME/"BepInEx/config/vietnamwar.ru.cfg").read_text(), "Отключена локаль ru")
     env = dict(os.environ, RU_QA_BUILD=BUILD, RU_QA_OUT=str(output), RU_QA_GROUPS=",".join(groups),
                RU_QA_SIDE=side, RU_QA_PROVINCE=str(expected.get("province","")), RU_QA_DATE=expected.get("date",""))
-    info = subprocess.STARTUPINFO()
-    info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-    info.wShowWindow = subprocess.SW_HIDE
-    args = [GAME/"Vietnam War.exe", "-ru-qa", "-screen-fullscreen","0","-screen-width","1920",
+    # Batch mode prevents cursor capture. Keep graphics enabled for UI measurements.
+    # Unity can still activate a window on resize, so isolate it from the user's desktop.
+    args = [GAME/"Vietnam War.exe", "-ru-qa", "-batchmode", "-screen-fullscreen","0","-screen-width","1920",
             "-screen-height","1080","-logFile",log]
     print(f"{tag}: {', '.join(groups)}", flush=True)
-    with subprocess.Popen(args, cwd=GAME, env=env, startupinfo=info) as proc:
-        try:
-            code = proc.wait(timeout)
-        except BaseException:
-            if proc.poll() is None:
-                proc.terminate()
-            raise
-        finally:
-            if loader.is_file():
-                shutil.copy2(loader,folder/f"{tag}-plugin.log")
+    previous_log = loader.stat().st_mtime_ns if loader.is_file() else None
+    try:
+        code = run_isolated(args, GAME, env, timeout)
+    finally:
+        if loader.is_file() and loader.stat().st_mtime_ns != previous_log:
+            shutil.copy2(loader,folder/f"{tag}-plugin.log")
     check(log.is_file() and (GAME/DATA).as_posix().lower() in log.read_text(errors="replace").replace("\\","/").lower(),
           "Unity запущена вне лаборатории или не записала путь")
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "\\".join(("Software", *PROFILE))):

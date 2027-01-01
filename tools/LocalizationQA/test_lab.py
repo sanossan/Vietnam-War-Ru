@@ -1,5 +1,6 @@
 import tempfile
 from pathlib import Path
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -35,6 +36,23 @@ class LabTests(unittest.TestCase):
     def test_refuse_non_workspace_lab(self):
         with self.assertRaises(RuntimeError):
             lab.local_dir(lab.ROOT/"src")
+
+    @unittest.skipUnless(sys.platform == "win32", "Windows desktops")
+    def test_batch_launch_without_interactive_fallback(self):
+        config = self.game/"BepInEx/config/vietnamwar.ru.cfg"
+        config.parent.mkdir(parents=True)
+        config.write_text("Russian = true")
+        with patch.object(lab, "ROOT", self.root), patch.object(lab, "GAME", self.game), \
+                patch.object(lab, "QA", self.root), patch.object(lab, "ensure_idle"), \
+                patch.object(lab, "verify"), patch("lab.subprocess.Popen") as popen, \
+                patch("desktop.run_isolated", side_effect=PermissionError("desktop")) as isolated:
+            with self.assertRaisesRegex(PermissionError, "desktop"):
+                lab.launch(self.game, self.root/".work", "us-restart", "us", ["save"])
+            popen.assert_not_called()
+            args = isolated.call_args.args[0]
+            self.assertIn("-ru-qa", args)
+            self.assertIn("-batchmode", args)
+            self.assertNotIn("-nographics", args)
 
     def test_field_deployment_cannot_substitute_for_loading(self):
         args = run.argparse.Namespace(game=self.game)

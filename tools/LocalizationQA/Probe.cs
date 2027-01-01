@@ -137,6 +137,8 @@ public sealed partial class QaStep
 
     private IEnumerable<float> Run()
     {
+        Require(Application.isBatchMode, "Проверка остановлена до загрузки карты. Для запуска нужен -batchmode.");
+        Note("Unity работает в пакетном режиме без пользовательского ввода.");
         Note($"PROFILE {Env("BUILD")} {Env("SIDE")} {Screen.width}x{Screen.height}");
         foreach (var t in SelectSide()) yield return t;
         Inspect("start.main");
