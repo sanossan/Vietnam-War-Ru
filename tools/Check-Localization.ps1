@@ -14,6 +14,9 @@ menu, career, slots, guide, save, player, combat, equipment, world, missions, hu
 Показывает план без запуска игры и без записи файлов.
 .PARAMETER StaticOnly
 Проверяет только покрытие локали.
+.PARAMETER WaitForArmourer
+В группе equipment дождаться доступности приказа об отходе, чтобы заработать репутацию
+для платной доработки. Увеличивает время проверки до нескольких минут на сторону.
 .PARAMETER Runtime
 Корень доверенной тестовой копии той же сборки с BepInEx и interop для первого запуска.
 .EXAMPLE
@@ -31,6 +34,7 @@ param(
     [switch]$Plan,
     [switch]$StaticOnly,
     [switch]$ForceCoverage,
+    [switch]$WaitForArmourer,
     [string]$GamePath = "${env:ProgramFiles(x86)}\Steam\steamapps\common\VietnamWar",
     [string]$Runtime,
     [string]$Inventory,
@@ -50,6 +54,7 @@ if ($Changed) { $parameters += '--changed' }
 if ($Plan) { $parameters += '--plan' }
 if ($StaticOnly) { $parameters += '--static' }
 if ($ForceCoverage) { $parameters += '--force-coverage' }
+if ($WaitForArmourer) { $parameters += '--wait-for-armourer' }
 if ($Runtime) { $parameters += @('--runtime', $Runtime) }
 if ($Inventory) { $parameters += @('--inventory', $Inventory) }
 & $Python @parameters

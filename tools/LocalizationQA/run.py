@@ -80,7 +80,8 @@ def session(args, folder, tag, side, requested, count):
     failure = None
     seeded = False
     try:
-        seeded = lab.launch(args.game, folder, tag, side, requested)
+        seeded = lab.launch(args.game, folder, tag, side, requested,
+                            wait_for_armourer=args.wait_for_armourer)
     except Exception as exc:
         failure = str(exc)
     result = analyze(folder/(tag+".jsonl"))
@@ -156,6 +157,9 @@ def summarize(data):
 
 def run(args):
     chosen = groups(args.groups.lower().split(","))
+    if args.wait_for_armourer:
+        check("equipment" in chosen and not args.static and not args.changed,
+              "Для -WaitForArmourer нужна группа equipment без -StaticOnly и -Changed.")
     sides = ["us","vc"] if args.side=="both" else [args.side]
     start = time.monotonic()
     store = QA/"history.json"
@@ -232,6 +236,7 @@ if __name__=="__main__":
     parser.add_argument("--side",choices=("us","vc","both"),default="both")
     parser.add_argument("--changed",action="store_true")
     parser.add_argument("--force-coverage",action="store_true")
+    parser.add_argument("--wait-for-armourer",action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan",action="store_true")
     mode.add_argument("--static",action="store_true")

@@ -85,6 +85,9 @@ public sealed partial class QaStep
         try
         {
             foreach (float t in SupplyStation(origin)) yield return t;
+            if (Env("WAIT_ARMOURER") == "1" && SkillManager.Instance.Reputation < 4)
+                foreach (float t in SupplyEarnReputation()) yield return t;
+            if (PlayerStats.Instance.PlayerIsDead) yield break;
             foreach (float t in SupplyArmourer(origin)) yield return t;
             // Let the return message expire before moving to a distant construction site.
             var headline = QuickTextUI.Instance.QuickHeadlineTextDisplayUI;
@@ -431,6 +434,34 @@ public sealed partial class QaStep
         }
     }
 
+    // F2 → F6 is available after the squad has recorded 16 positions at 20 s intervals.
+    // Wait for the game's cooldown. Never write the timer, the roster or reputation.
+    private IEnumerable<float> SupplyEarnReputation()
+    {
+        var s = SquadManager.Instance;
+        bool Ready() => SupplyOffline() && s && s.PlayerSquad && s.Squad && !GameManager.Instance.Paused &&
+            !PlayerStats.Instance.PlayerIsDead && !PlayerMotor.Instance.POWWeaponsTaken && OrdersCount(_ => true) >= 4;
+        if (!Ready()) { Gap("equipment.reputation", "Для отхода нужно боеспособное отделение."); yield break; }
+        float stop = Time.realtimeSinceStartup + 450;
+        Note($"Ожидание приказа об отходе, таймер {s.timeSinceFallBack}, бойцов {OrdersCount(_ => true)}.");
+        while (Ready() && s.timeSinceFallBack <= 300 && SkillManager.Instance.Reputation < 4 &&
+               Time.realtimeSinceStartup < stop) yield return 1f;
+        if (SkillManager.Instance.Reputation >= 4) yield break;
+        if (!Ready() || s.timeSinceFallBack <= 300 || s.FallBackPositions.Count == 0)
+        {
+            Gap("equipment.reputation", "Отход пока недоступен или отделение потеряло бойцов.");
+            yield break;
+        }
+        float before = SkillManager.Instance.Reputation;
+        foreach (float t in LiveSubmenu(2, "equipment.reputation", () =>
+        {
+            if (Ready() && s.timeSinceFallBack > 300 && s.FallBackPositions.Count > 0) s.FallBack();
+        })) yield return t;
+        Note($"Отход отделения, репутация {before} → {SkillManager.Instance.Reputation}, таймер {s.timeSinceFallBack}.");
+        if (s.timeSinceFallBack > 0 || SkillManager.Instance.Reputation <= before)
+            Gap("equipment.reputation", "Начисление репутации за отход не подтверждено.");
+    }
+
     private IEnumerable<float> SupplyArmourer(Vector3 origin)
     {
         var p = PlayerMotor.Instance;
@@ -467,6 +498,8 @@ public sealed partial class QaStep
             yield break;
         }
         if (!upgrade) Gap("equipment.armourerUpgrade", "Меньше 4 ед. репутации, выбрана бесплатная чистка.");
+        else if (m.CurrentMod != 2 || rep - SkillManager.Instance.Reputation != 4f)
+            Gap("equipment.armourerUpgrade", "Не подтверждено списание 4 ед. репутации за расширение газоотвода.");
         // Stay just outside the interaction radius. A simulated shopkeeper may unload at the spawn point.
         var waiting = npc.transform.position + npc.transform.forward * 7f + Vector3.up * .25f;
         p.transform.position = waiting;
@@ -474,7 +507,16 @@ public sealed partial class QaStep
         float end = Time.realtimeSinceStartup + 65;
         while (!m.WeaponIsReady && Time.realtimeSinceStartup < end && !PlayerStats.Instance.PlayerIsDead) yield return .2f;
         Note($"Ожидание оружейника {Time.time-start:F1} с игрового времени, готово {m.WeaponIsReady}, продавец доступен {npc && npc.isActiveAndEnabled}, игрок погиб {PlayerStats.Instance.PlayerIsDead}.");
-        if (m.WeaponIsReady) Inspect("equipment.armourerFinish");
+        if (m.WeaponIsReady)
+        {
+            Inspect("equipment.armourerFinish");
+            if (upgrade)
+            {
+                Note($"До выдачи, доработка № 2 готова {m.ModificationsReady.Contains(2)}, множитель темпа стрельбы {w.ModRateOfFireFactor}.");
+                if (!m.ModificationsReady.Contains(2))
+                    Gap("equipment.armourerFinish", "В списке выполненных работ нет расширения газоотвода.");
+            }
+        }
         if (m.WeaponIsReady && !PlayerStats.Instance.PlayerIsDead)
         {
             p.transform.position = npc && npc.isActiveAndEnabled ? npc.transform.position + npc.transform.forward * 1.8f + Vector3.up * .2f : next;
@@ -484,6 +526,12 @@ public sealed partial class QaStep
             Note($"Возврат оружия {w.MainWeapon}, заказ {m.CurrentMod}, сообщение {QuickTextUI.Instance.QuickHeadlineTextDisplay.text}");
         }
         if (m.CurrentMod != 0 || w.MainWeapon != weapon) Gap("equipment.armourerReturn", "Заказ не завершён или оружие не выдано.");
+        else if (upgrade)
+        {
+            Note($"Расширение газоотвода, доработка № 2 установлена {w.ArmourerMods.Contains(2)}, множитель темпа стрельбы {w.ModRateOfFireFactor}.");
+            if (!w.ArmourerMods.Contains(2) || w.ModRateOfFireFactor <= 1f)
+                Gap("equipment.armourerUpgrade", "На возвращённом оружии не подтверждена доработка.");
+        }
     }
 
     private IEnumerable<float> SupplyOutpost(Vector3 origin)

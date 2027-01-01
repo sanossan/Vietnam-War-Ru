@@ -53,9 +53,15 @@ class LabTests(unittest.TestCase):
             self.assertIn("-ru-qa", args)
             self.assertIn("-batchmode", args)
             self.assertNotIn("-nographics", args)
+            self.assertEqual(isolated.call_args.args[2]["RU_QA_WAIT_ARMOURER"], "0")
+            for groups, flag, timeout in [(["equipment"], "1", 840), (["save"], "0", 360)]:
+                with self.assertRaisesRegex(PermissionError, "desktop"):
+                    lab.launch(self.game, self.root/".work", "us", "us", groups, wait_for_armourer=True)
+                self.assertEqual(isolated.call_args.args[2]["RU_QA_WAIT_ARMOURER"], flag)
+                self.assertEqual(isolated.call_args.args[3], timeout)
 
     def test_field_deployment_cannot_substitute_for_loading(self):
-        args = run.argparse.Namespace(game=self.game)
+        args = run.argparse.Namespace(game=self.game, wait_for_armourer=False)
         for selected, screens, checked, deferred in (
                 (["combat"], ["field.deployment","combat.hud"], ["combat"], False),
                 (["save","combat"], ["field.deployment","combat.hud"], ["combat"], True),

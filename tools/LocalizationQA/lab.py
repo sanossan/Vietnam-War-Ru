@@ -181,7 +181,7 @@ def compile_modules(folder):
     return True
 
 
-def launch(source, folder, tag, side, groups, timeout=360):
+def launch(source, folder, tag, side, groups, timeout=360, *, wait_for_armourer=False):
     import winreg
     from desktop import run_isolated
     ensure_idle()
@@ -198,6 +198,10 @@ def launch(source, folder, tag, side, groups, timeout=360):
     check("Russian = true" in (GAME/"BepInEx/config/vietnamwar.ru.cfg").read_text(), "Отключена локаль ru")
     env = dict(os.environ, RU_QA_BUILD=BUILD, RU_QA_OUT=str(output), RU_QA_GROUPS=",".join(groups),
                RU_QA_SIDE=side, RU_QA_PROVINCE=str(expected.get("province","")), RU_QA_DATE=expected.get("date",""))
+    wait = wait_for_armourer and "equipment" in groups
+    env["RU_QA_WAIT_ARMOURER"] = "1" if wait else "0"
+    if wait:
+        timeout += 480
     # Batch mode prevents cursor capture. Keep graphics enabled for UI measurements.
     # Unity can still activate a window on resize, so isolate it from the user's desktop.
     args = [GAME/"Vietnam War.exe", "-ru-qa", "-batchmode", "-screen-fullscreen","0","-screen-width","1920",
