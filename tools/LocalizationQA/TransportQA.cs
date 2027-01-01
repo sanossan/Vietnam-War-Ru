@@ -40,7 +40,7 @@ public sealed partial class QaStep
     [HideFromIl2Cpp]
     private void PreviewOperationOffer(GameObject menu, string id)
     {
-        if (Vc || !menu) return;
+        if (!menu) return;
         var caption = KeyHintsUI.Instance?.OperationText;
         var prompt = KeyHintsUI.Instance?.OperationAvailable;
         if (!caption || !prompt)
@@ -277,8 +277,11 @@ public sealed partial class QaStep
                 (aircraft.TotalPayloadDisplayShadow, "1850"));
             Preview("equipment.air.phosphorus", aircraft.AircraftLoadMainUI,
                 (aircraft.SecArmamentDisplay, "Hydra 70 WP"), (aircraft.SecArmamentDisplayShadow, "Hydra 70 WP"));
-            PreviewOperationOffer(aircraft.AircraftLoadMainUI, "equipment.air.offer");
-            if (ArmourerUI.Instance) PreviewOperationOffer(ArmourerUI.Instance.ArmourerMainUI, "equipment.armourer.offer");
+            if (!Vc)
+            {
+                PreviewOperationOffer(aircraft.AircraftLoadMainUI, "equipment.air.offer");
+                if (ArmourerUI.Instance) PreviewOperationOffer(ArmourerUI.Instance.ArmourerMainUI, "equipment.armourer.offer");
+            }
         }
         else Gap("equipment.air.loadout", "Нет меню вооружения самолёта.");
 

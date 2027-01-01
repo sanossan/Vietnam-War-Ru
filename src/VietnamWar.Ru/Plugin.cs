@@ -469,7 +469,8 @@ public sealed class Plugin : BasePlugin
             }
             rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 264);
             label.alignment = TextAnchor.UpperLeft;
-            PlaceHud(label, rect, x: vc ? 1510 : null, y: 845);
+            // Leave room above for a two-line operation offer (bottom at y=940).
+            PlaceHud(label, rect, x: vc ? 1510 : null, y: 833);
             return;
         }
         if (name == "Text" && label.transform.parent is { } chute &&

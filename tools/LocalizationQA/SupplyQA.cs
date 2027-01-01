@@ -311,7 +311,7 @@ public sealed partial class QaStep
             // can initialise the size of the second field.
             b.BuildInfo(Vc ? 123 : 66);
             yield return .12f;
-            Inspect("equipment.build.firstHint", true);
+            PreviewOperationOffer(panel, "equipment.build.firstHint");
             // Read the same descriptions as Alt + click. The VC-only buttons
             // with a "VC" suffix go straight to placement and have no hint.
             var m = BuildManagerVietnam.Instance;
