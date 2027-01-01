@@ -60,11 +60,12 @@
 | Medic | санитар в составе отделения, врач в госпитале |
 | Victory Points, VP | очки победы, ОП |
 | Victory Point, VP (объект на карте) | ключевая точка, в уведомлениях о захвате — точка |
-| Reinforcement Points, RP | очки подкрепления |
+| Reinforcement Points, RP, Reinf.P. | очки подкрепления |
 | Construction Supplies, Construction Mats | стройматериалы |
 | Supply Point | пункт снабжения |
 | Supply Dump | склад припасов |
 | Command Post, Base Command | командный пункт |
+| Inbound vehicle (панель командного пункта) | выбор машины. Поле обновляется до отправки заявки. Vehicle is inbound означает «Техника в пути». |
 | Mental Health | психическое здоровье, «психика» в коротких уведомлениях |
 | Hearts and Minds | «Сердца и умы» |
 | Loyalty (в сводке провинции) | поддержка населения |

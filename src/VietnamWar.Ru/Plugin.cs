@@ -53,6 +53,8 @@ public sealed class Plugin : BasePlugin
             Newspapers.Install(harmony, directory);
         Patch(harmony, AccessTools.PropertySetter(typeof(Text), nameof(Text.text)), nameof(TranslateText));
         Patch(harmony, AccessTools.PropertySetter(typeof(TextMesh), nameof(TextMesh.text)), nameof(TranslateMesh));
+        Patch(harmony, AccessTools.DeclaredMethod(typeof(BaseCommandPanel), "Start"),
+            nameof(LayoutCommandBoard), postfix: true);
         Patch(harmony, AccessTools.DeclaredMethod(typeof(GameMainUI), nameof(GameMainUI.MapButtonClick)),
             nameof(TranslateMap), postfix: true);
         LocalizationBehaviour.ScanUiPeriodically = !Patch(harmony,
@@ -196,12 +198,21 @@ public sealed class Plugin : BasePlugin
             if (!string.IsNullOrWhiteSpace(name))
                 source = source.Replace(mesh, name);
         }
-        // A model code without a translation must also fit when a slot is reused.
-        return Locale.Translate(scene, context, source) ?? (context == WeaponSlot ? source : null);
+        // Model codes must fit reused slots. BuildInfo also copies a translated
+        // US description straight into the VC field before enabling it.
+        return Locale.Translate(scene, context, source) ??
+            (context == WeaponSlot || (context == Catalog.BuildInfo && source.Any(c => c is >= '\u0400' and <= '\u04ff'))
+                ? source : null);
     }
 
     private static string TextContext(Text label, string name, string source)
     {
+        if (name == "SuppliesText" && label.isActiveAndEnabled && label.transform.parent is { } menu &&
+            menu.name is "BuildUI_USA" or "BuildUI_VC" && buildPanel != menu.gameObject)
+        {
+            buildPanel = menu.gameObject;
+            RefreshGains();
+        }
         // A FAC report opens while the receiver still lists commands on the right.
         // Keep the entire message, including both reply keys, together on the left.
         if (name == "IncomingMessageText" && label.transform.parent is { } incoming &&
@@ -214,6 +225,17 @@ public sealed class Plugin : BasePlugin
             label.alignment = TextAnchor.MiddleCenter;
             PlaceHud(label, label.rectTransform, y: 765);
             FitTextWidth(label, source, Math.Min(label.rectTransform.rect.width - 6, 660), 42);
+        }
+        if (name == "RiceText" && label.transform.parent is { } rice && rice.name == "Rice" &&
+            rice.parent is { } garrison && garrison.name == "VietcongUI" && garrison.parent?.name == "BaseManageUI")
+        {
+            // After the first command post the building instructions disappear.
+            // Keep the stock, its icon and F7 together under the base name, out
+            // of the four simultaneous messages that a delivery can trigger.
+            var command = BaseCommandManager.Instance;
+            bool established = command && command.Bases.Count > 0 && command.NearestBase < command.Bases.Count;
+            var group = garrison.Cast<RectTransform>();
+            group.anchoredPosition = new Vector2(established ? -684 : 0, group.anchoredPosition.y);
         }
         if (name == "ProvinceText" && label.transform.parent?.name == "BaseManageUI")
             return "ProvinceNameHeaderText";
@@ -266,6 +288,61 @@ public sealed class Plugin : BasePlugin
             label.transform.parent?.name is "SkillsUI" or "SkillsUIpage2" or "SkillsUIpage3")
             return Catalog.CharacterSkills;
         return name;
+    }
+
+    // The command board is in world space. Apply the offsets in metres once
+    // at Start, never during the periodic updates of the costs and stock.
+    private static void LayoutCommandBoard(BaseCommandPanel __instance)
+    {
+        if (!Russian || !__instance || !__instance.VehicleName) return;
+        try
+        {
+            var up = __instance.VehicleName.transform.up;
+            var fields = new Il2CppSystem.Collections.Generic.List<TextMesh>();
+            __instance.GetComponentsInChildren(true, fields);
+            foreach (var label in fields)
+            {
+                if (!label || label.transform.childCount != 0) continue;
+                string name = label.name;
+                float shift = name switch
+                {
+                    "Line" when NativeUnity.MeshText(label) == "------------------" => -.0055f,
+                    "ProductionResupply" => .016f,
+                    "Fuel" when __instance.FuelProd && Mathf.Abs(Vector3.Dot(
+                        label.transform.position - __instance.FuelProd.transform.position, up)) < .03f => .005f,
+                    "ElectricityUsageNumbers" => .007f,
+                    "ElectricityGeneratorCapacityNumbers" => -.003f,
+                    "LandVehicleNameDisplay" => .003f,
+                    "LandVehicleCostDisplay" => -.001f,
+                    "LandVehicleFuelCostDisplay" => -.006f,
+                    "Heliport" => .009f,
+                    "HeliportVehicleNameDisplay" => .002f,
+                    "HeliportVehicleCostDisplay" => -.003f,
+                    "HeliportVehicleFuelCostDisplay" => -.01f,
+                    "GarrisonRationsNeeded" => -.005f,
+                    "Morale" => .006f,
+                    "Training" => .011f,
+                    _ => 0
+                };
+                // Only move a leaf with Transform, TextMesh and MeshRenderer.
+                // Some other objects on this board handle player input.
+                if (shift == 0 || !label.GetComponent<MeshRenderer>() || label.GetComponents<Component>().Length != 3)
+                    continue;
+                if (name == "Line")
+                {
+                    // This top-anchored separator has a full line of font
+                    // height but only a 22 mm gap between stock and usage.
+                    var scale = label.transform.localScale;
+                    scale.y *= .58f;
+                    label.transform.localScale = scale;
+                }
+                label.transform.position += up * shift;
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning($"Не удалось расположить надписи командного пункта — {ex.Message}");
+        }
     }
 
     internal static void CheckMesh(TextMesh? label, string scene)
@@ -364,6 +441,35 @@ public sealed class Plugin : BasePlugin
             PlaceHud(label, label.rectTransform, x: 376, y: name == "BaseName" ? 984 : 951);
             FitTextWidth(label, translated, Math.Min(label.rectTransform.rect.width - 6, 412),
                 name == "BaseName" ? 29 : 20);
+            return;
+        }
+        if (name == "Actions" && label.transform.parent is { } keys &&
+            keys.name == "TunnelingKeyCodes" && keys.parent?.name == "ShovelUI_VCUI")
+        {
+            // Keep the entire tunnel legend above the K and U shovel buttons.
+            var panel = keys.Cast<RectTransform>();
+            panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 320);
+            panel.anchoredPosition = new Vector2(730, 108);
+            FitTextWidth(label, translated, 308, 34);
+            return;
+        }
+        if (name == Catalog.BuildInfo && label.transform.parent?.name is "BuildUI_USA" or "BuildUI_VC")
+        {
+            var rect = label.rectTransform;
+            // Both fields are scaled to 72%. At a VC garrison the rice
+            // counter and the F7 button extend to x=1238. Keep those controls
+            // in place and reserve the rightmost 510 px for the description.
+            bool vc = label.transform.parent.name == "BuildUI_VC";
+            if (vc)
+            {
+                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 708);
+                label.resizeTextMaxSize = label.fontSize;
+                label.resizeTextMinSize = 26;
+                label.resizeTextForBestFit = true;
+            }
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 264);
+            label.alignment = TextAnchor.UpperLeft;
+            PlaceHud(label, rect, x: vc ? 1510 : null, y: 845);
             return;
         }
         if (name == "Base Command" && label.transform.parent?.parent?.name is "BuildUI_USA" or "BuildUI_VC")
@@ -546,13 +652,7 @@ public sealed class Plugin : BasePlugin
             && label.transform.parent?.name == "Reposition")
         {
             // Both queues share the same label names. XP starts at 600 px, skills at 320 px.
-            var rect = label.rectTransform;
-            bool xp = rect.rect.width >= 500;
-            int row = name[^1] - '1';
-            if (!xp)
-                rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 380);
-            rect.anchoredPosition = xp ? new Vector2(0, 195 - 38 * row) : new Vector2(40, -200 - 36 * row);
-            FitTextWidth(label, translated, rect.rect.width - 12, xp ? 28 : 25);
+            PlaceGain(label, translated, name[^1] - '1');
             return;
         }
         if (name == "LoadoutNameText" && label.transform.parent is { } loadoutRow &&
@@ -698,6 +798,52 @@ public sealed class Plugin : BasePlugin
         FitTextWidth(label, text, width, 32);
     }
 
+    private static GameObject? buildPanel;
+
+    // Keep XP below the price labels. Skill gains fit in two rows between
+    // the item bar and the carry prompt, clear of the base and province names.
+    private static void PlaceGain(Text label, string value, int row)
+    {
+        var rect = label.rectTransform;
+        bool xp = rect.rect.width >= 500;
+        if (!xp) rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 380);
+        if (buildPanel && buildPanel!.activeInHierarchy)
+        {
+            rect.anchoredPosition = xp
+                ? new Vector2((row % 3 - 1) * 410 - 25, 74 - row / 3 * 26)
+                : new Vector2(405 + row % 2 * 222, -930 - row / 2 * 30);
+            FitTextWidth(label, value, xp ? 392 : 204, 20);
+        }
+        else
+        {
+            rect.anchoredPosition = xp ? new Vector2(0, 195 - 38 * row) : new Vector2(40, -200 - 36 * row);
+            FitTextWidth(label, value, rect.rect.width - 12, xp ? 28 : 25);
+        }
+    }
+
+    // Either queue can already be visible when the menu opens or closes.
+    private static void RefreshGains()
+    {
+        var xp = XPUI.Instance;
+        var skill = SkillsUI.Instance;
+        if (xp) Refresh(xp.XpGainLine1, xp.XpGainLine2, xp.XpGainLine3, xp.XpGainLine4, xp.XpGainLine5);
+        if (skill) Refresh(skill.SkillGainLine1, skill.SkillGainLine2, skill.SkillGainLine3, skill.SkillGainLine4);
+
+        static void Refresh(params Text[] labels)
+        {
+            for (int i = 0; i < labels.Length; i++)
+                if (labels[i] && labels[i].isActiveAndEnabled)
+                    PlaceGain(labels[i], labels[i].text, i);
+        }
+    }
+
+    internal static void CheckBuildClosed()
+    {
+        if (buildPanel is null || (buildPanel && buildPanel.activeInHierarchy)) return;
+        buildPanel = null;
+        RefreshGains();
+    }
+
     private static void FitTextWidth(Text label, string text, float width, int maxFontSize)
     {
         label.resizeTextForBestFit = false;
@@ -815,6 +961,7 @@ public sealed class LocalizationBehaviour : MonoBehaviour
             scanUi = true;
             return;
         }
+        Plugin.CheckBuildClosed();
         if (pending is null)
         {
             float now = Time.realtimeSinceStartup;

@@ -54,7 +54,7 @@
 		Artillery\nBarracks	Казармы\nартиллеристов
 		Barbed Wire	Колючая проволока
 		Barbed\nWire	Колючая\nпроволока
-		Barbed\nWire X4	Колючая ×4\nпроволока
+		Barbed\nWire X4	Колючая\nпроволока ×4
 		Barbed\nWire\nFence	Забор\nиз колючей\nпроволоки
 		Barracks	Казармы
 		Barracks\nBig	Большие\nказармы
@@ -73,7 +73,7 @@
 		Bunker\nMedium	Средний\nбункер
 		Bunker\nSmall	Малый\nбункер
 		Camp\nFire	Костёр
-		Castle\nCommand	Ком. пункт\nв крепости
+		Castle\nCommand	Командный пункт\nв крепости
 		Chapel	Часовня
 		Chapel\nTent	Походная\nчасовня
 		Checkpoint	КПП
@@ -108,7 +108,7 @@
 		Munitions\nStorage	Склад\nбоеприпасов
 		Munitions\nWorkshop	Мастерская\nбоеприпасов
 		Obstacle\nCourse	Полоса\nпрепятствий
-		Outpost\nCommand	Ком. пункт\nзаставы
+		Outpost\nCommand	Командный пункт\nзаставы
 		Perimeter Defenses	Укрепления периметра
 		Repair Pad	Ремонтная площадка
 		Repair\nPad	Ремонтная\nплощадка
@@ -139,7 +139,7 @@
 	Text (1)	Page	Страница
 	Text	Tuareg Tent	Шатёр туарегов
 	Text	Tent\nSandbags	Палатка\nс мешками
-	Text	M40\nRecoil.	Орудие\nM40
+	Text	M40\nRecoil.	Безоткатное\nорудие M40
 	Text	POW Camp	Лагерь\nпленных
 	Text	Medium Tower	Средняя\nвышка
 	Text	Small Tower	Малая\nвышка
@@ -153,7 +153,7 @@
 	Text	Lamp\nPost	Уличный\nфонарь
 	Text	Hawk\nLauncher	Пусковая\nHawk
 	Text	Hawk\nRadar	РЛС\nHawk
-	Text	Quad\n.50cal	4 ×\n.50
+	Text	Quad\n.50cal	4 ×\n12,7 мм
 	Text	Bulldozer	Бульдозер
 	Text	M102\nHowitzer	Гаубица\nM102
 	Text	Stage	Сцена
@@ -175,7 +175,7 @@
 	Text	Manure\nPile	Куча\nнавоза
 	Text	Rice\nPaddy	Рисовое\nполе
 	Text	Elephant\nCamp	Загон\nдля слонов
-	Text	B.Bunker\nCommand	Большой\nком. бункер
+	Text	B.Bunker\nCommand	Большой командный\nбункер
 	Text	Helipad	Вертолётная\nплощадка
 	Text	Airstrip	Взлётная\nполоса
 	Text	Field Hospital	Полевой\nгоспиталь
@@ -183,7 +183,7 @@
 # Характеристики и описания сооружений
 	BuildHintInformation	Barracks	Мест в казармах
 	BuildHintInformation	Def	Оборона
-	BuildHintInformation	Reinf.P.	ОПк
+	BuildHintInformation	Reinf.P.	Очки подкрепления
 	BuildHintInformation	Training	Подготовка
 	BuildHintInformation	Morale	Боевой дух
 	BuildHintInformation	Hygiene	Гигиена
@@ -197,9 +197,9 @@
 	BuildHintInformation	Water use	Расход воды
 	BuildHintInformation	Beer	Пиво
 	BuildHintInformation	No info.	Нет сведений.
-	BuildHintInformation	Helipad provides repairs, ammunition and fuel for helicopters. May spawn helicopters.	Площадка для ремонта, заправки и пополнения боекомплекта. На ней могут появляться вертолёты.
+	BuildHintInformation	Helipad provides repairs, ammunition and fuel for helicopters. May spawn helicopters.	Здесь можно получить вертолёт, отремонтировать его, заправить и пополнить боекомплект.
 	BuildHintInformation	Field hospital is a respawn point. Allows drop off of wounded soldiers.	В госпитале можно возродиться и оставить раненых.
-	BuildHintInformation	Main command building with base flag and management panel. It is required to receive resupplies and buffs from other buildings.	Командный пункт с флагом и панелью. Нужен для снабжения и бонусов от построек.
+	BuildHintInformation	Main command building with base flag and management panel. It is required to receive resupplies and buffs from other buildings.	Командный пункт с флагом и панелью управления. Нужен для снабжения базы и получения бонусов от построек.
 	BuildHintInformation	Bulldozer. Use the plow to make defensive dirt walls and trenches.	Отвалом бульдозера можно насыпать земляные валы и рыть траншеи.
 	BuildHintInformation	Fake crash site with soldier dummies and taped radio broadcast to lure in enemies.	Ложное место крушения. Манекены и запись радиопереговоров привлекают противника.
 	BuildHintInformation	Decreases Reinforcement Points cost per soldier by 50% to 1 per soldier.	Стоимость подкрепления вдвое ниже — 1 очко за бойца.
@@ -227,14 +227,20 @@
 	Constr	Constr.:	Строймат.:
 	Barracks	Barracks,\nused capacity:	Казармы,\nзанято мест:
 	GarrisonAvailable	Reinforcements\navailable:	Доступно\nбойцов:
-	LandVehicles	Inbound vehicle:	Техника в пути:
+	LandVehicles	Inbound vehicle:	Выбор машины:
+	LandVehicleNameDisplay	M106 Mortar	Миномёт M106
+	LandVehicleNameDisplay	M577MedEvac	M577 (мед.)
+	HeliportVehicleNameDisplay	UH-1H (M)	UH-1H (мед.)
+		M113a1ACAV	M113A1 ACAV
+		T-34/85	Т-34-85
+		T-55	Т-55
 	DenfensiveStrength	Base defensive value\n (estimated):	Оборона базы\n(оценка):
 	FuelUse	Fuel Usage:	Расход топлива:
 	RationsUsage	Rations Usage:	Расход пайков:
 	LandVehiclesCrew	No\nCrew	Без\nэкипажа
 	LandVehiclesCrew	Crew	Экипаж
 	LandVehiclesCrew	No Crew	Без\nэкипажа
-	ProductionResupply	Prod. & Resupply:	Произв. и снабж.:
+	ProductionResupply	Prod. & Resupply:	Пополнение:
 	Beer	Beer:	Пиво:
 	Hygiene	Hygiene:	Гигиена:
 	HygieneInfo	Bad	Плохо
@@ -244,7 +250,7 @@
 	HygieneInfo	Super	Отлично
 	HygieneInfo	Amazing	Превосходно
 	LandVehiclesRequestChangeVehicle	Request\nVehicle\nChange	Выбрать\nдругую\nмашину
-	Morale	Morale\nBuff:	Бонус\nк духу:
+	Morale	Morale\nBuff:	Бонус к\nбоевому духу:
 	ElectricityLowVoltageWarning	Warning:\nLow Voltage!	Внимание:\nнизкое напряжение!
 	BarracksUnderCapacityMoraleEffect	Under capacity\nMorale effect:	Переполнение\nШтраф к духу:
 	Storage	Supplies:	Припасы:
@@ -264,7 +270,7 @@
 		Can only build in water	Строить можно только в воде
 		Can't build here	Здесь нельзя строить
 		Use squad to carry supplies	Поручите отделению перенести припасы
-		Drop more supplies in area	Выгрузите здесь ещё припасы
+		Drop more supplies in area	Выгрузите здесь ещё припасов
 		No supplies to drop	Нет припасов для выгрузки
 		Need more supplies	Нужно больше припасов
 		Need more supplies!	Нужно больше припасов!

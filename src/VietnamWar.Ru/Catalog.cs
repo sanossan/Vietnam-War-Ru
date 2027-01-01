@@ -78,6 +78,11 @@ internal sealed class Catalog
 
     private string? FindTranslation(string scene, string objectName, string source)
     {
+        // BuildInfo joins the statistics and hint with one space. The VC water
+        // tower has neither. An empty string, in contrast, closes the panel.
+        if (objectName == BuildInfo && source == " ")
+            return lines.GetValueOrDefault(("", BuildInfo, "No info."));
+
         var text = Normalize(source);
         if (text.Length == 0)
             return null;
