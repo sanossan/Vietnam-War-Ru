@@ -343,12 +343,6 @@ $manualArchive = './.work/dev/VietnamWar-ru-dev-Manual.zip'
 
 В `.work/dev/` появятся `VietnamWar-ru-Setup.exe`, локальный ZIP с установщиком и два архива для ручной установки. [Test-Installation.ps1](tools/Test-Installation.ps1) проверяет установщик и полный `-Manual.zip` на изолированной копии игры.
 
-### Подготовка подписанного обновления
-
-Для локальной сборки ключ не нужен. Номер версии задаёт [ReleaseVersion.cs](src/VietnamWar.Ru/ReleaseVersion.cs). Автообновление доступно после установки через EXE. [Помощник обновления](package/Updater/Release.cs) загружает `update.json` и `update.sig` из ветки `updates`, проверяет подпись манифеста и сверяет размер и SHA-256 скачанного установщика.
-
-Для выпуска [Pack.ps1](tools/Pack.ps1) подписывает манифест постоянным ключом и переносит историю из предыдущего стабильного выпуска. Закрытый ключ храните вне проекта. Для проверки используйте [Test-Update.ps1](tools/Test-Update.ps1), для публикации — [Publish-Release.ps1](tools/Publish-Release.ps1).
-
 </details>
 
 ## Лицензия
