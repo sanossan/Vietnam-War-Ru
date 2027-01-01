@@ -81,7 +81,7 @@ def session(args, folder, tag, side, requested, count):
     seeded = False
     try:
         seeded = lab.launch(args.game, folder, tag, side, requested,
-                            wait_for_armourer=args.wait_for_armourer)
+                            wait_for_armourer=args.wait_for_armourer, wait_for_delivery=args.wait_for_delivery)
     except Exception as exc:
         failure = str(exc)
     result = analyze(folder/(tag+".jsonl"))
@@ -160,6 +160,9 @@ def run(args):
     if args.wait_for_armourer:
         check("equipment" in chosen and not args.static and not args.changed,
               "Для -WaitForArmourer нужна группа equipment без -StaticOnly и -Changed.")
+    if args.wait_for_delivery:
+        check("equipment" in chosen and not args.static and not args.changed,
+              "Для -WaitForDelivery нужна группа equipment без -StaticOnly и -Changed.")
     if args.check_gunshop:
         check("equipment" in chosen and args.side != "vc" and not args.static and not args.changed,
               "Для -CheckGunshop нужна группа equipment за США без -StaticOnly и -Changed.")
@@ -176,6 +179,8 @@ def run(args):
     if args.plan:
         for side,(pending,prior) in plans.items():
             print(side, "запустить", ", ".join(pending) or "—", "ранее", ", ".join(prior) or "—")
+            if args.wait_for_delivery:
+                print("После строительства базы — проверка доставки вертолёта и машины")
             if side == "us" and careers:
                 print("Дополнительные карьеры США —", ", ".join(careers))
         print("Инвентарь",inventory_path(args.inventory))
@@ -253,6 +258,7 @@ if __name__=="__main__":
     parser.add_argument("--changed",action="store_true")
     parser.add_argument("--force-coverage",action="store_true")
     parser.add_argument("--wait-for-armourer",action="store_true")
+    parser.add_argument("--wait-for-delivery",action="store_true")
     parser.add_argument("--check-gunshop",action="store_true")
     parser.add_argument("--transport-career",action="append",choices=("river","air","service"),default=[])
     mode = parser.add_mutually_exclusive_group()

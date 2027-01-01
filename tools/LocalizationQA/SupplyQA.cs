@@ -275,6 +275,15 @@ public sealed partial class QaStep
                 "Can't place AT3 yet", "Civ. Clothes: No main & sec. weap!"})
                 Preview("equipment.supplyEvent" + ++n, q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, source));
             Preview("equipment.received", q.QuickHeadlineTextDisplayUI, (q.QuickHeadlineTextDisplay, "Modified weapon received!"));
+            int notice = 0;
+            foreach (string source in new[]{"Helipad is blocked!", "Other vehicle is blocking area!", "Not enough fuel",
+                "Reinforcement points too low", "Reinforcements are not ready yet", "Reinforcement points -110",
+                "Fuel -16", "Land Vehicles: Crew", "Land Vehicles: No Crew", "Requested helicopter has arrived",
+                "Tunnel Exit built", "Tunnel section built", "Drop more supplies in area", "Use squad to carry supplies",
+                "Too close to existing base", "Can't repair that", "Destroying structure..."})
+                Preview("equipment.build.notice" + ++notice, q.QuickTextDisplayUI, (q.QuickTextDisplay, source));
+            foreach (string source in new[]{"Helipad needed", "Repair Pad needed", "No supplies to drop", "FLOODING!"})
+                Preview("equipment.build.notice" + ++notice, q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, source));
         }
         yield return 0;
 
@@ -297,6 +306,36 @@ public sealed partial class QaStep
             root.SetActive(true);
             panel.SetActive(true);
             b.UpdateSuppliesUI();
+            // VC receives the already translated text from the US field.
+            // Test the longest description before any plain English fallback
+            // can initialise the size of the second field.
+            b.BuildInfo(Vc ? 123 : 66);
+            yield return .12f;
+            Inspect("equipment.build.firstHint", true);
+            // Read the same descriptions as Alt + click. The VC-only buttons
+            // with a "VC" suffix go straight to placement and have no hint.
+            var m = BuildManagerVietnam.Instance;
+            var examined = new HashSet<int>();
+            for (; changes < pages; changes++)
+            {
+                var ids = SupplyButtons(panel).Keys.Where(k => k.StartsWith("BuildButton"))
+                    .Select(k => int.TryParse(k.Substring("BuildButton".Length), out int n) ? n : -1)
+                    .Where(n => n > 0 && n < m.BuildPrefabs.Count && n < m.BuildHints.Count)
+                    .OrderBy(n => n);
+                foreach (int choice in ids)
+                {
+                    if (!examined.Add(choice)) continue;
+                    b.BuildInfo(choice);
+                    yield return .06f;
+                    string id = "equipment.buildInfo" + choice;
+                    Inspect(id, true, panel.transform);
+                    if (!info.isActiveAndEnabled || !info.text.Any(c => c >= 0x400 && c <= 0x4ff))
+                        Gap(id, "Не подтверждено описание на русском. " + info.text);
+                }
+                menu.ChangeBuildMenuPage();
+            }
+            Note($"На {pages} страницах строительства проверено описаний — {examined.Count}.");
+            changes = 0;
             menu.ChangeBuildMenuPage();
             changes++;
             b.BuildInfo(Vc ? 107 : 66);
@@ -332,6 +371,65 @@ public sealed partial class QaStep
             hint.SetActive(wasHint);
             panel.SetActive(wasPanel);
             root.SetActive(wasRoot);
+        }
+        foreach (float t in CheckBuildMessages(root, panel, b)) yield return t;
+    }
+
+    // Display sample lines only. Do not award experience, change the timers
+    // of live messages, or take over a queue already in use.
+    private IEnumerable<float> CheckBuildMessages(GameObject root, GameObject panel, BuildVietnamUI b, string id = "equipment.build.xp")
+    {
+        var xp = XPUI.Instance;
+        var skill = SkillsUI.Instance;
+        if (!xp || !skill) yield break;
+        var lines = new[] {xp.XpGainLine1, xp.XpGainLine2, xp.XpGainLine3, xp.XpGainLine4, xp.XpGainLine5,
+            skill.SkillGainLine1, skill.SkillGainLine2, skill.SkillGainLine3, skill.SkillGainLine4};
+        float stop = Time.realtimeSinceStartup + 6f;
+        while (lines.Any(t => t && t.gameObject.activeSelf) && Time.realtimeSinceStartup < stop) yield return .2f;
+        if (lines.Any(t => !t || t.gameObject.activeSelf))
+        {
+            Gap(id, "Очередь сообщений об опыте или навыках занята.");
+            yield break;
+        }
+        var previous = lines.Select(t => t.text).ToArray();
+        bool wasRoot = root.activeSelf;
+        try
+        {
+            lines[0].text = "Squad Kill 2XP";
+            lines[0].gameObject.SetActive(true);
+            lines[5].text = "репутации+";
+            lines[5].gameObject.SetActive(true);
+            yield return .12f;
+            var before = new[] {lines[0].rectTransform.anchoredPosition, lines[5].rectTransform.anchoredPosition};
+            Inspect(id + ".before", true);
+            root.SetActive(true);
+            panel.SetActive(true);
+            b.UpdateSuppliesUI();
+            for (int i = 1; i < lines.Length; i++)
+            {
+                if (i == 5) continue;
+                lines[i].text = i < 5 ? "Squad Kill " + (i + 2) + "XP" : "Aim skill+";
+                lines[i].gameObject.SetActive(true);
+            }
+            yield return .12f;
+            Inspect(id + ".during", true);
+            panel.SetActive(false);
+            root.SetActive(wasRoot);
+            yield return .12f;
+            Inspect(id + ".after", true);
+            Require(lines[0].rectTransform.anchoredPosition == before[0] &&
+                lines[5].rectTransform.anchoredPosition == before[1],
+                "Не восстановлены позиции сообщений после закрытия строительства.");
+        }
+        finally
+        {
+            panel.SetActive(false);
+            root.SetActive(wasRoot);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                lines[i].gameObject.SetActive(false);
+                lines[i].text = previous[i];
+            }
         }
     }
 }

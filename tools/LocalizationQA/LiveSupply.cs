@@ -52,6 +52,7 @@ public sealed partial class QaStep
         Note($"Снабжение, основное оружие {w.MainWeapon}, репутация {SkillManager.Instance.Reputation}, " +
              $"Steam отключён {SupplyOffline()}, карьера {GameManager.Instance.CareerMode}");
         foreach (float t in SupplyConstruction()) yield return t;
+        if (p.PlayerInTunnel || PlayerStats.Instance.PlayerIsDead) yield break;
 
         var ui = CharacterInfoUI.Instance;
         if (SupplyOffline() && w.MainWeapon > 0 && ui && !ui.CharacterInfoMainUI.activeSelf)
@@ -93,14 +94,26 @@ public sealed partial class QaStep
             var headline = QuickTextUI.Instance.QuickHeadlineTextDisplayUI;
             float until = Time.realtimeSinceStartup + 6;
             while (headline && headline.activeInHierarchy && Time.realtimeSinceStartup < until) yield return .2f;
-            foreach (float t in SupplyOutpost(origin)) yield return t;
-            if (!PlayerStats.Instance.PlayerIsDead) foreach (float t in SupplyCommand(origin)) yield return t;
+            bool delivery = Env("WAIT_DELIVERY") == "1";
+            foreach (float t in SupplyOutpost(origin, delivery)) yield return t;
+            if (PlayerStats.Instance.PlayerIsDead)
+            {
+                if (delivery) Gap("equipment.delivery", "До открытия панели командного пункта персонаж погиб.");
+                yield break;
+            }
+            if (delivery)
+                foreach (float t in CheckBaseDelivery(origin)) yield return t;
+            else
+                foreach (float t in SupplyCommand(origin)) yield return t;
         }
         finally
         {
-            p.transform.position = origin;
-            p.transform.rotation = face;
-            Note("Снабжение, возвращён персонаж к исходной позиции " + origin);
+            if (p && !p.PlayerInTunnel && !PlayerStats.Instance.PlayerIsDead)
+            {
+                p.transform.position = origin;
+                p.transform.rotation = face;
+                Note("Снабжение, возвращён персонаж к исходной позиции " + origin);
+            }
         }
         yield return .15f;
     }
@@ -219,6 +232,7 @@ public sealed partial class QaStep
             if (!PlayerMotor.Instance.Swimming && w.ShovelInHands)
             {
                 foreach (float t in SupplyTunnelAndRepair(m)) yield return t;
+                if (PlayerMotor.Instance.PlayerInTunnel || PlayerStats.Instance.PlayerIsDead || !w.ShovelInHands) yield break;
                 foreach (float t in RepairExistingStructure(m)) yield return t;
                 int carried = m.SuppliesCarriedPlayer;
                 m.DropSupplies();
@@ -316,12 +330,104 @@ public sealed partial class QaStep
         Note($"Входов {entrances} → {net.TunnelEntrances.Count}, припасы {before} → {m.SuppliesNear}, сообщения {Visible()}");
         if (net.TunnelEntrances.Count != entrances + 1 || !Visible().Contains("Вход в тоннель готов"))
             Gap("equipment.tunnel", "Завершение работ или уведомление не подтверждено.");
+        else
+            foreach (float t in TunnelPassage(dig, net, net.TunnelEntrances[entrances])) yield return t;
+    }
+
+    private GameObject? supplyEntrance;
+
+    // Let the new entrance's own proximity timer expose E. Do not assign
+    // the active section, force an exit or edit the player's tunnel state.
+    private IEnumerable<float> TunnelPassage(TunnelBuild dig, TunnelManager net, GameObject entrance)
+    {
+        var ui = TunnelUI.Instance;
+        var p = PlayerMotor.Instance;
+        var w = WeaponManager.Instance;
+        bool Ready() => SupplyOffline() && p && !p.Flying && !p.Sailing && !p.DrivingTank &&
+            !GameManager.Instance.Paused && !PlayerStats.Instance.PlayerIsDead && !p.POWWeaponsTaken;
+        if (!entrance || !ui || !Ready() || !w || !dig.LastTunnelSection) yield break;
+        float deadline = Time.realtimeSinceStartup + 6;
+        while (Ready() && (net.ActiveTunnelEntrance != entrance || !ui.EnterTunnelHint.activeInHierarchy) &&
+            Time.realtimeSinceStartup < deadline) yield return .15f;
+        if (!Ready() || net.ActiveTunnelEntrance != entrance || !ui.EnterTunnelHint.activeInHierarchy)
+        {
+            Gap("equipment.tunnel.enter", "У построенного тоннеля не видна подсказка входа E.");
+            yield break;
+        }
+        WorldPanel("equipment.tunnel.enter", ui.EnterTunnelHint);
+        dig.EnterTunnel();
+        yield return .4f;
+        if (!Ready() || !p.PlayerInTunnel)
+        {
+            Gap("equipment.tunnel.enter", "Спуск по E не подтверждён.");
+            yield break;
+        }
+        w.ShovelEquip();
+        deadline = Time.realtimeSinceStartup + 6;
+        while (Ready() && p.PlayerInTunnel && (!net.ActiveTunnelExit ||
+            net.ActiveTunnelSection != dig.LastTunnelSection.gameObject) && Time.realtimeSinceStartup < deadline)
+            yield return .15f;
+        var keys = WeaponsUI.Instance.TunnelKeyHints;
+        if (Ready() && p.PlayerInTunnel && w.ShovelInHands && keys.activeInHierarchy &&
+            PlayerTools.Instance.ActiveTool == 1 && net.ActiveTunnelExit == entrance &&
+            net.ActiveTunnelSection == dig.LastTunnelSection.gameObject && entrance.transform.position.y > 1f)
+        {
+            WorldPanel("equipment.tunnel.keys", keys);
+            int before = net.TunnelSections.Count;
+            float start = Time.time;
+            dig.BuildTunnelSection();
+            Inspect("equipment.tunnel.dig");
+            deadline = Time.realtimeSinceStartup + 30;
+            while (Ready() && p.PlayerInTunnel && net.TunnelSections.Count == before &&
+                Time.time - start < 10 && Time.realtimeSinceStartup < deadline) yield return .15f;
+            Inspect("equipment.tunnel.dug");
+            Note($"Секции тоннеля по G, {before} → {net.TunnelSections.Count} за {Time.time - start:F1} с. " +
+                string.Join(" / ", ActiveReplies()));
+            if (net.TunnelSections.Count != before + 1 || !ActiveReplies().Contains("Участок тоннеля готов"))
+                Gap("equipment.tunnel.dug", "Не подтверждены новая секция и уведомление.");
+        }
+        else Gap("equipment.tunnel.keys", "Нужны сухой участок, активная секция у лестницы и подсказки лопаты.");
+
+        if (Ready() && p.PlayerInTunnel && net.ActiveTunnelExit == entrance && ui.ExitTunnelHint.activeInHierarchy)
+        {
+            WorldPanel("equipment.tunnel.exit", ui.ExitTunnelHint);
+            dig.ExitTunnel();
+            yield return .3f;
+            if (Ready() && !p.PlayerInTunnel)
+            {
+                w.ShovelEquip();
+                yield return .2f;
+                Inspect("equipment.tunnel.outside");
+                supplyEntrance = entrance;
+                Note("Выход через лестницу E, лопата в руках " + w.ShovelInHands + ".");
+                yield break;
+            }
+        }
+        Gap("equipment.tunnel.exit", "Не удалось вернуться на поверхность по E.");
     }
 
     private static Vector3 SupplyInteractionCenter(Collider collider)
     {
         var box = collider.TryCast<BoxCollider>();
         return box ? collider.transform.TransformPoint(box!.center) : collider.transform.position;
+    }
+
+    private static bool AimRepair(Collider part, PlayerMotor p)
+    {
+        var head = p.HeadTransform;
+        var center = SupplyInteractionCenter(part);
+        // A 1.8 m offset often puts the ray inside a tent. Stand outside the
+        // collider, then confirm the same three-metre ray that K actually uses.
+        foreach (float distance in new[] {1.8f, 3f, 5f, 7f, 9f, 11f, 13f})
+        {
+            var position = center - head.forward * distance;
+            if (!Physics.Raycast(position + head.forward * .35f, head.forward, out RaycastHit probe, 3f) ||
+                probe.transform != part.transform) continue;
+            p.transform.position += position - head.position;
+            return Physics.Raycast(head.position + head.forward * .35f, head.forward, out RaycastHit hit, 3f) &&
+                hit.transform == part.transform;
+        }
+        return false;
     }
 
     // Only try naturally damaged friendly structures in the current area. Verify what
@@ -331,7 +437,6 @@ public sealed partial class QaStep
         const string id = "equipment.structureRepair";
         var p = PlayerMotor.Instance;
         var start = p.transform.position;
-        var head = p.HeadTransform;
         var nearby = SupplyObjects<DestructionControl>().Where(d =>
             d.FactionOfStructure == GameManager.Instance.Faction && d.HP < d.startHP && d.HP > 0 &&
             (d.transform.position - start).sqrMagnitude <= 250f * 250f)
@@ -353,22 +458,25 @@ public sealed partial class QaStep
                     if (!part || !part.enabled || !(part.CompareTag("Repair") || part.CompareTag("Destruct")) ||
                         !part.transform.parent || (part.transform.parent != target.transform &&
                         !(part.CompareTag("Repair") && part.transform.parent.parent == target.transform))) continue;
+                    if (!AimRepair(part, p)) continue;
                     Note($"Подход к {target.name} для ремонта K, прочность {target.HP} из {target.startHP}.");
                     for (int i = 0; i < 5; i++)
                     {
                         if (m.repairCooldown || QuickTextUI.Instance.QuickTextLine4DisplayUI.activeSelf) yield return 2.6f;
                         if (!p || PlayerStats.Instance.PlayerIsDead || !part || !target || !part.enabled ||
                             !WeaponManager.Instance.ShovelInHands || !SupplyOffline() || GameManager.Instance.Paused) break;
-                        p.transform.position += SupplyInteractionCenter(part) - (head.position + head.forward * 1.8f);
-                        if (!Physics.Raycast(head.position + head.forward * .35f, head.forward, out RaycastHit hit, 3f) ||
-                            hit.transform != part.transform) break;
+                        if (!AimRepair(part, p)) break;
+                        int before = ConstructionBalance(m);
                         float hp = target.HP;
                         m.RepairRaycast();
                         Inspect(id + i);
                         if (target.HP > hp)
                         {
-                            Note($"После ремонта {target.name}, прочность {hp} → {target.HP}.");
+                            int used = before - ConstructionBalance(m);
+                            Note($"После ремонта {target.name}, прочность {hp} → {target.HP}, расход {used}. " + string.Join(" / ", ActiveReplies()));
                             OrdersMessage(id, "Сооружение отремонтировано");
+                            if (used <= 0 || !ActiveReplies().Contains("Припасы −" + used))
+                                Gap(id, "Не подтверждено уведомление о стоимости ремонта.");
                             yield break;
                         }
                         yield return .7f;
@@ -534,7 +642,25 @@ public sealed partial class QaStep
         }
     }
 
-    private IEnumerable<float> SupplyOutpost(Vector3 origin)
+    // ProvinceManager uses the nearest surviving US stronghold for both
+    // factions, even when the supply depot belongs to the VC. Its timer can
+    // lag the player by eight seconds after returning from the armourer.
+    private static int ConstructionProvince(Vector3 site)
+    {
+        int province = -1;
+        float distance = float.MaxValue;
+        foreach (var b in BaseManagerUSA.Instance.AllBases)
+        {
+            if (!b || (b.RefStrongholdControl && b.RefStrongholdControl.Destroyed)) continue;
+            float d = (b.transform.position - site).sqrMagnitude;
+            if (d >= distance) continue;
+            province = b.Province;
+            distance = d;
+        }
+        return province;
+    }
+
+    private IEnumerable<float> SupplyOutpost(Vector3 origin, bool delivery)
     {
         var m = BuildManagerVietnam.Instance;
         var b = BuildVietnamUI.Instance;
@@ -558,7 +684,7 @@ public sealed partial class QaStep
         foreach (var soldier in SquadManager.Instance.SoldiersInPlayerSquad)
             if (soldier && !soldier.Dead && !soldier.WIA && !soldier.MIA) potential += soldier.ConstructionMaterials;
         Note($"Командный пункт стоит от {min}, у игрока и бойцов {potential}.");
-        if (potential < min)
+        if (min == int.MaxValue || (potential < min && !delivery))
         {
             Gap("equipment.outpost", "У отделения недостаточно стройматериалов.");
             yield break;
@@ -568,9 +694,23 @@ public sealed partial class QaStep
         if (main.FollowButton && main.FollowButton.isActiveAndEnabled && main.FollowButton.interactable)
             main.FollowButton.onClick.Invoke();
         yield return .4f;
+        int province = ConstructionProvince(origin);
+        if (delivery)
+        {
+            float start = Time.time, stop = Time.realtimeSinceStartup + 24f;
+            while (ProvinceManager.Instance.ActiveProvince != province && Time.time - start < 10 &&
+                Time.realtimeSinceStartup < stop && !PlayerStats.Instance.PlayerIsDead) yield return .25f;
+            if (province < 0 || ProvinceManager.Instance.ActiveProvince != province)
+            {
+                Gap("equipment.delivery", $"Не подтверждена провинция склада {province}. " + DeliveryState());
+                yield break;
+            }
+        }
         var site = Vector3.zero;
         var direction = Vector3.zero;
         var localBases = Vc ? BaseManagerVC.Instance.AllBases : BaseManagerUSA.Instance.AllBases;
+        Vector3 drop = Vector3.zero;
+        int best = int.MinValue;
         for (int i = 0; i < 24; i++)
         {
             Vector3 outward = Quaternion.Euler(0, i * 15, 0) * Vector3.forward;
@@ -581,16 +721,49 @@ public sealed partial class QaStep
             foreach (var other in localBases)
                 if (other && (other.transform.position - ground.point).sqrMagnitude <= 265f * 265f) { nearBase = true; break; }
             if (nearBase) continue;
+            if (delivery)
+            {
+                if (!LevelSite(ground.point - outward * 16f, out var storage) ||
+                    ConstructionProvince(storage) != province || ConstructionProvince(ground.point) != province) continue;
+                int room = 0;
+                for (int j = 0; j < 12; j++)
+                    if (LevelSite(ground.point + Quaternion.Euler(0, j * 30, 0) * Vector3.forward * 43f, out _)) room++;
+                int score = 2 * room - Mathf.RoundToInt(Mathf.Abs(ground.point.y - origin.y));
+                if (score <= best) continue;
+                best = score;
+                drop = storage;
+            }
             site = ground.point + Vector3.up * .5f;
             direction = outward;
-            break;
+            if (!delivery || best == 24) break;
         }
         if (direction.sqrMagnitude < .1f)
         {
             Gap("equipment.outpost", "Нет подходящей суши за пределами существующих баз.");
             yield break;
         }
-        Note($"Подготовка, перенос персонажа на участок суши для стройки {origin} → {site}. Ждём прибытия отделения.");
+        if (delivery)
+        {
+            var homeBase = Vc ? BaseManagerVC.Instance.FindBaseNearestPlayer() : BaseManagerUSA.Instance.FindBaseNearestPlayer();
+            if (!homeBase || !SupplyHome(origin, homeBase.transform.position, out var home) ||
+                ConstructionProvince(home) != province)
+            {
+                Gap("equipment.delivery", "Не найдено место пополнения запасов у начальной базы.");
+                yield break;
+            }
+            int budget = min + DeliveryBuildings().Sum(choice => m.SupplyCost[choice]);
+            Note($"Смета базы {budget}, точка разгрузки {drop}, провинция {province}, разница высот {Mathf.Abs(drop.y - home.y):F1} м.");
+            foreach (float t in HaulConstructionSupplies(home, drop, budget, "equipment.delivery", 8)) yield return t;
+            if (PlayerStats.Instance.PlayerIsDead || GameManager.Instance.Paused || !SupplyOffline()) yield break;
+        }
+        else if (m.SuppliesCarriedPlayer > 0 && LevelSite(site - direction * 16f, out var nearby))
+        {
+            // Far-away squad members do not count as nearby supplies. The H
+            // action transfers their cargo too, without waiting for pathfinding.
+            foreach (float t in HaulConstructionSupplies(origin, nearby, min, "equipment.outpost", 1)) yield return t;
+            if (PlayerStats.Instance.PlayerIsDead || GameManager.Instance.Paused || !SupplyOffline()) yield break;
+        }
+        Note($"Подготовка, перенос персонажа на участок суши для стройки {origin} → {site}. Проверяем припасы поблизости.");
         p.transform.position = site;
         p.transform.rotation = Quaternion.LookRotation(direction);
         yield return 1f;
@@ -668,12 +841,68 @@ public sealed partial class QaStep
             main.BuildUI.SetActive(rootWasOpen);
             if (w.ShovelInHands) w.ShovelUnEquip();
         }
+        if (bases.Bases.Count == 1 && !panel.activeSelf && !PlayerStats.Instance.PlayerIsDead)
+            foreach (float t in CheckBuildMessages(main.BuildUI, panel, b, "equipment.build.xp.base")) yield return t;
+    }
+
+    private static bool CommandInReach(Device device)
+    {
+        var ui = DeviceUI.Instance;
+        return device && ui && ui.DeviceMainUI.activeInHierarchy && ui.ActiveDevice == device &&
+            (PlayerMotor.Instance.HeadTransform.position - device.transform.position).magnitude < 3;
+    }
+
+    private static IEnumerable<float> AimCommand(Device device)
+    {
+        var p = PlayerMotor.Instance;
+        var head = p.HeadTransform;
+        var collider = device.GetComponent<Collider>();
+        if (!collider || !collider.enabled || !device.CompareTag("Device")) yield break;
+        var center = SupplyInteractionCenter(collider);
+        // The narrow crew and vehicle buttons share an edge. Approach from
+        // the front if the original viewing angle would select a neighbour.
+        var face = device.transform.forward;
+        var board = device.GetComponentInParent<BaseCommandPanel>();
+        if (board && board.VehicleName) face = board.VehicleName.transform.forward;
+        foreach (var direction in new[] {head.forward, face, -face, device.transform.right, -device.transform.right})
+        {
+            if (Mathf.Abs(direction.y) > .5f) continue;
+            foreach (float distance in new[]{1.35f, .9f, .65f})
+            {
+                var eye = center - direction * distance;
+                if (!Physics.Raycast(eye + direction * .3f, direction, out RaycastHit probe, 3f) ||
+                    probe.transform != device.transform) continue;
+                var turn = head.localRotation;
+                try
+                {
+                    p.transform.position += eye - head.position;
+                    head.rotation = Quaternion.LookRotation(direction);
+                    p.RayCastForward();
+                    if (CommandInReach(device)) yield break;
+                }
+                finally { head.localRotation = turn; }
+                yield return .05f;
+            }
+        }
     }
 
     private IEnumerable<float> SupplyCommand(Vector3 origin)
     {
-        var p = PlayerMotor.Instance;
         var ui = DeviceUI.Instance;
+        var command = BaseCommandManager.Instance;
+        bool Ready() => command && command.Bases.Count == 1 && command.Bases[0] &&
+            SupplyOffline() && !PlayerStats.Instance.PlayerIsDead && !GameManager.Instance.Paused;
+        if (Ready())
+        {
+            var center = command.Bases[0].transform.position;
+            var panel = SupplyObjects<BaseCommandPanel>().FirstOrDefault(b => (b.transform.position - center).sqrMagnitude < 30f * 30f);
+            if (panel)
+            {
+                yield return 2f;
+                if (Ready() && panel)
+                    foreach (float t in ReadCommandBoard(panel!, Ready)) yield return t;
+            }
+        }
         var devices = SupplyObjects<Device>().Where(d => d.refBaseCommandPanelVehicleSpawn ||
             d.refBaseCommandPanelVehicleChange || d.refBaseCommandPanelReinforcements)
             .OrderBy(d => (d.transform.position - origin).sqrMagnitude).ToArray();
@@ -683,18 +912,8 @@ public sealed partial class QaStep
         {
             if (!device || !ui || (device.transform.position - origin).magnitude > 350) continue;
             Note("Подготовка, подвод к существующей кнопке командного пункта " + device.name);
-            var head = p.HeadTransform;
-            var collider = device.GetComponent<Collider>();
-            if (!collider || !collider.enabled || !device.CompareTag("Device")) continue;
-            var center = SupplyInteractionCenter(collider);
-            foreach (float distance in new[]{1.35f, .9f, .65f})
-            {
-                p.transform.position += center - (head.position + head.forward * distance);
-                p.RayCastForward();
-                if (ui.DeviceMainUI.activeInHierarchy && ui.ActiveDevice == device) break;
-                yield return .05f;
-            }
-            if (!ui.DeviceMainUI.activeInHierarchy || ui.ActiveDevice != device || (head.position-device.transform.position).magnitude >= 3) continue;
+            foreach (float step in AimCommand(device)) yield return step;
+            if (!CommandInReach(device)) continue;
             WorldPanel("equipment.commandAction" + used, ui.DeviceMainUI);
             ui.TurnDeviceOnOff();
             Inspect("equipment.commandResult" + used++);

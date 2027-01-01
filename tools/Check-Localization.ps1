@@ -17,6 +17,9 @@ menu, career, slots, guide, save, player, combat, equipment, world, missions, hu
 .PARAMETER WaitForArmourer
 В группе equipment дождаться доступности приказа об отходе, чтобы заработать репутацию
 для платной доработки. Увеличивает время проверки до нескольких минут на сторону.
+.PARAMETER WaitForDelivery
+В группе equipment доставить материалы к новой базе, построить площадки и дождаться
+подкрепления и топлива. Проверить заявки на вертолёт и машину до их прибытия.
 .PARAMETER CheckGunshop
 После проверки equipment за США дополнительно проверить магазин в диагностической
 гражданской кампании. В Update 63 кнопка выбора этой кампании скрыта.
@@ -42,6 +45,7 @@ param(
     [switch]$StaticOnly,
     [switch]$ForceCoverage,
     [switch]$WaitForArmourer,
+    [switch]$WaitForDelivery,
     [switch]$CheckGunshop,
     [ValidateSet('river','air','service')][string[]]$TransportCareer = @(),
     [string]$GamePath = "${env:ProgramFiles(x86)}\Steam\steamapps\common\VietnamWar",
@@ -64,6 +68,7 @@ if ($Plan) { $parameters += '--plan' }
 if ($StaticOnly) { $parameters += '--static' }
 if ($ForceCoverage) { $parameters += '--force-coverage' }
 if ($WaitForArmourer) { $parameters += '--wait-for-armourer' }
+if ($WaitForDelivery) { $parameters += '--wait-for-delivery' }
 if ($CheckGunshop) { $parameters += '--check-gunshop' }
 foreach ($career in $TransportCareer) { $parameters += '--transport-career', $career.ToLowerInvariant() }
 if ($Runtime) { $parameters += @('--runtime', $Runtime) }

@@ -181,7 +181,7 @@ def compile_modules(folder):
     return True
 
 
-def launch(source, folder, tag, side, groups, timeout=360, *, wait_for_armourer=False):
+def launch(source, folder, tag, side, groups, timeout=360, *, wait_for_armourer=False, wait_for_delivery=False):
     import winreg
     from desktop import run_isolated
     ensure_idle()
@@ -202,6 +202,11 @@ def launch(source, folder, tag, side, groups, timeout=360, *, wait_for_armourer=
     env["RU_QA_WAIT_ARMOURER"] = "1" if wait else "0"
     if wait:
         timeout += 480
+    delivery = wait_for_delivery and "equipment" in groups
+    env["RU_QA_WAIT_DELIVERY"] = "1" if delivery else "0"
+    if delivery:
+        # Return trips, several six-hour supply cycles in game time and two deliveries.
+        timeout += 2400
     if "service" in groups:
         timeout += 480  # Up to three return trips with a 60 s base resupply timer.
     # Batch mode prevents cursor capture. Keep graphics enabled for UI measurements.

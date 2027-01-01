@@ -133,7 +133,7 @@ public sealed partial class QaStep
     // Use H after walking away from the base. Let the game's own depot and
     // resupply timers run, including the radius check after coming back.
     [HideFromIl2Cpp]
-    private IEnumerable<float> HaulConstructionSupplies(Vector3 home, Vector3 drop, int needed, string id)
+    private IEnumerable<float> HaulConstructionSupplies(Vector3 home, Vector3 drop, int needed, string id, int maxTrips = 4)
     {
         var p = PlayerMotor.Instance;
         var w = WeaponManager.Instance;
@@ -142,7 +142,11 @@ public sealed partial class QaStep
         bool OnFoot() => p && !p.Flying && !p.DrivingTank && !p.Sailing && !p.POWWeaponsTaken &&
             !PlayerStats.Instance.PlayerIsDead && !GameManager.Instance.Paused && !p.transform.parent &&
             ProvinceManager.Instance.ActiveProvince == province && SupplyOffline();
-        if (!OnFoot() || (drop - home).sqrMagnitude > 700 * 700 || !m || !w) yield break;
+        if (!OnFoot() || (drop - home).sqrMagnitude > 700 * 700 || !m || !w)
+        {
+            Gap(id, $"Путь от базы до разгрузки {(drop - home).magnitude:F1} м, персонаж доступен {OnFoot()}.");
+            yield break;
+        }
         var origin = p.transform.position;
         var turn = p.transform.rotation;
         Vector3 direction = drop - home;
@@ -150,39 +154,67 @@ public sealed partial class QaStep
         if (direction.sqrMagnitude < 1f) yield break;
         try
         {
-            for (int trip = 1; trip <= 4 && OnFoot(); trip++)
+            for (int trip = 1; trip <= maxTrips && OnFoot(); trip++)
             {
                 if (m.SuppliesCarriedPlayer == 0)
                 {
                     p.transform.position = home;
                     yield return .5f;
                     var baseHere = Vc ? BaseManagerVC.Instance.FindBaseNearestPlayer() : BaseManagerUSA.Instance.FindBaseNearestPlayer();
-                    if (!baseHere || (p.transform.position - baseHere.transform.position).sqrMagnitude >= 3600f) yield break;
+                    if (!baseHere || (p.transform.position - baseHere.transform.position).sqrMagnitude >= 3600f)
+                    {
+                        Gap(id, "При возвращении не найдена база в радиусе пополнения запасов.");
+                        yield break;
+                    }
                     float before = Time.time, end = Time.realtimeSinceStartup + 155f;
                     while (OnFoot() && m.SuppliesCarriedPlayer < 100 && Time.time - before < 64f &&
                            Time.realtimeSinceStartup < end) yield return .4f;
                     Note($"Снабжение на базе за {Time.time - before:F1} с, у игрока {m.SuppliesCarriedPlayer}.");
-                    if (!OnFoot() || m.SuppliesCarriedPlayer == 0) yield break;
+                    if (!OnFoot() || m.SuppliesCarriedPlayer == 0)
+                    {
+                        Gap(id, "Не удалось пополнить припасы. " + DeliveryState());
+                        yield break;
+                    }
                     Inspect(id + ".refill" + trip);
                 }
                 p.transform.position = drop;
                 p.transform.rotation = Quaternion.LookRotation(direction);
                 yield return .45f;
+                float until = Time.realtimeSinceStartup + 9f;
+                while (OnFoot() && (p.Eating || w.HealingBandage.activeSelf) && Time.realtimeSinceStartup < until)
+                    yield return .25f;
                 if (!OnFoot() || p.Swimming || p.Eating || w.HealingBandage.activeSelf ||
-                    (drop - p.transform.position).sqrMagnitude > 16f) yield break;
+                    (drop - p.transform.position).sqrMagnitude > 16f)
+                {
+                    Gap(id, $"Разгрузка прервана, исходная провинция {province}, до цели {(drop - p.transform.position).magnitude:F1} м, " +
+                        $"в воде {p.Swimming}, ест {p.Eating}, перевязка {w.HealingBandage.activeSelf}. " + DeliveryState());
+                    yield break;
+                }
                 var nearest = Vc ? BaseManagerVC.Instance.FindBaseNearestPlayer() : BaseManagerUSA.Instance.FindBaseNearestPlayer();
-                if (!nearest || (nearest.transform.position - p.transform.position).sqrMagnitude <= 10000f) yield break;
+                if (!nearest || (nearest.transform.position - p.transform.position).sqrMagnitude <= 10000f)
+                {
+                    Gap(id, "Ближайшая база неизвестна или место разгрузки ближе 100 м.");
+                    yield break;
+                }
                 if (!w.ShovelInHands) w.ShovelEquip();
                 yield return .15f;
                 if (!OnFoot() || !w.ShovelInHands || p.Swimming ||
-                    !(Vc ? WeaponsUI.Instance.ShovelUI_VC : WeaponsUI.Instance.ShovelUI_USA).activeInHierarchy) yield break;
+                    !(Vc ? WeaponsUI.Instance.ShovelUI_VC : WeaponsUI.Instance.ShovelUI_USA).activeInHierarchy)
+                {
+                    Gap(id, "Недоступны подсказки лопаты для разгрузки. " + DeliveryState());
+                    yield break;
+                }
                 int carried = m.SuppliesCarriedPlayer;
                 m.DropSupplies();
                 w.ShovelUnEquip();
-                if (m.SuppliesCarriedPlayer != 0) yield break;
+                if (m.SuppliesCarriedPlayer != 0)
+                {
+                    Gap(id, "После H у игрока остались припасы. " + string.Join(" / ", ActiveReplies()));
+                    yield break;
+                }
                 int stored = 0;
-                // SupplyDump registers a crate after four seconds of game time.
-                // A fixed delay on the real-time probe can finish before that.
+                // New crates register after 4 game seconds. Old crates check
+                // every 8 seconds once the player has walked back to the base.
                 float dropped = Time.time, stop = Time.realtimeSinceStartup + 24f;
                 while (OnFoot() && Time.realtimeSinceStartup < stop && Time.time - dropped < 9f)
                 {
@@ -191,7 +223,7 @@ public sealed partial class QaStep
                     foreach (var crate in m.SupplyDumpsNear)
                         if (crate && crate.DroppedByPlayer && (crate.transform.position - drop).sqrMagnitude < 15f * 15f)
                             stored += crate.Supplies;
-                    if (stored > 0 && Time.time - dropped >= 4.4f) break;
+                    if (stored > 0 && Time.time - dropped >= (trip == 1 || stored >= needed ? 4.4f : 8.4f)) break;
                 }
                 if (!OnFoot()) yield break;
                 m.SupplyDumpsNearUpdate();
@@ -220,6 +252,16 @@ public sealed partial class QaStep
         return true;
     }
 
+    private static bool SupplyHome(Vector3 start, Vector3 center, out Vector3 home)
+    {
+        home = start;
+        if ((home - center).sqrMagnitude <= 58f * 58f) return true;
+        for (float distance = 15; distance <= 45; distance += 15)
+            for (int j = 0; j < 12; j++)
+                if (LevelSite(center + Quaternion.Euler(0, j * 30, 0) * Vector3.forward * distance, out home)) return true;
+        return false;
+    }
+
     [HideFromIl2Cpp]
     private IEnumerable<float> ServicePad(TankControl t)
     {
@@ -227,7 +269,6 @@ public sealed partial class QaStep
         const string id = "equipment.live.workshop";
         var p = PlayerMotor.Instance;
         var m = BuildManagerVietnam.Instance;
-        var w = WeaponManager.Instance;
         var main = GameMainUI.Instance;
         var ui = BuildVietnamUI.Instance;
         var menu = BuildUI.Instance;
@@ -237,7 +278,6 @@ public sealed partial class QaStep
             Gap(id, "Недоступны база или управление строительством.");
             yield break;
         }
-        bool rootWasOpen = main.BuildUI.activeSelf;
         if (menu.Build_USA_UI.activeInHierarchy || m.BuildVisualizer)
         {
             Gap(id, "Уже открыто меню строительства или выбран другой макет.");
@@ -249,21 +289,13 @@ public sealed partial class QaStep
             Gap(id, "На кнопке 61 нет мастерской наземной техники.");
             yield break;
         }
-        var home = p.transform.position;
         var rotation = p.transform.rotation;
         var target = t.transform.position;
         int province = ProvinceManager.Instance.ActiveProvince;
-        if ((home - nearest.transform.position).sqrMagnitude > 58f * 58f)
+        if (!SupplyHome(p.transform.position, nearest.transform.position, out var home))
         {
-            bool found = false;
-            for (float distance = 15; !found && distance <= 45; distance += 15)
-                for (int j = 0; j < 12; j++)
-                    if (LevelSite(nearest.transform.position + Quaternion.Euler(0, j * 30, 0) * Vector3.forward * distance, out home))
-                    {
-                        found = true;
-                        break;
-                    }
-            if (!found) { Gap(id, "Нет безопасной точки на земле для пополнения запасов."); yield break; }
+            Gap(id, "Нет безопасной точки на земле для пополнения запасов.");
+            yield break;
         }
         Vector3 site = Vector3.zero, drop = Vector3.zero;
         for (int i = 0; i < 24; i++)
@@ -295,7 +327,6 @@ public sealed partial class QaStep
             !p.transform.parent && ProvinceManager.Instance.ActiveProvince == province;
         if (!Ready()) { Gap(id, "После доставки изменилась доступность техники или игрока."); yield break; }
         var origin = p.transform.position;
-        var panel = menu.Build_USA_UI;
         try
         {
             p.transform.position = site;
@@ -310,9 +341,47 @@ public sealed partial class QaStep
                 Gap(id, $"Площадка недоступна, рядом {m.SuppliesNear} из {price}.");
                 yield break;
             }
-            w.ShovelEquip();
+            int count = m.BuiltObjects.Count;
+            foreach (float step in PlaceFacility(choice, id, Ready)) yield return step;
+            if (m.BuiltObjects.Count != count + 1 || !Ready()) yield break;
+            var pad = m.BuiltObjects[count].GetComponentInChildren<RepairPad>();
+            Require(pad, "В построенной мастерской нет ремонтной площадки.");
+            Note($"До машины от ремонтной площадки {(pad!.transform.position - t.transform.position).magnitude:F1} м.");
+        }
+        finally
+        {
+            if (Ready())
+            {
+                p.transform.position = origin;
+                p.transform.rotation = rotation;
+            }
+        }
+    }
+
+    // Both the service bay and the new base go through a visible, interactable
+    // construction button. Check the preview and the actual cost independently.
+    [HideFromIl2Cpp]
+    private IEnumerable<float> PlaceFacility(int choice, string id, Func<bool> ready)
+    {
+        var m = BuildManagerVietnam.Instance;
+        var w = WeaponManager.Instance;
+        var ui = BuildVietnamUI.Instance;
+        var main = GameMainUI.Instance;
+        var menu = BuildUI.Instance;
+        var panel = Vc ? menu.Build_VC_UI : menu.Build_USA_UI;
+        bool rootWasOpen = main.BuildUI.activeSelf;
+        int price = m.SupplyCost[choice];
+        if (!ready() || panel.activeInHierarchy || m.BuildVisualizer || !SupplyOffline() || price <= 0 ||
+            m.SuppliesNear < price || PlayerMotor.Instance.Swimming)
+        {
+            Gap(id, $"Недоступна постройка {choice}, рядом {m.SuppliesNear} из {price}.");
+            yield break;
+        }
+        try
+        {
+            if (!w.ShovelInHands) w.ShovelEquip();
             yield return .15f;
-            if (!w.ShovelInHands || !WeaponsUI.Instance.ShovelUI_USA.activeInHierarchy)
+            if (!w.ShovelInHands || !(Vc ? WeaponsUI.Instance.ShovelUI_VC : WeaponsUI.Instance.ShovelUI_USA).activeInHierarchy)
             {
                 Gap(id, "Лопата недоступна на месте строительства.");
                 yield break;
@@ -323,35 +392,36 @@ public sealed partial class QaStep
             ui.UpdateSuppliesUI();
             yield return .12f;
             var buttons = SupplyButtons(panel);
-            for (int i = 0; i < 2 && !buttons.ContainsKey("BuildButton61") &&
+            string key = "BuildButton" + choice;
+            for (int i = 0; i < (Vc ? 1 : 2) && !buttons.ContainsKey(key) &&
                 buttons.TryGetValue("ChangeBuildMenuPage", out var next); i++)
             {
                 next.onClick.Invoke();
                 yield return .12f;
                 buttons = SupplyButtons(panel);
             }
-            if (!buttons.TryGetValue("BuildButton61", out var build))
+            if (!buttons.TryGetValue(key, out var build))
             {
-                Gap(id, "Кнопка мастерской недоступна.");
+                Gap(id, $"Кнопка {key} недоступна.");
                 yield break;
             }
             ui.BuildInfo(choice);
             WorldPanel(id + ".cost", panel);
             build.onClick.Invoke();
             yield return .4f;
-            if (!Ready() || !m.BuildVisualizer || m.ActiveBuildId != choice || !w.ShovelInHands || p.Swimming)
+            if (!ready() || !m.BuildVisualizer || m.ActiveBuildId != choice || !w.ShovelInHands ||
+                PlayerMotor.Instance.Swimming || !SupplyOffline())
             {
-                Gap(id, "Не подтверждены условия размещения мастерской.");
+                Gap(id, $"Не подтверждены условия размещения постройки {choice}.");
                 yield break;
             }
             m.SupplyDumpsNearUpdate();
             int balance = ConstructionBalance(m), buildings = m.BuiltObjects.Count;
             m.Build(choice);
             int spent = balance - ConstructionBalance(m);
-            if (m.BuiltObjects.Count != buildings + 1) { Gap(id, "Площадка не построена."); yield break; }
-            var pad = m.BuiltObjects[buildings].GetComponentInChildren<RepairPad>();
-            Note($"Ремонтная площадка, списано {spent} из {price}, до машины {(pad ? (pad.transform.position - t.transform.position).magnitude : -1f):F1} м.");
-            Require(pad && spent == price, "Не совпали объект или расход на строительство ремонтной площадки.");
+            if (m.BuiltObjects.Count != buildings + 1) { Gap(id, $"Постройка {choice} не появилась."); yield break; }
+            Note($"Постройка {choice}, {m.BuiltObjects[buildings].name}, списано {spent} из {price}.");
+            Require(m.BuiltPrefabIDs[buildings] == choice && spent == price, $"Не совпали объект или расход на строительство {choice}.");
             Inspect(id + ".built");
         }
         finally
@@ -359,11 +429,6 @@ public sealed partial class QaStep
             if (panel.activeSelf) ui.BuildBackButton();
             main.BuildUI.SetActive(rootWasOpen);
             if (w.ShovelInHands) w.ShovelUnEquip();
-            if (Ready())
-            {
-                p.transform.position = origin;
-                p.transform.rotation = rotation;
-            }
         }
     }
 }

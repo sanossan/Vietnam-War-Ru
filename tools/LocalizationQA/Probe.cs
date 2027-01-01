@@ -168,7 +168,8 @@ public sealed partial class QaStep
         if (!seed) Require(PlayerPrefs.GetString(date) == Env("DATE"), "Изменилась дата сохранения");
         // Early fixtures were saved before the game had spawned the squad. Do not overwrite them.
         if (transport) Require(!Vc && !seed, "Для отдельной карьеры нужна готовая ячейка США.");
-        bool fresh = transport || (!seed && (Want("combat") || Want("equipment")) &&
+        bool fresh = transport || (!seed && Want("equipment") && Env("WAIT_DELIVERY") == "1") ||
+            (!seed && (Want("combat") || Want("equipment")) &&
             PlayerPrefs.GetInt(Vc ? "USoldiersInPlayerSquad" : "CSoldiersInPlayerSquad") == 0);
         if (seed || fresh)
         {
