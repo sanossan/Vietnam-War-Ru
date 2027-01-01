@@ -142,6 +142,11 @@ public sealed partial class QaStep
         Note($"PROFILE {Env("BUILD")} {Env("SIDE")} {Screen.width}x{Screen.height}");
         foreach (var t in SelectSide()) yield return t;
         Inspect("start.main");
+        if (Want("gunshop"))
+        {
+            foreach (float t in CheckGunshop()) yield return t;
+            yield break;
+        }
         if (Want("guide"))
         {
             foreach (var t in Guide()) yield return t;

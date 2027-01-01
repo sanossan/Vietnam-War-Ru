@@ -160,6 +160,9 @@ def run(args):
     if args.wait_for_armourer:
         check("equipment" in chosen and not args.static and not args.changed,
               "Для -WaitForArmourer нужна группа equipment без -StaticOnly и -Changed.")
+    if args.check_gunshop:
+        check("equipment" in chosen and args.side != "vc" and not args.static and not args.changed,
+              "Для -CheckGunshop нужна группа equipment за США без -StaticOnly и -Changed.")
     sides = ["us","vc"] if args.side=="both" else [args.side]
     start = time.monotonic()
     store = QA/"history.json"
@@ -206,6 +209,8 @@ def run(args):
                     data["sessions"].append(session(args,folder,side+"-restart",side,["save"],data["coverage"]["entries"]))
                 if first["errors"] and not first["screens"]:
                     raise RuntimeError("Сбой до первой проверки экрана, дальнейшие запуски остановлены")
+                if args.check_gunshop and side == "us" and not any(s["errors"] for s in data["sessions"]):
+                    data["sessions"].append(session(args,folder,"us-gunshop",side,["gunshop"],data["coverage"]["entries"]))
             check(signatures()==keys, "Во время прогона изменились исходники. Повторите затронутые группы.")
     except BaseException as exc:
         data["failure"] = str(exc) or type(exc).__name__
@@ -237,6 +242,7 @@ if __name__=="__main__":
     parser.add_argument("--changed",action="store_true")
     parser.add_argument("--force-coverage",action="store_true")
     parser.add_argument("--wait-for-armourer",action="store_true")
+    parser.add_argument("--check-gunshop",action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan",action="store_true")
     mode.add_argument("--static",action="store_true")

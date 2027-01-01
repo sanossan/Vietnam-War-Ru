@@ -17,6 +17,9 @@ menu, career, slots, guide, save, player, combat, equipment, world, missions, hu
 .PARAMETER WaitForArmourer
 В группе equipment дождаться доступности приказа об отходе, чтобы заработать репутацию
 для платной доработки. Увеличивает время проверки до нескольких минут на сторону.
+.PARAMETER CheckGunshop
+После проверки equipment за США дополнительно проверить магазин в диагностической
+гражданской кампании. В Update 63 кнопка выбора этой кампании скрыта.
 .PARAMETER Runtime
 Корень доверенной тестовой копии той же сборки с BepInEx и interop для первого запуска.
 .EXAMPLE
@@ -35,6 +38,7 @@ param(
     [switch]$StaticOnly,
     [switch]$ForceCoverage,
     [switch]$WaitForArmourer,
+    [switch]$CheckGunshop,
     [string]$GamePath = "${env:ProgramFiles(x86)}\Steam\steamapps\common\VietnamWar",
     [string]$Runtime,
     [string]$Inventory,
@@ -55,6 +59,7 @@ if ($Plan) { $parameters += '--plan' }
 if ($StaticOnly) { $parameters += '--static' }
 if ($ForceCoverage) { $parameters += '--force-coverage' }
 if ($WaitForArmourer) { $parameters += '--wait-for-armourer' }
+if ($CheckGunshop) { $parameters += '--check-gunshop' }
 if ($Runtime) { $parameters += @('--runtime', $Runtime) }
 if ($Inventory) { $parameters += @('--inventory', $Inventory) }
 & $Python @parameters

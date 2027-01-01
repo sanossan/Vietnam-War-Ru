@@ -60,6 +60,17 @@ class LabTests(unittest.TestCase):
                 self.assertEqual(isolated.call_args.args[2]["RU_QA_WAIT_ARMOURER"], flag)
                 self.assertEqual(isolated.call_args.args[3], timeout)
 
+    def test_additional_weapon_checks_require_a_live_equipment_run(self):
+        for flag in ("wait_for_armourer", "check_gunshop"):
+            for change in ({"groups": "combat"}, {"changed": True}, {"static": True},
+                           *([{"side": "vc"}] if flag == "check_gunshop" else [])):
+                args = run.argparse.Namespace(groups="equipment", side="both", changed=False, static=False,
+                                              wait_for_armourer=False, check_gunshop=False)
+                setattr(args, flag, True)
+                vars(args).update(change)
+                with self.subTest(flag=flag, change=change), self.assertRaisesRegex(RuntimeError, "equipment"):
+                    run.run(args)
+
     def test_field_deployment_cannot_substitute_for_loading(self):
         args = run.argparse.Namespace(game=self.game, wait_for_armourer=False)
         for selected, screens, checked, deferred in (
