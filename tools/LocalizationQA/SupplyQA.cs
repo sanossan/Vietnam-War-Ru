@@ -20,6 +20,33 @@ public sealed partial class QaStep
             Preview("hud.pickup.ak47", supply.WeaponSupplyDisplayUI,
                 (supply.WeaponToPickupName, "pickup AK-47"), (supply.WeaponToDropName, "drop PPSh-41"));
         }
+        var w = WeaponManager.Instance;
+        var hud = WeaponsUI.Instance;
+        if (w && hud)
+        {
+            var slots = new[] { (hud.MainWeapText, w.MainWeaponNamesShort), (hud.SecWeapText, w.SecondaryWeaponNamesShort),
+                (hud.SidearmText, w.SidearmNamesShort), (hud.MeleeWeapText, w.MeleeWeaponsNamesShort),
+                (hud.GrenadeText, w.HandGrenadeNamesShort) };
+            foreach (var (label, names) in slots)
+            {
+                if (!label || !label.isActiveAndEnabled) { Gap("hud.slot", "Скрыта кнопка оружия."); continue; }
+                string original = label.text;
+                string slot = label.transform.parent.name;
+                try
+                {
+                    for (int i = 1; i < names.Count; i++)
+                    {
+                        if (string.IsNullOrWhiteSpace(names[i])) continue;
+                        label.text = names[i];
+                        Inspect($"hud.slot.{slot}.{i}", true, label.transform);
+                        if (label.cachedTextGenerator.lineCount != 1)
+                            Gap("hud.slot." + slot, "Перенос подписи «" + label.text + "».");
+                    }
+                }
+                finally { label.text = original; }
+                yield return 0;
+            }
+        }
         var seen = new HashSet<string>();
         int measured = 0;
         foreach (var obj in UnityEngine.Object.FindObjectsOfType(Il2CppInterop.Runtime.Il2CppType.Of<Text>(), true))
@@ -130,15 +157,98 @@ public sealed partial class QaStep
                 Require(pickup.text == "Подобрать: Винтовка Мосина" && drop.text.StartsWith("Бросить: "),
                     "Подбор оружия " + pickup.text + " / " + drop.text);
                 if (!Vc && !rank.text.StartsWith("Требуемое звание: ")) Gap("equipment.rank", rank.text);
+                var retrieve = KeyHintsUI.Instance?.SupplyPointRetrieveHint;
+                var squad = s.SquadMemberWeaponSuppyHint;
+                if (retrieve && squad)
+                {
+                    bool wasShown = retrieve!.activeSelf, squadShown = squad.activeSelf;
+                    try
+                    {
+                        retrieve.SetActive(true);
+                        squad.SetActive(true);
+                        if (retrieve.activeInHierarchy && squad.activeInHierarchy)
+                            Inspect("equipment.rifleAndPoint", true);
+                        else Gap("equipment.rifleAndPoint", "Не видны обе подсказки G и выдача оружия бойцу.");
+                    }
+                    finally
+                    {
+                        squad.SetActive(squadShown);
+                        retrieve.SetActive(wasShown);
+                    }
+                }
                 s.SetReqRank(0);
                 s.BuyMainWeaponUI(rifle, 425, 250);
                 WorldPanel("equipment.exchange", s.WeaponSupplyDisplayUI, true);
                 Require(pickup.text == "Купить: Винтовка Мосина за 425 $" &&
                     drop.text.StartsWith("Продать: ") && drop.text.EndsWith(" за 250 $"),
                     "Цены оружия " + pickup.text + " / " + drop.text);
+                foreach (int sale in new[]{25, 50})
+                {
+                    drop.text = "Sell for " + sale + "$";
+                    WorldPanel("equipment.noTradeIn." + sale, s.WeaponSupplyDisplayUI, true);
+                    Require(drop.text == $"Продать за {sale} $", "Цена без модели оружия " + drop.text);
+                }
                 s.BuyAmmoUI();
                 WorldPanel("equipment.ammo", s.WeaponSupplyDisplayUI, true);
                 Require(pickup.text == "Купить патроны за 40 $", "Покупка патронов " + pickup.text);
+                // Use both action labels without equipping the named item or changing the player's loadout.
+                void Models(string category, Il2CppSystem.Collections.Generic.List<string> names)
+                {
+                    for (int i = 0; i < names.Count; i++)
+                    {
+                        string name = names[i];
+                        if (string.IsNullOrWhiteSpace(name)) continue;
+                        pickup.text = "pickup " + name;
+                        drop.text = "drop " + name;
+                        WorldPanel($"equipment.model.{category}.{i}", s.WeaponSupplyDisplayUI, true);
+                        if (!pickup.text.StartsWith("Подобрать: ") || !drop.text.StartsWith("Бросить: "))
+                            Gap("equipment.model." + category, name + " → " + pickup.text + " / " + drop.text);
+                    }
+                }
+                Models("primary", w.MainWeaponNames);
+                Models("secondary", w.SecondaryWeaponNames);
+                Models("sidearm", w.SidearmNames);
+                Models("melee", w.MeleeWeaponsNames);
+                Models("grenade", w.HandGrenadeNames);
+                for (int i = 1; i < w.PassiveEquipmentNames.Count && i < w.PassiveEquipmentWeight.Count &&
+                     i < w.PassiveEquipmentInfo.Count && i < w.PassiveEquipment.Count; i++)
+                {
+                    string name = w.PassiveEquipmentNames[i];
+                    if (string.IsNullOrWhiteSpace(name)) continue;
+                    string details = w.PassiveEquipmentWeight[i] + " Kg " + w.PassiveEquipmentInfo[i];
+                    Note($"Снаряжение {i}, «{name}», «{details}».");
+                    pickup.text = "pickup " + name;
+                    drop.text = details;
+                    WorldPanel("equipment.accessory." + i, s.WeaponSupplyDisplayUI, true);
+                    string caption = pickup.text;
+                    Require(caption.StartsWith("Подобрать: ") && drop.text.Contains(" кг · ") &&
+                        !drop.text.Any(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z'), "Остался английский текст " + caption + " / " + drop.text);
+                    pickup.text = "Drop " + name;
+                    drop.text = "";
+                    WorldPanel("equipment.discard." + i, s.WeaponSupplyDisplayUI, true);
+                    string item = caption.Substring("Подобрать: ".Length);
+                    Require(pickup.text == "Бросить: " + item, "Разные названия при выдаче и сбросе " + name);
+                    var message = QuickTextUI.Instance;
+                    if (message)
+                    {
+                        var line = message.QuickTextDisplay;
+                        var messagePanel = message.QuickTextDisplayUI;
+                        string oldMessage = line.text;
+                        bool active = messagePanel.activeSelf;
+                        try
+                        {
+                            messagePanel.SetActive(true);
+                            foreach (var (ending, expected) in new[]{(" picked up", "Подобрано: " + item),
+                                (" dropped!", "Выброшено: " + item + "!")})
+                            {
+                                line.text = name + ending;
+                                WorldPanel($"equipment.item.{i}." + (ending == " picked up" ? "pickup" : "drop"), messagePanel, true);
+                                Require(line.text == expected, "Разные названия в окне выдачи и сообщении " + line.text);
+                            }
+                        }
+                        finally { line.text = oldMessage; messagePanel.SetActive(active); }
+                    }
+                }
             }
             finally
             {
@@ -161,7 +271,8 @@ public sealed partial class QaStep
                 "Armourer Service Complete", "Modification in progress...", "Cleaning Weapon (Don't move)...",
                 "Cleaning Failed! (Don't move)", "Cleaning Successful!", "No Main Weapon to mod!", "Weapon not ready yet",
                 "Building is too far from base", "Retrieve existing Supply Point or wait", "12 Soldiers reporting for duty",
-                "Not enough rations for more troops!", "Tunnel Entrance built", "Requested vehicle has arrived"})
+                "Not enough rations for more troops!", "Tunnel Entrance built", "Requested vehicle has arrived",
+                "Can't place AT3 yet", "Civ. Clothes: No main & sec. weap!"})
                 Preview("equipment.supplyEvent" + ++n, q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, source));
             Preview("equipment.received", q.QuickHeadlineTextDisplayUI, (q.QuickHeadlineTextDisplay, "Modified weapon received!"));
         }

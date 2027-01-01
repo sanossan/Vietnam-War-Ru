@@ -16,7 +16,8 @@
 	CharacterInfoUI/Equipment	ANPPS4 Ground Radar	Наземный радар ANPPS4
 	CharacterInfoUI/Equipment	Army Jacket	Армейская куртка
 	CharacterInfoUI/Equipment	Army Pants	Армейские брюки
-	CharacterInfoUI/Equipment	AT Mine TM46	Противотанковая мина TM46
+	CharacterInfoUI/Equipment	AT Mine TM46	Противотанковая мина ТМ-46
+	CharacterInfoUI/Equipment	AT3 Sagger	ПТРК AT-3 Sagger
 	CharacterInfoUI/Equipment	Bamboo Spear	Бамбуковое копьё
 	CharacterInfoUI/Equipment	Bamboo Stick	Бамбуковая палка
 	CharacterInfoUI/Equipment	Barbell	Штанга
@@ -61,6 +62,7 @@
 	CharacterInfoUI/Equipment	M55 Flak Jacket	Бронежилет M55
 	CharacterInfoUI/Equipment	M63 Carbine	Карабин M63
 	CharacterInfoUI/Equipment	M63 LMG	Пулемёт M63
+	CharacterInfoUI/Equipment	M63X LMG	Пулемёт M63X
 	CharacterInfoUI/Equipment	M67 Recoilless Rifle	Безоткатное орудие M67
 	CharacterInfoUI/Equipment	M79 China Lake	M79 China Lake
 	CharacterInfoUI/Equipment	M79 Grenade Launcher	Гранатомёт M79
@@ -81,6 +83,7 @@
 	CharacterInfoUI/Equipment	Pickaxe	Кирка
 	CharacterInfoUI/Equipment	Pilot Helmet	Лётный шлем
 	CharacterInfoUI/Equipment	Pith Helmet	Пробковый шлем
+	CharacterInfoUI/Equipment	Python	Кольт «Питон»
 	CharacterInfoUI/Equipment	Rain Poncho	Плащ-пончо
 	CharacterInfoUI/Equipment	RPD Mod	РПД (доработанный)
 	CharacterInfoUI/Equipment	RPDmodMACVSOG	РПД (MACV-SOG)
@@ -189,6 +192,9 @@
 		AK-47	АК-47
 		AKM	АКМ
 		RPG2	РПГ-2
+		RPG-2	РПГ-2
+		RPG7	РПГ-7
+		RPG-7	РПГ-7
 		PPSh	ППШ
 		PPSh-41	ППШ-41
 		SG-43	СГ-43
@@ -368,6 +374,8 @@
 	RequiredRankText	Req. Rank	Требуемое звание: {0}
 	WeaponToPickupText	search	Обыскать
 	WeaponSupplyUI/Action	sell	Продать: {0} за {1} $
+	WeaponToDropText	Sell for 25$	Продать за 25 $
+	WeaponToDropText	Sell for 50$	Продать за 50 $
 
 # Оружие. Модели, прицелы и боеприпасы
 		4 x HE Grenades	4 фугасные гранаты
@@ -398,7 +406,7 @@
 		Mauser C96	Маузер C96
 	CharacterInfoUI/Equipment	Mine AP	Противопехотная мина
 	CharacterInfoUI/Equipment	Mine AT	Противотанковая мина
-	CharacterInfoUI/Equipment	Mk3 HE	Граната Mk3
+	CharacterInfoUI/Equipment	Mk3 HE	Фугасная граната Mk3
 		Mosin Nagant	Винтовка Мосина
 		Mosin Nagant\nPU3.5X Scope	Винтовка Мосина\nПрицел ПУ 3,5×
 		Nagant M1895	Наган M1895
@@ -506,6 +514,39 @@
 		Field Manual Survival	Наставление «Выживание»
 		Field Manual XM148	Наставление «XM148»
 
+# Название текущего оружия рядом со счётчиком патронов
+	MGText	M1 Garand	Гаранд M1
+	MGText	M37 Ithaca	Итака M37
+	MGText	Stoner63	Пулемёт M63
+	MGText	Stoner63 Car	Карабин M63
+	MGText	Stoner63X	Пулемёт M63X
+
+# Короткие подписи под значками оружия
+	WeaponButtons/NameText	Ammo	Ящик БК
+	WeaponButtons/NameText	AT3	AT-3
+	WeaponButtons/NameText	Baton	Дубинка
+	WeaponButtons/NameText	Bible	Библия
+	WeaponButtons/NameText	Colt C.	Коммандер
+	WeaponButtons/NameText	First Aid	Аптечка
+	WeaponButtons/NameText	M1 Carb	Кар. M1
+	WeaponButtons/NameText	M2 60mm	M2 60 мм
+	WeaponButtons/NameText	M34WP	M34 БФ
+	WeaponButtons/NameText	Mine AP	ПП-мина
+	WeaponButtons/NameText	Mine AT	ПТ-мина
+	WeaponButtons/NameText	Mk3HE	Mk3 Ф
+	WeaponButtons/NameText	Mosin	Мосина
+	WeaponButtons/NameText	Owens	ПП Оуэна
+	WeaponButtons/NameText	PTRD	ПТРД
+	WeaponButtons/NameText	Python	Питон
+	WeaponButtons/NameText	Radar	РЛС
+	WeaponButtons/NameText	RPDm	РПД мод.
+	WeaponButtons/NameText	Sap.C.	Заряд
+	WeaponButtons/NameText	Spear	Копьё
+	WeaponButtons/NameText	Stick	Палка
+	WeaponButtons/NameText	Sword	Меч
+	WeaponButtons/NameText	TT33	ТТ-33
+	WeaponButtons/NameText	Wrench	Ключ
+
 # Сокращения и названия снаряжения
 		Barb.	Штанга
 		Cam	Фотоап.
@@ -522,7 +563,10 @@
 		Hoe	Мотыга
 		Barbell	Штанга
 		Backpack	Рюкзак
-		Civ. clothes	Гражд. одежда
+		Boonie Hat	Панама
+		Civ. clothes	Гражданская одежда
+		M55 Flak Jacket	Бронежилет M55
+		Pith Helmet	Пробковый шлем
 		Straw hat	Соломенная шляпа
 		-frag dmg.	−Урон от осколков
 		extra supplies	доп. припасы

@@ -21,6 +21,7 @@ public sealed class Plugin : BasePlugin
     private const string WaypointCaption = ChargeButton + "/WaypointText";
     private const string RationsMenu = "RationsSubMenuMainUI";
     private const string RationsMeatCaption = RationsMenu + "/MeatNameText";
+    private const string WeaponSlot = "WeaponButtons/NameText";
 
     internal static Catalog Locale = null!;
     internal static ManualLogSource Logger = null!;
@@ -195,7 +196,8 @@ public sealed class Plugin : BasePlugin
             if (!string.IsNullOrWhiteSpace(name))
                 source = source.Replace(mesh, name);
         }
-        return Locale.Translate(scene, context, source);
+        // A model code without a translation must also fit when a slot is reused.
+        return Locale.Translate(scene, context, source) ?? (context == WeaponSlot ? source : null);
     }
 
     private static string TextContext(Text label, string name, string source)
@@ -231,6 +233,8 @@ public sealed class Plugin : BasePlugin
             PlaceHud(label, roster.Cast<RectTransform>(), y: 775, reference: label.rectTransform);
         if (name == "NameText" && source.Trim() == "Charge" && label.transform.parent?.name == ChargeButton)
             return ChargeCaption;
+        if (name == "NameText" && label.transform.parent?.parent?.name is "WeaponButtons1to4" or "WeaponButtons5to10")
+            return WeaponSlot;
         if (name == "WaypointText" && source.Trim() == "Waypoint" && label.transform.parent?.name == ChargeButton)
             return WaypointCaption;
         if (name == "NameText" && source.Trim() == "Radio" && label.transform.parent?.name == "Button2" &&
@@ -323,6 +327,21 @@ public sealed class Plugin : BasePlugin
     internal static void ApplyFont(Text label, string name, string source, string translated)
     {
         EnsureCyrillic(label, translated);
+        if (name == WeaponSlot)
+        {
+            // Both quick bars use a 26-point starting size. Reset it on each weapon change.
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 8, 26);
+            return;
+        }
+        // The supply point and the weapon crate can both show G. Leave the rank
+        // and the line for giving a weapon to a squad member above this prompt.
+        if (name == "DeviceText" && label.transform.parent is { } retrieve &&
+            retrieve.name == "SupplyPointRetrieve" && retrieve.parent?.name == "KeyHintsUI")
+        {
+            // DeviceText is top-aligned. Its glyphs are 34 px above the rect centre.
+            PlaceHud(label, retrieve.Cast<RectTransform>(), y: 550, reference: label.rectTransform);
+            return;
+        }
         if (name == "Province" && label.transform.parent?.name == "MapIconMissionDIst")
         {
             var rect = label.rectTransform;
