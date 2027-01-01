@@ -118,6 +118,27 @@ public sealed partial class QaStep
                 (planeUI.BombAmmoText, "128"), (planeUI.RocketAmmoText, "150"),
                 (planeUI.SecArmamentNameText, "M5 40mm"));
             Preview("equipment.air.rocketWP", planeUI.AirplaneOperateUI, (planeUI.SecArmamentNameText, "Hydra WP"));
+            // Only show the two existing panels. Do not put the player in a
+            // falling state or deploy the parachute.
+            var hint = KeyHintsUI.Instance?.ParashuteHint;
+            if (hint)
+            {
+                var plane = planeUI.AirplaneOperateUI;
+                bool open = plane.activeSelf, visible = hint!.activeSelf;
+                try
+                {
+                    plane.SetActive(true);
+                    hint.SetActive(true);
+                    if (plane.activeInHierarchy && hint.activeInHierarchy)
+                        Inspect("equipment.air.parachute", true);
+                    else Gap("equipment.air.parachute", "Подсказка парашюта и органы управления не показаны вместе.");
+                }
+                finally
+                {
+                    hint.SetActive(visible);
+                    plane.SetActive(open);
+                }
+            }
         }
         var ship = ShipUI.Instance;
         var ground = TankUI.Instance;

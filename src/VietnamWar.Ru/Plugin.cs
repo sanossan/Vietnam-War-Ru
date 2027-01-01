@@ -472,6 +472,14 @@ public sealed class Plugin : BasePlugin
             PlaceHud(label, rect, x: vc ? 1510 : null, y: 845);
             return;
         }
+        if (name == "Text" && label.transform.parent is { } chute &&
+            chute.name == "ParachuteKeyHint" && chute.parent?.name == "KeyHintsUI")
+        {
+            // The parachute prompt can coexist with the pilot's C, E and V.
+            label.alignment = TextAnchor.MiddleCenter;
+            PlaceHud(label, label.rectTransform, x: 936, y: 90);
+            return;
+        }
         if (name == "Base Command" && label.transform.parent?.parent?.name is "BuildUI_USA" or "BuildUI_VC")
         {
             label.alignment = TextAnchor.MiddleCenter;
