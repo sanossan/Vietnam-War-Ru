@@ -47,8 +47,10 @@
 
 # Экипаж, показания и управление
 		Altitude:	Высота:
-		B: Board	B: посадка
-		B:Board	B: посадка
+		B: Board	B: посадить
+		B:Board	B: посадить
+	NearShipUI/EnterButton/Text	B: Board	B: на борт
+	NearShipUI/EnterButton/Text	B:Board	B: на борт
 		BE READY TO\nTAKE CONTROL!	ПРИГОТОВЬТЕСЬ\nПРИНЯТЬ УПРАВЛЕНИЕ!
 		Board\nPlane	Посадка\nна самолёт
 		Board\nTroops	Посадить\nвойска
@@ -84,14 +86,14 @@
 		Landing Gear	Шасси
 		Loader	Заряжающий
 		Mount	Занять место
-		N: Deploy	N: высадка
-		N:Deploy	N: высадка
+		N: Deploy	N: высадить
+		N:Deploy	N: высадить
 		Passengers	Пассажиры
 		Pickup\nTroops	Забрать\nбойцов
 		Pilot	Лётчик
 		press "G" to inspect boat	G: досмотреть лодку
 		Rudder	Руль направления
-		Space: Brake	Space: тормоз
+		Space: Brake	Пробел: тормоз
 		Speed:	Скорость:
 		Throttle	Тяга
 		Throttle: XXX	Тяга: XXX
@@ -134,7 +136,7 @@
 		Amphibious APC	Плавающий БТР
 		Amphibious Light Tank	Лёгкий плавающий танк
 		Armored Car	Бронеавтомобиль
-		Armored Troop Carrier	Десантный катер
+		Armored Troop Carrier	Бронированный десантный катер
 		Assault Gun	Штурмовое орудие
 		Biplane Fighter	Истребитель-биплан
 		Board\nShip	Сесть\nна судно
@@ -144,7 +146,7 @@
 		Cargo Carrier	Грузовой транспортёр
 		Coast Guard	Береговая охрана
 		Coastal Patrol Boat	Прибрежный патрульный катер
-		Command & Communication	Командование и связь
+		Command & Communication	Катер управления и связи
 		Crew	Экипаж
 		Crew on / off	Экипаж вкл./выкл.
 		Detach\nBarge	Отцепить\nбаржу
@@ -211,7 +213,7 @@
 		Master Switch	Главный выключатель
 	Space_WeaponName	MG	Пулемёт
 		MG Power	Питание пулемёта
-		N: Engine	N: Двигатель
+		N: Engine	N: двигатель
 		O: Radiator	O: Радиатор
 		Radiator	Радиатор
 		Radio Power Switch	Питание рации
@@ -290,6 +292,7 @@
 	AmmoNameUpTextR	HE	Ф
 	AmmoNameDownTextL	HEAT	Кум.
 	AmmoNameUpTextR	HEAT	Кум.
+		Hydra70	Hydra 70
 		Hydra 70 WP	Hydra 70 (белый фосфор)
 		Hydra WP	Hydra БФ
 		M197 20mm	20-мм M197
@@ -366,7 +369,7 @@
 		Out of Fuel	Топливо закончилось
 		Out of fuel	Топливо закончилось
 		Out of Sec. Ammo	Дополнительный боезапас исчерпан
-		Rearmed, Refueled & Repaired	Ремонт, заправка и БК: готово
+		Rearmed, Refueled & Repaired	Ремонт, заправка и пополнение боезапаса завершены
 		Rearming...	Пополнение боезапаса…
 		Refilling Ammo...	Пополнение боезапаса…
 		Refueling.	Заправка.
@@ -389,14 +392,19 @@
 		X: Tune Engine	X: форсировать мотор
 
 # Обозначения техники
+		AA	ЗСУ
 		ACPC	КШМ
 		AMEV	Санитарный БТР
 		APC	БТР
 		ARV	БРЭМ
+		ATV	Санитарный БТР
 		Border Patrol	Пограничная служба
+		Bulldozer	Бульдозер
 		Car	Легковая машина
 		Combine Harvester	Комбайн
+		Dosh Coronal Conv.	Dosh Coronal (кабриолет)
 		FBI	ФБР
+		LT	ЛТ
 		SWAT	Полицейский спецназ
 		Scooter	Мотороллер
 		Tuc Tuc	Тук-тук
@@ -406,6 +414,7 @@
 		Gunboat	Канонерская лодка
 		Zhuk Class	Катер типа «Жук»
 		Transport	Транспортный самолёт
+		STOL (Air America)	СУВП (Air America)
 		BM21 Grad	БМ-21 «Град»
 		BM-21	БМ-21
 		BTR-60	БТР-60
@@ -417,12 +426,18 @@
 		ZU-23-2	ЗУ-23-2
 		PT76	ПТ-76
 		PT-76	ПТ-76
+		T55	Т-55
+		AN-2	Ан-2
+		AN-2 Mod.	Ан-2 (мод.)
 		MIG-17	МиГ-17
 		MIG-21	МиГ-21
+		MIG-23	МиГ-23
 		Mi-8	Ми-8
 		M106 Mortar	Самоходный миномёт M106
+		M113ACAV	M113 ACAV
 		M113 AMEV	M113, санитарный
 		M557 ACPC	M557, КШМ
+		M557 ATV	M557, медэвакуация
 		M577Com	M577, КШМ
 		M577MedEvac	M577, медэвакуация
 		M151A1 Jeep	Джип M151A1
@@ -431,6 +446,9 @@
 		M54 Quad .50	M54 (4 × 12,7 мм)
 		UH-1H (M)	UH-1H, санитарный
 		UH-1H Agent O.	UH-1H, Agent Orange
+		AH1G Cobra	AH-1G Cobra
+		A1 Skyraider	A-1 Skyraider
+		F105D Thunderchief	F-105D Thunderchief
 
 # Вооружение и приборы
 		D20 Gun-Howitzer	Пушка-гаубица Д-20

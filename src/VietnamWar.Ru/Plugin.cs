@@ -242,6 +242,9 @@ public sealed class Plugin : BasePlugin
             return "SubmenuF2/Button2/NameText";
         if (name == "DifficultyDisplayText" && label.transform.parent?.name == "QualityLevel")
             return "QualityLevel/DifficultyDisplayText";
+        if (name == "Text" && source.Trim() is "B: Board" or "B:Board" &&
+            label.transform.parent?.name == "EnterButton" && label.transform.parent.parent?.name == "NearShipUI")
+            return "NearShipUI/EnterButton/Text";
         if (name == "Text" && source.Trim() == "Confirm" && label.transform.parent?.name == "ConfirmButton" &&
             label.transform.parent.parent?.name is "CorpTextButtons" or "CorpsSelectMenuVC")
             return "CorpsSelect/ConfirmButton/Text";
@@ -441,11 +444,55 @@ public sealed class Plugin : BasePlugin
             FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 22);
             return;
         }
-        if (name == "Text" && (label.transform.parent?.parent?.name == "BottomButtonKeys" ||
+        if (name == "VehicleHPValue" && label.transform.parent?.parent?.name is "WrenchUI" or "WeldToolUI")
+        {
+            PlaceHud(label, label.rectTransform, y: 24);
+            return;
+        }
+        if (name == "Text" && label.transform.parent is { } brake && brake.name == "BrakeHint" &&
+            brake.parent?.name == "OperateTankUI")
+        {
+            PlaceHud(label, brake.Cast<RectTransform>(), x: 510, reference: label.rectTransform);
+            return;
+        }
+        // A vehicle can be parked beside the boarding point of an ATC.
+        // Both proximity prompts stay active until the next distance check.
+        if (name == "Text" && label.transform.parent is { } enter && enter.name == "EnterButton" &&
+            enter.parent?.name == "NearTankUI")
+        {
+            PlaceHud(label, enter.Cast<RectTransform>(), x: 575, reference: label.rectTransform);
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 26);
+            return;
+        }
+        if (name == "Text" && label.transform.parent is { } gate && gate.name == "BowGateATC" &&
+            gate.parent?.name == "SailingUI")
+        {
+            // Keep G, F and E on the same row with separate button areas.
+            var button = gate.Cast<RectTransform>();
+            button.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 264);
+            PlaceHud(label, button, x: 528, y: 30, reference: label.rectTransform);
+            FitTextWidth(label, translated, 256, 24);
+            return;
+        }
+        if (name == "Text" && label.transform.parent is { } shipButton &&
+            ((shipButton.name == "ChangeTurretButton" && shipButton.parent?.name == "SailingUI") ||
+             (shipButton.name == "ExitButton" && shipButton.parent?.name == "AnkerButton" &&
+              shipButton.parent.parent?.name == "SailingUI")))
+        {
+            FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 24);
+            return;
+        }
+        if (name == "ShipTypeNameText" && label.transform.parent?.name == "ShipInfoUI")
+        {
+            FitTextWidth(label, translated, Math.Min(label.rectTransform.rect.width - 6, 378), 36);
+            return;
+        }
+        if (name == "NearShipUI/EnterButton/Text" ||
+            name == "Text" && (label.transform.parent?.parent?.name == "BottomButtonKeys" ||
             (label.transform.parent?.name is "EnterButton" or "LiftDoorgunEnterButton" &&
              label.transform.parent.parent?.name is "NearAircraftUI_Off" or "NearShipUI") ||
             (label.transform.parent?.name is "SoldiersEnterButton" or "SoldiersExitButton" &&
-             label.transform.parent.parent?.name == "OperateTankUI")))
+             label.transform.parent.parent?.name is "OperateTankUI" or "ShipInfoUI")))
         {
             // The boarding and disembarking shortcuts share a single column.
             FitTextWidth(label, translated, label.rectTransform.rect.width - 6, 26);
@@ -458,9 +505,9 @@ public sealed class Plugin : BasePlugin
             return;
         }
         if ((name == "KeyhintFireText" && label.transform.parent?.name == "AirToAirButton") ||
-            (name == "KeyhintText" && label.transform.parent?.name == "BombButton"))
+            (name == "KeyhintText" && label.transform.parent?.name is "BombButton" or "RocketButton"))
         {
-            // Reserve the top row for Ctrl and multi-digit ammunition counts.
+            // Reserve the top row for Ctrl and multi-digit counts (150 on the UH-1C).
             var rect = label.rectTransform;
             rect.anchorMin = new Vector2(rect.anchorMin.x, .5f);
             rect.anchorMax = new Vector2(rect.anchorMax.x, .5f);

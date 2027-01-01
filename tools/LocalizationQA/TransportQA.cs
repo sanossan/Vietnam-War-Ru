@@ -7,6 +7,34 @@ using UnityEngine.UI;
 
 public sealed partial class QaStep
 {
+    // Both the price and its parent panel are hidden in the civilian scene.
+    // Check the actual field without invoking a purchase or changing cash.
+    [HideFromIl2Cpp]
+    private void PreviewCarPrice()
+    {
+        var ui = TankUI.Instance;
+        if (!ui || !ui.CarBuyPriceKey || !ui.CarForSaleUI)
+        {
+            Gap("equipment.tank.price", "На карте США нет поля цены автомобиля.");
+            return;
+        }
+        var price = ui.CarBuyPriceKey;
+        bool visible = price.gameObject.activeSelf;
+        string original = price.text;
+        try
+        {
+            price.gameObject.SetActive(true);
+            price.text = "B: Buy M151A1 Jeep 345$";
+            Require(price.text == "B: купить Джип M151A1 за 345 $", "Потеряны модель или цена машины.");
+            Preview("equipment.tank.price", ui.CarForSaleUI, (price, "B: Buy Dosh Coronal Conv. 1250$"));
+        }
+        finally
+        {
+            price.text = original;
+            price.gameObject.SetActive(visible);
+        }
+    }
+
     // An unsolicited operation offer can stay on screen while the player opens either menu.
     // Capture both panels together. A panel-only measurement would miss this overlap.
     [HideFromIl2Cpp]
@@ -83,15 +111,103 @@ public sealed partial class QaStep
         if (planeUI)
         {
             Preview("equipment.air.enter", planeUI.AirplaneNearUI);
+            Preview("equipment.air.an2", planeUI.AirplaneNearUI, (planeUI.AircraftNearName, "AN-2 Mod."));
+            Preview("equipment.air.an2Cockpit", planeUI.AirplaneOperateUI, (planeUI.NameText, "AN-2"));
             PreviewBoardingReplies(planeUI);
             Preview("equipment.air.payload", planeUI.AirplaneOperateUI,
-                (planeUI.BombAmmoText, "128"), (planeUI.SecArmamentNameText, "Hydra WP"));
+                (planeUI.BombAmmoText, "128"), (planeUI.RocketAmmoText, "150"),
+                (planeUI.SecArmamentNameText, "M5 40mm"));
+            Preview("equipment.air.rocketWP", planeUI.AirplaneOperateUI, (planeUI.SecArmamentNameText, "Hydra WP"));
         }
-        if (ShipUI.Instance) Preview("equipment.ship.enter", ShipUI.Instance.NearShipUI);
+        var ship = ShipUI.Instance;
+        var ground = TankUI.Instance;
+        if (ship)
+        {
+            Preview("equipment.ship.enter", ship.NearShipUI);
+            Preview("equipment.ship.bridge", ship.NearBridgeUI);
+            Preview("equipment.ship.command", ship.ShipInfoUI, (ship.ShipTypeName, "Command & Communication"));
+            Preview("equipment.ship.patrol", ship.ShipInfoUI, (ship.ShipTypeName, "Coastal Patrol Boat"));
+            if (ship.SailingShipUI && ship.BowGateATCButton)
+            {
+                bool open = ship.BowGateATCButton.activeSelf;
+                try
+                {
+                    ship.BowGateATCButton.SetActive(true);
+                    Preview("equipment.ship.atc", ship.SailingShipUI);
+                }
+                finally { ship.BowGateATCButton.SetActive(open); }
+            }
+            // The ramps in the river flotilla can be within five metres of a jeep.
+            if (ground && ground.NearTankUI && ship.NearShipUI)
+            {
+                bool land = ground.NearTankUI.activeSelf, water = ship.NearShipUI.activeSelf;
+                try
+                {
+                    ground.NearTankUI.SetActive(true);
+                    ship.NearShipUI.SetActive(true);
+                    Inspect("equipment.ship.boarding", true);
+                }
+                finally
+                {
+                    ground.NearTankUI.SetActive(land);
+                    ship.NearShipUI.SetActive(water);
+                }
+            }
+        }
+        if (ground)
+        {
+            Preview("equipment.tank.t55", ground.OperateTankUI, (ground.VehicleName, "T55"));
+            if (ground.VehicleType && ground.VehicleName)
+            {
+                var type = ground.VehicleType.gameObject;
+                bool enabled = type.activeSelf;
+                string model = ground.VehicleName.text;
+                try
+                {
+                    type.SetActive(true);
+                    ground.VehicleName.text = "M551";
+                    Preview("equipment.tank.light", ground.OperateTankUI, (ground.VehicleType, "LT"));
+                    ground.VehicleName.text = "Cat D7";
+                    Preview("equipment.tank.plow", ground.OperateTankUI, (ground.VehicleType, "Bulldozer"));
+                    Preview("equipment.tank.medical", ground.OperateTankUI,
+                        (ground.VehicleName, "M557 ATV"), (ground.VehicleType, "ATV"));
+                    Preview("equipment.tank.car", ground.OperateTankUI,
+                        (ground.VehicleName, "Dosh Coronal Conv."), (ground.VehicleType, "Car"));
+                }
+                finally
+                {
+                    ground.VehicleName.text = model;
+                    type.SetActive(enabled);
+                }
+            }
+        }
         var guns = WeaponsUI.Instance;
         if (guns && guns.ScopeRangeSetting && guns.ScopeZoom)
             Preview("equipment.scope", guns.ScopeRangeSetting.transform.parent.gameObject,
                 (guns.ScopeRangeSetting, "Range: 1200m"), (guns.ScopeZoom, "Zoom: 9x"));
+        if (guns)
+        {
+            foreach (var (tool, hp) in new[] { ("wrench", guns.WrenchToolVehicleHP), ("weld", guns.WeldingToolVehicleHP) })
+            {
+                if (!hp) { Gap("equipment.transport." + tool, "Нет индикатора прочности."); continue; }
+                var hidden = new List<GameObject>();
+                string original = hp.text;
+                for (var parent = hp.transform; parent && !parent.gameObject.activeInHierarchy; parent = parent.parent)
+                    if (!parent.gameObject.activeSelf) hidden.Add(parent.gameObject);
+                try
+                {
+                    for (int i = hidden.Count - 1; i >= 0; i--) hidden[i].SetActive(true);
+                    hp.text = "125HP";
+                    Require(hp.isActiveAndEnabled && hp.text == "125", "Не переведено значение прочности для " + tool);
+                    WorldPanel("equipment.transport." + tool, hp.transform.parent.gameObject, true);
+                }
+                finally
+                {
+                    hp.text = original;
+                    foreach (var panel in hidden) panel.SetActive(false);
+                }
+            }
+        }
         var tank = TankLoadoutUI.Instance;
         if (tank && tank.LoadoutMenu && tank.LoadoutName && tank.LoadoutInfo)
         {
@@ -183,6 +299,10 @@ public sealed partial class QaStep
             foreach (var (id, message) in new[] {
                 ("repairing", "Repairing Vehicle..."),
                 ("service", "Rearmed, Refueled & Repaired"),
+                ("refueled", "Refueling completed"),
+                ("repaired", "Repairs Completed"),
+                ("wrenchTank", "Vehicle +5HP"),
+                ("wrenchAir", "Aircraft +5HP"),
                 ("repair", "Vehicle Repaired: -41$"),
                 ("inspect", "Boat Inspected +15XP"),
                 ("moving", "Can't enter moving vehicle"),
@@ -192,6 +312,6 @@ public sealed partial class QaStep
                     (q.QuickTextColorDisplay, message));
         }
         else Gap("equipment.transport.messages", "Нет панели сообщений о технике.");
-        Gap("equipment.transport", "За рулём, в полёте и на воде проверить управление, смену вооружения, фактический ремонт и заправку.");
+        Gap("equipment.transport", "Проверить действия в движении и в полёте. Наземные проверки проходят на стоянке.");
     }
 }

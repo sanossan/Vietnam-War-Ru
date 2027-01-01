@@ -51,6 +51,7 @@ public sealed partial class QaStep
             Require(GameManager.Instance.Faction == 1 && GameManager.Instance.InUSA && !GameManager.Instance.InHawaii &&
                 SupplyOffline() && !SteamManager.Initialized, "Неверная сторона, карта или подключение Steam.");
             Inspect("gunshop.start", true);
+            PreviewCarPrice();
             foreach (float t in ShopPurchase()) yield return t;
         }
         finally
