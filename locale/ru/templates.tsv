@@ -267,6 +267,8 @@
 ^Club Standing: \+(\d+)$	Репутация в клубе: +$1
 ^Health \+(\d+)$	Здоровье +$1
 # Игровые уведомления и опыт
+^Faith \+(\d+)$	Вера +$1
+^(?#target)Operation (Operation .+)$	$1
 ^Agent Orange\s*\+?(\d+)\s*XP$	Agent Orange. Опыт +$1
 ^All VPs taken\s*\+?(\d+)\s*XP$	Все точки. Опыт +$1
 ^Alpha Monkey Killed\s*\+?(\d+)\s*XP$	Убит вожак обезьян. Опыт +$1
@@ -324,7 +326,7 @@
 ^Sensor detect\s*\+?(\d+)\s*XP$	Датчик сработал. Опыт +$1
 ^Shit Burned\s*\+?(\d+)\s*XP$	Нечистоты сожжены. Опыт +$1
 ^Snake killed\s*\+?(\d+)\s*XP$	Убита змея. Опыт +$1
-^Soviet adv\. Kill\s*\+?(\d+)\s*XP$	Убит советский советник. Опыт +$1
+^Soviet adv\. Kill\s*\+?(\d+)\s*XP$	Убит советник из СССР. Опыт +$1
 ^Spot Enemy\s*\+?(\d+)\s*XP$	Противник замечен. Опыт +$1
 ^Supplies destroyed\s*\+?(\d+)\s*XP$	Припасы уничтожены. Опыт +$1
 ^Suppression\s*\+?(\d+)\s*XP$	Подавление. Опыт +$1
@@ -355,7 +357,7 @@
 ^(.+?) is dead$	$1 погиб
 ^(.+?) hospitalized$	$1 в госпитале
 ^(?#target)(.+?) is under attack!$	$1 под ударом!
-^(.+?) is under siege!$	$1 в осаде!
+^(?#target)(.+?) is under siege!$	$1 в осаде!
 ^(?#target)(.+?) (?:has been )?retaken by the Enemy!$	$1 снова под контролем противника!
 ^(?#target)(.+?) taken by USA!$	$1 под контролем США!
 ^(?#target)(.+?) taken by Vietcong!$	$1 под контролем Вьетконга!
@@ -384,7 +386,7 @@
 ^Rations \+(\d+)$	Пайки +$1
 ^Mags \+(\d+)$	Магазины +$1
 ^Health \+(\d+)$	Здоровье +$1
-^Aircraft \+(\d+)HP$	Прочность авиации +$1
+^Aircraft \+(\d+)HP$	Прочность авиатехники +$1
 ^Airplane \+(\d+)HP$	Прочность самолёта +$1
 ^Artillery \+(\d+)HP$	Прочность артиллерии +$1
 ^Vehicle \+(\d+)HP$	Прочность техники +$1
@@ -480,6 +482,7 @@
 ^Ketamoan\. Pills:\s*(\d+)$	Кетамоан: $1
 
 # Захват точки и приборы
+^(?#target)((?:Cambodia|Central Highlands|DMZ Region|Laos|Mekong Region|Saigon Region) Victory Point Captured!) (\d+/\d+)$	$1 $2
 ^Taking Victory Point[ \t]*\n\s*(.+)$	Захват точки\n$1
 ^Superelevation:\s*(-?[\d.,]+)$	Угол возвышения: $1
 ^Range Correction:\s*(-?[\d.,]+)$	Поправка по дальности: $1

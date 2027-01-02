@@ -184,7 +184,7 @@
 		Your Squad has arrived	Ваше отделение прибыло
 
 # Взаимодействия, техника и снаряжение
-		10 Loyalty needed	Требуется лояльность 10
+		10 Loyalty needed	Нужно 10% преданности собаки
 		Ammo box is empty	Ящик с боеприпасами пуст
 		Ammo in box is other caliber	В ящике патроны другого калибра
 		Can't abandon base	Нельзя оставить базу
@@ -285,6 +285,20 @@
 		Weapon purchased	Оружие куплено
 		Weapon sold: +250$	Оружие продано: +250 $
 		You retrieved your weapons	Вы забрали своё оружие
+# Добыча мяса. В цветное уведомление попадает название из MeatRawNames.
+		Bird picked up	Подобрано мясо птицы
+		Crane picked up	Подобрано мясо журавля
+		Duck picked up	Подобрано мясо утки
+		Eleph. picked up	Подобрано мясо слона
+		Fish picked up	Подобрана рыба
+		Frog picked up	Подобрано мясо лягушки
+		Monkey picked up	Подобрано мясо обезьяны
+		Ox picked up	Подобрана говядина
+		Pork picked up	Подобрана свинина
+		Raw Meat picked up	Подобрано сырое мясо
+		Snake picked up	Подобрано мясо змеи
+		Tapir picked up	Подобрано мясо тапира
+		Tiger picked up	Подобрано мясо тигра
 # Самочувствие, питание и отдых
 		Ants in your pants!	Муравьи в штанах!
 		Climate too Hot	Слишком жарко
@@ -507,6 +521,18 @@
 		You disguise has been compromised!	Вас разоблачили!
 		Your disguise compromised!	Вас разоблачили!
 # Карта, базы и снабжение
+# Сообщения без названия позиции. Именованные варианты разбираются в templates.tsv.
+		Contested!	За позицию идут бои!
+		has been retaken by the Enemy!	Противник отбил позицию!
+		has fallen!	Позиция потеряна!
+		is under attack!	Позиция под ударом!
+		is under siege!	Позиция в осаде!
+		retaken by the Enemy!	Противник отбил позицию!
+		taken by enemy!	Противник захватил позицию!
+		taken by the Enemy!	Противник захватил позицию!
+		taken by USA!	Позицию заняли войска США!
+		taken by Vietcong!	Позицию занял Вьетконг!
+
 		ARVN outpost built nearby	Поблизости построен пост АРВ
 		Aerial recon detected river supply camp	Авиаразведка обнаружила речной лагерь снабжения
 		All Victory points taken!	Все ключевые точки захвачены!
@@ -606,7 +632,7 @@
 		Collateral Damage+	Сопутствующий ущерб+
 		Counter Intel.+	Контрразведка+
 		Courage+	Храбрость+
-		Dog: Intelli.+	Интеллект собаки+
+		Dog: Intelli.+	Собака: ум +
 		Door Gunner+	Бортовой стрелок+
 		Driving+	Вождение+
 		ElectricEngineering+	Электротехника+
@@ -824,8 +850,10 @@
 		Eating...	Ем…
 		Healing...	Лечусь…
 		It is not enemy propaganda	Это не вражеская пропаганда
+		Laundry picked up	Вы забрали вещи из стирки
 		Laundry ready	Стирка закончена
 		Machine stopped	Стиральная машина остановлена
+		not equipped	Предмет не экипирован
 		T61-5 Repaired	Бронежилет T61-5 отремонтирован
 		VBA Repaired	Бронежилет VBA отремонтирован
 		You're feeling tired...	Вы чувствуете усталость…
