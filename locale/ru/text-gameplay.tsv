@@ -41,6 +41,10 @@
 		Healing	Лечение
 		Health	Здоровье
 		Health: 100	Здоровье: 100
+# Среднее здоровье пустого отделения. Unity форматирует NaN по системной локали.
+	SquadHealth	NaN%	—
+	SquadHealth	не число%	—
+	SquadHealth	не число%	—
 		Height:	Рост:
 		HP: XXX	Здоровье: XXX
 		Identity Card:	Удостоверение:
