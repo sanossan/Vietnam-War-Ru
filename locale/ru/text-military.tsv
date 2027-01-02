@@ -44,6 +44,7 @@ StartMenu		N.V.A.F.	ВВС ДРВ
 		Combat Engineer	Военный инженер
 		Corporal	Капрал
 	CommanderNameText	Corporal	Капрал
+		First Sergeant	Первый сержант
 	CommanderNameText	First Sergeant	Первый сержант
 		General Officer	Генерал
 		General,	Генерал,
@@ -51,6 +52,7 @@ StartMenu		N.V.A.F.	ВВС ДРВ
 		Lieutenant	Лейтенант
 		Machine Gunner	Пулемётчик
 		Major	Майор
+		Master Sergeant	Мастер-сержант
 	CommanderNameText	Master Sergeant	Мастер-сержант
 		Medic	Санитар
 		Military Advisor	Военный советник
@@ -64,11 +66,14 @@ StartMenu		N.V.A.F.	ВВС ДРВ
 		Sapper	Сапёр
 		Sergeant	Сержант
 	CommanderNameText	Sergeant	Сержант
+		Sergeant First Class	Сержант первого класса
 	CommanderNameText	Sergeant First Class	Сержант первого класса
+		Sergeant Major	Сержант-майор
 	CommanderNameText	Sergeant Major	Сержант-майор
 		Specialist	Специалист
 	CommanderNameText	Specialist	Специалист
 		Squad Leader	Командир отделения
+		Staff Sergeant	Штаб-сержант
 	CommanderNameText	Staff Sergeant	Штаб-сержант
 
 # Базы и места службы
