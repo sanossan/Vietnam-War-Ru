@@ -150,7 +150,9 @@ public sealed partial class QaStep
             "4 Indicaaa seeds planted", "-15$", "Rainy Season begins...", "Rainy Season ended.", "Enemy Soldier Killed!",
             "Dog Loyalty: 9%", "10 Loyalty needed", "You fed your dog some meat", "No meat. Dog fed 1 Ration", "Dog not hungry yet",
             "You gave a Janky Bar", "Village Loyalty +4", "You gave a Ration", "You gave 10$", "You gave your dog a treat",
-            "You deposited: 125$", "Account Ballance: 200$", "You Withdrew: 50$", "Not enough money for repairs", "No Police Nearby"
+            "You deposited: 125$", "Account Ballance: 200$", "You Withdrew: 50$", "Not enough money for repairs", "No Police Nearby",
+            "+0,0 Rice added to nearest base", "+0.0 Rice added to nearest base",
+            "+0,1 Rice added to nearest base", "+0.3 Rice added to nearest base", "No Rice available"
         };
         try
         {
@@ -162,6 +164,8 @@ public sealed partial class QaStep
                     if (i + j >= messages.Length) continue;
                     labels[j].text = messages[i + j];
                     var value = labels[j].text;
+                    if (messages[i + j] is "+0,0 Rice added to nearest base" or "+0.0 Rice added to nearest base")
+                        Require(value.Contains("менее 0,05"), "Положительный сбор риса отображается как нулевой.");
                     Require(!string.IsNullOrWhiteSpace(value) && !value.Any(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z') &&
                         (messages[i + j] != "-15$" || value == "−15 $"), $"Пропуск в уведомлении {messages[i + j]} → {value}");
                 }
