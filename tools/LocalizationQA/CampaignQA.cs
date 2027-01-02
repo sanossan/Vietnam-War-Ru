@@ -119,6 +119,13 @@ public sealed partial class QaStep
         }
         Preview("world.border", q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, "Entering Unauthorized Area!"));
         Preview("world.provinceOutside", q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, "Not in S. Vietnam"));
+        // A trailing CR in the soldier's name was observed in a live VC notification.
+        Preview("world.soldier.return", q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, "Hoc\r is back from hospital!"));
+        Preview("world.soldier.radio", q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, "Hoc\r too far away"));
+        Preview("world.soldier.dead", q.QuickTextColorDisplayUI, (q.QuickTextColorDisplay, "Hoc\r is dead"));
+        Preview("world.soldier.hospital", q.QuickTextDisplayUI, (q.QuickTextDisplay, "Hoc\r hospitalized"));
+        Preview("world.soldier.extracted", q.QuickTextDisplayUI, (q.QuickTextDisplay, "Body of Hoc\r extracted"));
+        Preview("world.soldier.found", q.QuickTextDisplayUI, (q.QuickTextDisplay, "Body of Hoc\r found!"));
         if (Vc && OperationsManagerVC.Instance)
         {
             foreach (var op in OperationsManagerVC.Instance.Operations)

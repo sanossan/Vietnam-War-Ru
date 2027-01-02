@@ -30,8 +30,8 @@
 ^(?#target)The enemy has captured (.+?)\. You must retake it\.$	Противник захватил базу. Отбейте её! Цель — $1.
 ^Time played:\s*(\d+:\d+:\d+)$	Время в игре: $1
 ^(?#target)(.+?) has fallen to the enemy\. It must be retaken!$	$1 в руках противника! Верните контроль над базой!
-^Body of (.+?) extracted$	Тело бойца $1 эвакуировано
-^Body of (.+?) found!$	Найдено тело бойца $1!
+^Body of (.+?)\s+extracted$	Тело бойца $1 эвакуировано
+^Body of (.+?)\s+found!$	Найдено тело бойца $1!
 ^Body of (.+)$	Тело: $1
 ^Dog Loyalty:\s*([+-]?\d+)$	Преданность собаки: $1
 ^Village Loyalty\s*([+-]\s*\d+)$	Лояльность деревни: $1
@@ -85,7 +85,8 @@
 ^Range: (\d+)m?$	Дальность: $1 м
 ^Zoom: (\d+)x$	Кратность: $1×
 ^Waypoint \+(\d+)XP$	Точка маршрута. Опыт +$1
-^(.+) is back from hospital!$	$1 снова в строю!
+# После имени бойца иногда остаётся перенос строки из списка имён.
+^(.+?)\s+is back from hospital!$	$1 снова в строю!
 
 # Радиосвязь и поддержка
 ^PRR9 Battery: (\d+)%$	Заряд PRR-9: $1 %
@@ -354,10 +355,10 @@
 ^All Laos VPs\s*\+?(\d+)\s*XP$	Лаос: все точки. Опыт +$1
 ^All Mekong VPs\s*\+?(\d+)\s*XP$	Дельта Меконга: все точки. Опыт +$1
 ^All Saigon VPs\s*\+?(\d+)\s*XP$	Сайгон: все точки. Опыт +$1
-^(.+?) too far away$	$1 слишком далеко
+^(.+?)\s+too far away$	$1 слишком далеко
 ^(.+?) is badly wounded!$	$1 тяжело ранен!
-^(.+?) is dead$	$1 погиб
-^(.+?) hospitalized$	$1 в госпитале
+^(.+?)\s+is dead$	$1 погиб
+^(.+?)\s+hospitalized$	$1 в госпитале
 ^(?#target)(.+?) is under attack!$	$1 под ударом!
 ^(?#target)(.+?) is under siege!$	$1 в осаде!
 ^(?#target)(.+?) (?:has been )?retaken by the Enemy!$	$1 снова под контролем противника!
