@@ -57,6 +57,8 @@ public sealed class Plugin : BasePlugin
             nameof(LayoutCommandBoard), postfix: true);
         Patch(harmony, AccessTools.DeclaredMethod(typeof(GameMainUI), nameof(GameMainUI.MapButtonClick)),
             nameof(TranslateMap), postfix: true);
+        Patch(harmony, AccessTools.DeclaredMethod(typeof(DetectionProbe), "OnEnable"),
+            nameof(TranslateSensor), postfix: true);
         LocalizationBehaviour.ScanUiPeriodically = !Patch(harmony,
             AccessTools.DeclaredMethod(typeof(Text), "OnEnable"), nameof(TranslateEnabledText), postfix: true);
         AddComponent<LocalizationBehaviour>();
@@ -345,10 +347,31 @@ public sealed class Plugin : BasePlugin
         }
     }
 
+    private static void TranslateSensor(DetectionProbe __instance)
+    {
+        // The sensor's map label lives in a streamed base, outside Map. Its
+        // proximity timer enables the label independently of the map button.
+        if (!Russian || !__instance || !__instance.MapText) return;
+        try
+        {
+            var label = __instance.MapText.GetComponent<TextMesh>();
+            if (label && label.name == "MapSensorText") TranslateMeshLabel(label, SceneName);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning($"Не удалось перевести метку датчика при загрузке: {ex.Message}");
+        }
+    }
+
     internal static void CheckMesh(TextMesh? label, string scene)
     {
         if (!label || !label!.gameObject.activeInHierarchy)
             return;
+        TranslateMeshLabel(label, scene);
+    }
+
+    private static void TranslateMeshLabel(TextMesh label, string scene)
+    {
         var source = NativeUnity.MeshText(label);
         if (string.IsNullOrWhiteSpace(source))
             return;
