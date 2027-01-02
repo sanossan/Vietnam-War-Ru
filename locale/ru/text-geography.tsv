@@ -98,6 +98,7 @@
 		Entering Thailand	Вход в Таиланд
 		Entering U.S.A.	Вход в США
 		Entering U.S.S.R.	Вход в СССР
+		Entering Unauthorized Area!	Вы вошли в запретную зону!
 
 # Предварительная загрузка регионов
 		Loading Mekong...(1/5)	Загрузка дельты Меконга… (1/5)
@@ -660,6 +661,75 @@
 		V I N H\nB I N H	ВИНЬ\nБИНЬ
 		V I N H\nL O N G	ВИНЬ\nЛОНГ
 
+# Объекты на карте Индокитая
+		A n g k o r \nT h m e y  B o r e y\nT e m p l e	ХРАМ\nАНГКОР-ТХМЕЙ-\nБОРЕЙ
+		B - 5 2\nC R A S H  S I T E	ОБЛОМКИ\nB-52
+		C A I  R A N G\nF L O A T I N G\nM A R K E T	ПЛАВУЧИЙ\nРЫНОК\nКАЙРАНГ
+		C H I N  H A M\nP R I S O N	ТЮРЬМА\nТЬИНХАМ
+		C H I S O R\nM O U N T A I N\nT E M P L E	ХРАМ\nНА ГОРЕ\nТЬИСОР
+		C O S V N	COSVN
+		C U  C H I\nT U N N E L S	ТОННЕЛИ\nКУТИ
+		D A N A N G  A I R P O R T	АЭРОПОРТ ДАНАНГА
+		D I X I E\nS T A T I O N	ПОЗИЦИЯ\n«ДИКСИ»
+		D U N G  Q U A T  R E F I N E R Y	НПЗ ЗУНГКУАТ
+		G I A N G  S O N \nR U I N	РУИНЫ\nЗЯНГШОН
+		H' B A U  C H U R C H\nR U I N S	РУИНЫ ЦЕРКВИ\nХБАУ
+		L Z  X - R A Y	ПЛОЩАДКА «ИКС-РЭЙ»
+		M I N E F I E L D	МИННОЕ ПОЛЕ
+		M e m o t \nP l a n t a t i o n	ПЛАНТАЦИЯ\nМЕМОТ
+		P A K X A N  A B  D O C K S	ПРИЧАЛЫ АВИАБАЗЫ ПАКСАН
+		P H N O M  D A\nT E M P L E	ХРАМ\nПНОМДА
+		P H N O M\nB A Y A N G\nT E M P L E	ХРАМ\nПНОМ-\nБАЯНГ
+		P L E I K U\nA I R P O R T	АЭРОПОРТ\nПЛЕЙКУ
+		P O N A G A R\nT E M P L E	ХРАМ\nПОНАГАР
+		P O P P Y   F I E L D S	МАКОВЫЕ ПОЛЯ
+		P R I S O N	ТЮРЬМА
+		P r e a h \nT h e a t  T h o m \nT e m p l e	ХРАМ\nПРЕАХТХЕАТ-\nТХОМ
+		R O K A\nC H O N  L E U N G\nT E M P L E	ХРАМ\nРОКАТЬОН-\nЛЫОНГ
+		R U B B E R\nP L A N T A T I O N	ПЛАНТАЦИЯ\nКАУЧУКОНОСОВ
+		S A I G O N\nI N T E R N A T I O N A L\nA I R P O R T	МЕЖДУНАРОДНЫЙ\nАЭРОПОРТ\nСАЙГОНА
+		S A I N T  D E N I S\nR U I N S	РУИНЫ\nСЕН-ДЕНИ
+		S H O O T I N G\n R A N G E	СТРЕЛКОВЫЙ\nПОЛИГОН
+		S H O O T I N G\nR A N G E	СТРЕЛКОВЫЙ\nПОЛИГОН
+		S M A L L\nS H O O T I N G\nR A N G E	МАЛЫЙ\nСТРЕЛКОВЫЙ\nПОЛИГОН
+		S O M  R O N G\nT E M P L E	ХРАМ\nШОМРОНГ
+		S U G A R\nF A C T O R Y	САХАРНЫЙ\nЗАВОД
+		T E M P L E	ХРАМ
+		T E M P L E\nR U I N S	РУИНЫ\nХРАМА
+		U S O\nS T A G E	СЦЕНА\nUSO
+		U S S\nN E W  J E R S E Y	ЛИНКОР\n«НЬЮ-ДЖЕРСИ»
+		V E H I C L E S	ТЕХНИКА
+		V E H I C L E\nT E S T  G R O U N D S	ПОЛИГОН ДЛЯ\nИСПЫТАНИЙ ТЕХНИКИ
+		V I N H  H U N G\nT O W E R	БАШНЯ\nВИНЬХЫНГ
+		V I N H  M O C\nT U N N E L S	ТОННЕЛИ\nВИНЬМОК
+		W A R  Z O N E  C	ВОЕННАЯ ЗОНА C
+		W A R  Z O N E  D	ВОЕННАЯ ЗОНА D
+		W A T  P H O U	ВАТПХУ
+		Y A N K E E\nS T A T I O N	ПОЗИЦИЯ\n«ЯНКИ»
+
+# Базовые районы на карте
+		B A\n3 5 0	РАЙОН\n3 5 0
+		B A\n3 5 1	РАЙОН\n3 5 1
+		B A\n3 5 2	РАЙОН\n3 5 2
+		B A\n3 5 3	РАЙОН\n3 5 3
+		B A\n3 5 4	РАЙОН\n3 5 4
+		B A\n3 6 7	РАЙОН\n3 6 7
+		B A\n4 0 0	РАЙОН\n4 0 0
+		B A\n6 0 4	РАЙОН\n6 0 4
+		B A\n6 0 7	РАЙОН\n6 0 7
+		B A\n6 0 9	РАЙОН\n6 0 9
+		B A\n6 1 1	РАЙОН\n6 1 1
+		B A\n6 1 2	РАЙОН\n6 1 2
+		B A\n6 1 3	РАЙОН\n6 1 3
+		B A\n6 1 4	РАЙОН\n6 1 4
+		B A\n7 0 1	РАЙОН\n7 0 1
+		B A\n7 0 2	РАЙОН\n7 0 2
+		B A\n7 0 4	РАЙОН\n7 0 4
+		B A\n7 0 6	РАЙОН\n7 0 6
+		B A\n7 0 7	РАЙОН\n7 0 7
+		B A\n7 0 9	РАЙОН\n7 0 9
+		B A\n7 4 0	РАЙОН\n7 4 0
+
 # Рельеф и водоёмы на карте
 		A  S H A U  V A L L E Y	ДОЛИНА АШАУ
 		B A  L O N G  V A L L E Y	ДОЛИНА БАЛОНГ
@@ -750,6 +820,12 @@
 		Pine Creek Hippie\nAutonomous Zone\n(PCHAZ)	Автономная зона\nхиппи Пайн-Крика\n(PCHAZ)
 
 # Карта США
+		I N D I A N  R E S E R V A T I O N	ИНДЕЙСКАЯ РЕЗЕРВАЦИЯ
+		N a t i o n a l  F o r e s t	НАЦИОНАЛЬНЫЙ ЛЕС
+		O I L  F I E L D	НЕФТЕПРОМЫСЕЛ
+		O P E N  P I T  M I N E	КАРЬЕР
+		R A N C H	РАНЧО
+		Shooting Range	Стрельбище
 		Airfield	Аэродром
 		7 BANNERS\nTHEME PARK	ПАРК СЕМИ\nЗНАМЁН
 		?\n(Rumours)	?\n(Слухи)
