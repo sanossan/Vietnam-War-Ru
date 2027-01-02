@@ -7,6 +7,7 @@ internal sealed class Catalog
     internal const string CharacterSummary = "GeneralInfo/MainText";
     internal const string CharacterSkills = "CharacterInfoUI/Skills";
     internal const string CharacterEquipment = "CharacterInfoUI/Equipment";
+    internal const string WeaponSlot = "WeaponButtons/NameText";
     internal const string CharacterSpecialItem = "CharacterInfoUI/SpecialItem";
     internal const string BuildInfo = "BuildHintInformation";
 
@@ -160,6 +161,15 @@ internal sealed class Catalog
                 return match.Result(translated.Replace("$1", name.Replace("$", "$$")));
             }
             return match.Result(translated);
+        }
+        // SkillsUI appends a plus to the weapon name from the equipment
+        // catalogue. Prefer explicit skill messages and mastery templates.
+        if (objectName is "SkillGainLine1" or "SkillGainLine2" or "SkillGainLine3" or "SkillGainLine4" &&
+            text.EndsWith('+'))
+        {
+            var item = text[..^1].TrimEnd();
+            if (TryEquipmentName(item, out var weapon) || lines.TryGetValue(("", WeaponSlot, item), out weapon))
+                return weapon + "+";
         }
         if (objectName is "InventoryMainText" or CharacterSummary or CharacterSkills ||
             (scene == "StartMenu" && objectName is "CommonStatsNam" or "USStatsNam" or "VCStatsNam"))

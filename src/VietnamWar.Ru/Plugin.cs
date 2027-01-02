@@ -21,7 +21,7 @@ public sealed class Plugin : BasePlugin
     private const string WaypointCaption = ChargeButton + "/WaypointText";
     private const string RationsMenu = "RationsSubMenuMainUI";
     private const string RationsMeatCaption = RationsMenu + "/MeatNameText";
-    private const string WeaponSlot = "WeaponButtons/NameText";
+    private const string WeaponSlot = Catalog.WeaponSlot;
 
     internal static Catalog Locale = null!;
     internal static ManualLogSource Logger = null!;
