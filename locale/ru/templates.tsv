@@ -180,6 +180,7 @@
 
 # Банковские операции и расчёты
 ^\+(\d+)\$$	+$1 $
+^-(\d+)\$$	−$1 $
 ^You deposited: ([\d.,]+)\$$	Внесено: $1 $
 ^You Withdrew: ([\d.,]+)\$$	Снято: $1 $
 ^Account Ballance: ([\d.,]+)\$$	На счёте: $1 $
@@ -253,6 +254,12 @@
 ^-(\d+)\$ \(criminal toll road\)$	Плата за проезд бандитам: −$1 $
 ^You sold ([\d.,]+) oz of weed$	Продано марихуаны: $1 унц.
 ^Weed carried: ([\d.,]+) oz$	Марихуаны при себе: $1 унц.
+^(\d+) Haze seeds planted$	Посеяно семян «Хейз»: $1
+^(\d+) Indicaaa seeds planted$	Посеяно семян «Индика»: $1
+^(\d+) Junglestick seeds planted$	Посеяно семян «Джанглстик»: $1
+^(\d+) North Star seeds planted$	Посеяно семян «Полярная звезда»: $1
+^(\d+) Ruderalis seeds planted$	Посеяно семян рудералиса: $1
+^(\d+) Texicana seeds planted$	Посеяно семян «Тексикана»: $1
 ^Night Club profit cashout: ([\d.,]+)\$$	Прибыль клуба: $1 $
 ^Night Club loss: (-?[\d.,]+)\$$	Убыток клуба: $1 $
 ^If ([\d.,]+)\$ is not paid in 24h,$	Если за сутки не выплатить $1 $,
