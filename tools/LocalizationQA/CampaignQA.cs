@@ -407,12 +407,22 @@ public sealed partial class QaStep
                             Inspect("world.rice.empty");
                         }
                     }
+                    var headline = QuickTextUI.Instance.QuickHeadlineTextDisplay.rectTransform;
+                    var position = headline.anchoredPosition;
+                    var scale = headline.localScale;
                     if (Vc) passport.RecruitCivilian();
                     else passport.PassportCheck();
                     yield return .2f;
                     Inspect(Vc ? "world.recruit" : "world.papers");
-                    if (!Vc && passport.PassportOpenUI.activeInHierarchy) passport.PassportCheck();
+                    if (!Vc && passport.PassportOpenUI.activeInHierarchy)
+                    {
+                        CheckPassportHeadline();
+                        passport.PassportCheck();
+                    }
                     yield return .6f;
+                    if (!Vc && !passport.PassportOpenUI.activeInHierarchy)
+                        Require(headline.anchoredPosition == position && headline.localScale == scale,
+                            "После закрытия паспорта не восстановилось положение уведомления.");
                     if (contacts >= 2) break;
                 }
                 if (contacts >= 2) break;
@@ -425,6 +435,30 @@ public sealed partial class QaStep
         finally
         {
             if (player && !PlayerStats.Instance.PlayerIsDead) player.transform.position = start;
+        }
+    }
+
+    private void CheckPassportHeadline()
+    {
+        var q = QuickTextUI.Instance;
+        var panel = q.QuickHeadlineTextDisplayUI;
+        var label = q.QuickHeadlineTextDisplay;
+        bool active = panel.activeSelf;
+        string saved = label.text;
+        try
+        {
+            panel.SetActive(true);
+            label.text = "Thiên Ngôn taken by USA!";
+            Inspect("world.papers.headline", true);
+            var box = Box(label);
+            Require(label.text == "Тхьеннгон под контролем США!" && box != null &&
+                box[0] > 600 && box[2] < 1320 && box[1] > 900 && box[3] < 980,
+                "Уведомление о захвате деревни не помещается над паспортом.");
+        }
+        finally
+        {
+            label.text = saved;
+            panel.SetActive(active);
         }
     }
 }

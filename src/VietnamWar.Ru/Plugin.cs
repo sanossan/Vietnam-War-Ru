@@ -211,6 +211,9 @@ public sealed class Plugin : BasePlugin
 
     private static string TextContext(Text label, string name, string source)
     {
+        if (name == "NameHeader" && label.isActiveAndEnabled && passportHeadline is null &&
+            label.transform.parent?.parent is { } document && document.name == "PassportOpenUI")
+            MoveHeadlineAbovePassport(label, document.gameObject);
         if (name == "SuppliesText" && label.isActiveAndEnabled && label.transform.parent is { } menu &&
             menu.name is "BuildUI_USA" or "BuildUI_VC" && buildPanel != menu.gameObject)
         {
@@ -875,6 +878,30 @@ public sealed class Plugin : BasePlugin
 
     private static GameObject? buildPanel;
 
+    private static (GameObject Panel, RectTransform Label, Vector2 Position, Vector3 Scale)? passportHeadline;
+
+    // A village can change hands just as the passport opens. Reserve the strip
+    // above the document even if the announcement has not yet been activated.
+    private static void MoveHeadlineAbovePassport(Text header, GameObject panel)
+    {
+        var quick = QuickTextUI.Instance;
+        if (!quick || !quick.QuickHeadlineTextDisplay) return;
+        var rect = quick.QuickHeadlineTextDisplay.rectTransform;
+        passportHeadline = (panel, rect, rect.anchoredPosition, rect.localScale);
+        // The original 1600 px field fits into 640 px between the village and equipment.
+        rect.localScale *= .4f;
+        PlaceHud(header, rect, x: 960, y: 945);
+    }
+
+    internal static void CheckPassportClosed()
+    {
+        if (passportHeadline is not { } saved || (saved.Panel && saved.Panel.activeInHierarchy)) return;
+        passportHeadline = null;
+        if (!saved.Label) return;
+        saved.Label.anchoredPosition = saved.Position;
+        saved.Label.localScale = saved.Scale;
+    }
+
     // Keep XP below the price labels. Skill gains fit in two rows between
     // the item bar and the carry prompt, clear of the base and province names.
     private static void PlaceGain(Text label, string value, int row)
@@ -1037,6 +1064,7 @@ public sealed class LocalizationBehaviour : MonoBehaviour
             return;
         }
         Plugin.CheckBuildClosed();
+        Plugin.CheckPassportClosed();
         if (pending is null)
         {
             float now = Time.realtimeSinceStartup;
