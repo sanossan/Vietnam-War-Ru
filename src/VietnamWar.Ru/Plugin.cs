@@ -375,19 +375,29 @@ public sealed class Plugin : BasePlugin
         var source = NativeUnity.MeshText(label);
         if (string.IsNullOrWhiteSpace(source))
             return;
-        var replacement = Locale.Translate(scene, label.name, source);
+        var name = label.name;
+        var replacement = Locale.Translate(scene, name, source);
         if (replacement is not null && replacement != source)
         {
             NativeUnity.EnsureMeshFont(label, replacement);
             label.text = replacement;
         }
+        // A change of berth resets the battleship caption's position while
+        // its translated text remains unchanged.
+        else if (name != "BattleshipUSSNewJersey") return;
+        if (scene == "VietnamMain") MapLabelLayout.Apply(label);
     }
 
     private static void TranslateMesh(TextMesh __instance, ref string __0)
     {
         if (!Russian || !__instance || string.IsNullOrEmpty(__0))
             return;
-        var translation = Locale.Translate(SceneName, __instance.name, __0);
+        string scene = SceneName;
+        string name = __instance.name;
+        // StrongholdControl assigns the map caption at Start, including
+        // designators such as A2 that do not need a text replacement.
+        if (scene == "VietnamMain" && name == "BaseName") MapLabelLayout.Apply(__instance);
+        var translation = Locale.Translate(scene, name, __0);
         if (translation is not null)
         {
             NativeUnity.EnsureMeshFont(__instance, translation);
