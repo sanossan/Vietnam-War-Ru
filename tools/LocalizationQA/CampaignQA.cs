@@ -53,6 +53,9 @@ public sealed partial class QaStep
             if (!value.Any(char.IsLetter)) continue;
             if (label.name == "MapSensorText")
                 Require(value == "Датчик", $"Не переведена метка {path} — {value}");
+            if (label.name == "BaseName")
+                Require(value != "LZ" && !value.StartsWith("LZ ", StringComparison.Ordinal),
+                    $"Не переведена площадка высадки: {path} — {value}");
             // Many POIs use spaced capitals which the inventory classifies
             // as symbols. A word-by-word Latin check would miss these.
             if (path.StartsWith("Map/", StringComparison.Ordinal))

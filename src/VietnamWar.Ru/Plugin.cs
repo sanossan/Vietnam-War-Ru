@@ -59,6 +59,8 @@ public sealed class Plugin : BasePlugin
             nameof(TranslateMap), postfix: true);
         Patch(harmony, AccessTools.DeclaredMethod(typeof(DetectionProbe), "OnEnable"),
             nameof(TranslateSensor), postfix: true);
+        Patch(harmony, AccessTools.DeclaredMethod(typeof(StrongholdControl), "OnEnable"),
+            nameof(TranslateLandingZone), postfix: true);
         LocalizationBehaviour.ScanUiPeriodically = !Patch(harmony,
             AccessTools.DeclaredMethod(typeof(Text), "OnEnable"), nameof(TranslateEnabledText), postfix: true);
         AddComponent<LocalizationBehaviour>();
@@ -344,6 +346,23 @@ public sealed class Plugin : BasePlugin
         catch (Exception ex)
         {
             Logger.LogWarning($"Не удалось расположить надписи командного пункта — {ex.Message}");
+        }
+    }
+
+    private static void TranslateLandingZone(StrongholdControl __instance)
+    {
+        // A newly spawned landing zone can render its serialized "LZ" for
+        // one frame before Start assigns the actual name through TextMesh.text.
+        if (!Russian || !__instance) return;
+        try
+        {
+            var label = __instance.BaseName;
+            if (label && label.name == "BaseName" && NativeUnity.MeshText(label) == "LZ")
+                TranslateMeshLabel(label, SceneName);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning($"Не удалось перевести подпись площадки высадки: {ex.Message}");
         }
     }
 
