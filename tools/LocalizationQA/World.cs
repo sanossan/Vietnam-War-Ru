@@ -45,7 +45,7 @@ public sealed partial class QaStep
             foreach (float t in MissionAndMap(main)) yield return t;
         }
         bool transport = Want("river") || Want("air") || Want("service");
-        if (Want("combat") || Want("equipment") || transport)
+        if (Want("combat") || Want("equipment") || Want("world") || transport)
         {
             // Only the disposable campaign may exercise actions that can grant achievements.
             // Suspend the game's own statistics integration, restore it before normal shutdown.
@@ -90,6 +90,8 @@ public sealed partial class QaStep
                         (ShipUI.Instance && ShipUI.Instance.NearBridgeUI.activeInHierarchy)) yield return 2.8f;
                     foreach (float t in CheckLiveSupply()) yield return t;
                 }
+                if (Want("world"))
+                    foreach (float t in VisitVillage()) yield return t;
             }
             finally
             {
@@ -240,7 +242,7 @@ public sealed partial class QaStep
     }
 
     [HideFromIl2Cpp]
-    private IEnumerable<float> ObjectivesPages()
+    private IEnumerable<float> ObjectivesPages(bool revisit = false)
     {
         var objectives = ObjectivesUI.instance;
         if (!objectives || !objectives.ObjectivesMainUI || objectives.ObjectivesMainUI.activeSelf)
@@ -250,13 +252,30 @@ public sealed partial class QaStep
             yield break;
         }
         var panel = objectives.ObjectivesMainUI;
+        if (ProvinceManager.Instance.ActiveProvince == 0)
+        {
+            Gap("world.objectives", "За пределами Южного Вьетнама Tab не открывает сводку.");
+            yield break;
+        }
         try
         {
             panel.SetActive(true);
             objectives.UpdateUI(ProvinceManager.Instance.ActiveProvince);
             yield return .2f;
-            if (Want("combat")) WorldPanel("combat.objectives", panel, true);
-            if (Want("world")) ProvinceNames(objectives);
+            WorldPanel(revisit ? "world.objectives.reopen" : Want("combat") ? "combat.objectives" : "world.objectives", panel, true);
+            if (Want("world") && !revisit)
+            {
+                ProvinceNames(objectives);
+                foreach (string strength in new[] {"Very Weak", "Weak", "Average", "Strong", "Very Strong", "Massive"})
+                    Preview("world.strength." + strength, panel, (objectives.EnemyStrength, strength));
+                Preview("world.supplies.unknown", panel, (objectives.EnemySupplies, "Unknown"),
+                    (objectives.LocalSuppliesUS, "Unknown"), (objectives.Commander, "unknown"));
+                if (!Vc)
+                {
+                    Preview("world.commander.player", panel, (objectives.Commander, "(you)"));
+                    Preview("world.commander.rank", panel, (objectives.Commander, "Sergeant First Class Montgomery"));
+                }
+            }
         }
         finally { panel.SetActive(false); }
     }
@@ -275,11 +294,17 @@ public sealed partial class QaStep
         int checkedCount = 0;
         try
         {
+            // During a region transition the game can refresh an already open
+            // panel with an empty place name. It still appends the suffix.
+            title.text = " Province";
+            Require(title.text == "Провинция", "В Tab остался английский заголовок без названия.");
+            Inspect("world.province.empty", true, title.transform);
             for (int i = 0; i < names.Count; i++)
             {
                 if (string.IsNullOrWhiteSpace(names[i])) continue;
                 title.text = names[i] + " Province";
-                Require(title.text.StartsWith("Провинция ", StringComparison.Ordinal),
+                Require(title.text.StartsWith("Провинция ", StringComparison.Ordinal) &&
+                    !title.text.Any(c => c is >= 'A' and <= 'Z' or >= 'a' and <= 'z'),
                     $"В заголовке Tab нет перевода для {names[i]}.");
                 Inspect("world.province" + i, true, title.transform);
                 checkedCount++;
@@ -418,7 +443,28 @@ public sealed partial class QaStep
     {
         var passport = PassportUI.Instace;
         if (passport)
-            Preview("world.interaction", Vc ? passport.InteractionVC_MainUI : passport.InteractionUS_MainUI);
+        {
+            var panel = Vc ? passport.InteractionVC_MainUI : passport.InteractionUS_MainUI;
+            var hint = passport.LMB_Interact_Hint;
+            bool active = panel.activeSelf, visible = hint && hint.activeSelf;
+            try
+            {
+                panel.SetActive(true);
+                if (hint) hint.SetActive(true);
+                WorldPanel("world.interaction", panel.transform.parent.gameObject, true);
+            }
+            finally
+            {
+                if (hint) hint.SetActive(visible);
+                panel.SetActive(active);
+            }
+            if (passport.DogUI)
+                Preview("world.dog.stats", passport.DogUI, (passport.Courage, "Courage:  100"),
+                    (passport.Strength, "Strength: 100"), (passport.Combat, "Combat:   100"),
+                    (passport.Intelligence, "Intelli.: 100"));
+            if (KeyHintsUI.Instance && KeyHintsUI.Instance.DogInteractHint)
+                Preview("world.dog.hint", KeyHintsUI.Instance.DogInteractHint);
+        }
         else Gap("world.interaction", "Нет окна взаимодействия.");
         var shop = ShopkeeperUI.Instance;
         if (shop)
@@ -428,7 +474,12 @@ public sealed partial class QaStep
             Preview("world.price", shop.ShopkeeperMainUI, (shop.ShopkeeperText, "Buy Buy Coffee 3$"));
         }
         else Gap("world.trade", "Нет окна торговца.");
-        Gap("world.services", "Посетить продавца, проверить покупку, продажу, услуги и повторный разговор с персонажем.");
+        var rations = RationSubMenuUI.Instance;
+        if (rations && rations.SubMenuTexts.Count >= 2 && !rations.SubMenuMainUI.activeSelf)
+            Preview("world.rations", rations.SubMenuMainUI, (rations.SubMenuTexts[0], "Beer"),
+                (rations.SubMenuTexts[1], "Aspirin"));
+        PreviewCampaignMessages();
+        Gap("world.services", "Проверить продажу добытого товара, банковские операции, услуги и уход за собакой при их доступности.");
         yield return 0;
     }
 
@@ -458,6 +509,23 @@ public sealed partial class QaStep
         main.MapButtonClick();
         yield return .5f;
         WorldPanel(Want("world") ? "world.map" : "missions.map", main.MapUI);
+        if (Want("world"))
+        {
+            ReadPlaceNames("open");
+            var camera = CameraManager.Instance.CameraMap;
+            var scale = camera.orthographicSize;
+            if (scale >= 800f)
+            {
+                main.MapZoomIn();
+                yield return .35f;
+                ReadPlaceNames("zoom");
+                main.MapZoomOut();
+                yield return .35f;
+                Require(Mathf.Abs(camera.orthographicSize - scale) < .1f, "Карта не вернулась к исходному масштабу.");
+            }
+            yield return 1.5f;
+            ReadPlaceNames("settled");
+        }
         if (check && control.MissionStanding)
         {
             if (mission.MapIconMissionDist && mission.MapIconMissionDist.isActiveAndEnabled &&

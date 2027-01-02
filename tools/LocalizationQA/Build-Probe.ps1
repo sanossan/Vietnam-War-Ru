@@ -22,7 +22,7 @@ New-Item $Output -ItemType Directory -Force | Out-Null
 $includes = Join-Path $Output 'Imports.cs'
 'global using System; global using System.IO; global using System.Linq; global using System.Collections.Generic;' |
     Set-Content -LiteralPath $includes -Encoding utf8NoBOM
-$files = 'Probe','Menu','World','Guide','OrdersQA','SupplyQA','TransportQA','LiveOrders','LiveSupply','LiveTransport','FieldService','BaseDelivery','Gunshop' |
+$files = 'Probe','Menu','World','CampaignQA','Guide','OrdersQA','SupplyQA','TransportQA','LiveOrders','LiveSupply','LiveTransport','FieldService','BaseDelivery','Gunshop' |
     ForEach-Object { "$PSScriptRoot/$_.cs" }
 & dotnet $compiler /nologo /target:library /nullable:enable /optimize+ /deterministic+ "/out:$Output/LocalizationQA.dll" $references $includes $files
 if ($LASTEXITCODE) { throw "Не удалось собрать модуль проверок ($LASTEXITCODE)" }

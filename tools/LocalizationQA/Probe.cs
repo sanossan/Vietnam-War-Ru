@@ -243,9 +243,9 @@ public sealed partial class QaStep
             Inspect("save.loaded");
         }
         foreach (var t in World()) yield return t;
-        if (fresh)
+        if (fresh || (Want("world") && !seed))
             Require(PlayerPrefs.GetInt(key) == 1 && PlayerPrefs.GetString(date) == Env("DATE"),
-                "Временная кампания изменила сохранение.");
+                "Проверка кампании изменила сохранение.");
     }
 
     private static float[]? Box(Text label)
