@@ -415,6 +415,12 @@ public sealed class Plugin : BasePlugin
             FitTextWidth(label, translated, 448, 32);
             return;
         }
+        if (name == "LMB_InteractHint" && label.transform.parent?.name == "Passport_ActiveCivilianUI")
+        {
+            // The aim hint can remain visible after the civilian's action bar opens.
+            PlaceHud(label, label.rectTransform, y: 160);
+            return;
+        }
         if (name == WeaponSlot)
         {
             // Both quick bars use a 26-point starting size. Reset it on each weapon change.
