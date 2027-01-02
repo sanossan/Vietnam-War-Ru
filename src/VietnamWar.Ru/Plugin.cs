@@ -407,6 +407,14 @@ public sealed class Plugin : BasePlugin
     internal static void ApplyFont(Text label, string name, string source, string translated)
     {
         EnsureCyrillic(label, translated);
+        if (name == "CommanderNameText" && label.transform.parent?.name == "ValuesStats")
+        {
+            // The right-aligned Tab value has room to the left up to the
+            // caption. Keep the rank and surname together on the same line.
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            FitTextWidth(label, translated, 448, 32);
+            return;
+        }
         if (name == WeaponSlot)
         {
             // Both quick bars use a 26-point starting size. Reset it on each weapon change.

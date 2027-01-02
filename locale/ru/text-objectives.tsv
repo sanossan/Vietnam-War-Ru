@@ -18,7 +18,8 @@
 	EstEnemySuppliesText	Province Supplies V.C.:	Припасы ВК в провинции:
 	Reinforcements	Reinforcements:	Подкрепление:
 	EnemyStrengthControlledText	Strong	Сильные
-	CommanderNameText	unknown	Неизвестно
+	ProvinceNameHeaderText	Province	Провинция
+	CommanderNameText	unknown	Неизвестен
 	USPilotsKIAText	US Airmen K.I.A.:	Погибшие лётчики США:
 	USPilotsMIAText	US Airmen M.I.A.:	Лётчики США, пропавшие без вести:
 	USBasesInProvinceText	US Bases:	Базы США:
