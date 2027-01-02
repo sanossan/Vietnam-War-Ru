@@ -179,6 +179,7 @@ internal static class MapLabelLayout
         [(-1344, -25623)] = ("PhuocTuy", 94, -29),
         [(1290, -11631)] = ("Pleiku", 0, 80),
         [(-8147, -27263)] = ("SaDec", -182, -77),
+        [(3407, -19580)] = ("TuyenDuc", -200, 0), // Датчик у Далата
 
         // Rivers
         [(-7441, -27128)] = ("MekongRiver (3)", 0, 51),
